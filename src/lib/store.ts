@@ -11,6 +11,12 @@ export type View =
   | { name: 'exercises-list'; sectionId?: string }
   | { name: 'book-problems'; sectionId?: string; query?: string }
   | { name: 'book-problem'; problemId: string }
+  | { name: 'book-potentials' }
+  | { name: 'book-potential'; potentialId: string }
+  | { name: 'ch4-topics' }
+  | { name: 'ch4-topic'; topicId: string }
+  | { name: 'tarea5' }
+  | { name: 'tarea5-problem'; problemId: string }
   | { name: 'concept-graph' }
   | { name: 'decision-tree'; nodeId?: string }
   | { name: 'model-problem'; problemId: string }

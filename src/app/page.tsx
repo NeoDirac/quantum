@@ -8,6 +8,9 @@ import { ConceptGraphView } from '@/components/concept-graph-view'
 import { ConceptView } from '@/components/concept-view'
 import { ExerciseView } from '@/components/exercise-view'
 import { BookProblemsList, BookProblemDetail } from '@/components/book-problems-view'
+import { BookPotentialsList, BookPotentialDetail } from '@/components/book-potentials-view'
+import { Ch4TopicsList, Ch4TopicDetail } from '@/components/ch4-topics-view'
+import { Tarea5List, Tarea5Detail } from '@/components/tarea5-view'
 import { DecisionTreeView } from '@/components/decision-tree-view'
 import { ModelProblemView } from '@/components/model-problem-view'
 import { Visualizations } from '@/components/visualizations'
@@ -51,6 +54,12 @@ export default function Home() {
       case 'exercises-list': return <ExercisesList />
       case 'book-problems': return <BookProblemsList key={view.query ?? 'q'} />
       case 'book-problem': return <BookProblemDetail problemId={view.problemId} />
+      case 'book-potentials': return <BookPotentialsList />
+      case 'book-potential': return <BookPotentialDetail potentialId={view.potentialId} />
+      case 'ch4-topics': return <Ch4TopicsList />
+      case 'ch4-topic': return <Ch4TopicDetail topicId={view.topicId} />
+      case 'tarea5': return <Tarea5List />
+      case 'tarea5-problem': return <Tarea5Detail problemId={view.problemId} />
       case 'decision-tree': return <DecisionTreeView />
       case 'model-problem': return <ModelProblemView />
       case 'visualizations': return <Visualizations />

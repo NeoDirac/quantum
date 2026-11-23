@@ -3,10 +3,13 @@
 import { useRecentlyViewed, clearRecentlyViewed } from '@/lib/recently-viewed'
 import { useUI } from '@/lib/store'
 import { useBookProgress } from '@/lib/book-progress'
+import { usePotentialsProgress } from '@/lib/potentials-progress'
+import { useCh4Progress } from '@/lib/ch4-progress'
+import { useTarea5Progress } from '@/lib/tarea5-progress'
 import { getBookHints } from '@/data/book-hints'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Clock, BookOpen, ListChecks, ArrowRight, Trash2, BookMarked, CheckCircle2, Lightbulb, Footprints } from 'lucide-react'
+import { Clock, BookOpen, ListChecks, ArrowRight, Trash2, BookMarked, CheckCircle2, Lightbulb, Footprints, Spline, Orbit, ClipboardList } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Tiempo relativo compacto en español: «ahora», «5 min», «2 h», «ayer», «3 d».
@@ -27,12 +30,18 @@ export function RecentlyViewedList() {
   const items = useRecentlyViewed()
   const { setView } = useUI()
   const { progress } = useBookProgress()
+  const { progress: potProgress } = usePotentialsProgress()
+  const { progress: ch4Progress } = useCh4Progress()
+  const { progress: t5Progress } = useTarea5Progress()
 
   if (items.length === 0) return null
 
   const open = (item: typeof items[number]) => {
     if (item.type === 'concept') setView({ name: 'concept', conceptId: item.id })
     else if (item.type === 'book-problem') setView({ name: 'book-problem', problemId: item.id })
+    else if (item.type === 'book-potential') setView({ name: 'book-potential', potentialId: item.id })
+    else if (item.type === 'ch4-topic') setView({ name: 'ch4-topic', topicId: item.id })
+    else if (item.type === 'tarea5-problem') setView({ name: 'tarea5-problem', problemId: item.id })
     else setView({ name: 'exercise', exerciseId: item.id })
   }
 
@@ -57,6 +66,12 @@ export function RecentlyViewedList() {
               ? Object.values(entry.appSteps ?? {}).reduce((a, b) => a + b, 0)
               : 0
             const solved = !!entry?.solved
+            // Potenciales del libro: marca de dominio persistida.
+            const potMastered = item.type === 'book-potential' && !!potProgress[item.id]?.mastered
+            // Temas del capítulo 4: marca de dominio persistida.
+            const ch4Mastered = item.type === 'ch4-topic' && !!ch4Progress[item.id]?.mastered
+            // Problemas de la Tarea 5: marca de dominio persistida.
+            const t5Mastered = item.type === 'tarea5-problem' && !!t5Progress[item.id]?.mastered
             return (
               <button
                 key={i}
@@ -68,7 +83,13 @@ export function RecentlyViewedList() {
                   ? <BookOpen className="h-3.5 w-3.5 text-teal-500" />
                   : item.type === 'book-problem'
                     ? <BookMarked className="h-3.5 w-3.5 text-violet-500" />
-                    : <ListChecks className="h-3.5 w-3.5 text-sky-500" />}
+                    : item.type === 'book-potential'
+                      ? <Spline className="h-3.5 w-3.5 text-emerald-500" />
+                      : item.type === 'ch4-topic'
+                        ? <Orbit className="h-3.5 w-3.5 text-orange-500" />
+                        : item.type === 'tarea5-problem'
+                          ? <ClipboardList className="h-3.5 w-3.5 text-sky-500" />
+                          : <ListChecks className="h-3.5 w-3.5 text-sky-500" />}
                 <span className="max-w-[180px] truncate font-medium">{item.title}</span>
                 <span className="rounded bg-muted px-1 py-0.5 font-mono text-[9px] text-muted-foreground">{item.sectionId}</span>
                 {item.type === 'book-problem' && (
@@ -86,6 +107,21 @@ export function RecentlyViewedList() {
                         )}
                       </>
                     )}
+                  </span>
+                )}
+                {item.type === 'book-potential' && potMastered && (
+                  <span className="inline-flex items-center" aria-label="potencial dominado">
+                    <CheckCircle2 className="h-3 w-3 text-emerald-500" />
+                  </span>
+                )}
+                {item.type === 'ch4-topic' && ch4Mastered && (
+                  <span className="inline-flex items-center" aria-label="tema del capítulo 4 dominado">
+                    <CheckCircle2 className="h-3 w-3 text-emerald-500" />
+                  </span>
+                )}
+                {item.type === 'tarea5-problem' && t5Mastered && (
+                  <span className="inline-flex items-center" aria-label="problema de la Tarea 5 dominado">
+                    <CheckCircle2 className="h-3 w-3 text-emerald-500" />
                   </span>
                 )}
                 <span className="font-mono text-[9px] text-muted-foreground/70" title={new Date(item.ts).toLocaleString('es')}>

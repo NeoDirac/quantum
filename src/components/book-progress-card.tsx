@@ -5,12 +5,18 @@
 // fallados y última actividad — con barras y navegación directa a cada sección.
 
 import { useBookProgress } from '@/lib/book-progress'
+import { usePotentialsProgress } from '@/lib/potentials-progress'
+import { useCh4Progress } from '@/lib/ch4-progress'
+import { useTarea5Progress } from '@/lib/tarea5-progress'
 import { useRecentlyViewed } from '@/lib/recently-viewed'
 import { BOOK_PROBLEMS } from '@/data/book-problems'
+import { BOOK_POTENTIALS } from '@/data/book-potentials'
+import { CH4_TOPICS } from '@/data/ch4-topics'
+import { TAREA5_PROBLEMS } from '@/data/tarea5'
 import { SECTIONS } from '@/data/structure'
 import { useUI } from '@/lib/store'
 import { Card, CardContent } from '@/components/ui/card'
-import { BookMarked, ArrowRight, Lightbulb, Footprints, Scale, Target, Activity, XCircle } from 'lucide-react'
+import { BookMarked, ArrowRight, Lightbulb, Footprints, Scale, Target, Activity, XCircle, Spline, Orbit, ClipboardList } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Tiempo relativo compacto («hace 2 h», «ayer»…).
@@ -39,6 +45,9 @@ interface SectionStat {
 export function BookProgressCard() {
   const { setView } = useUI()
   const { progress, solvedCount, totalAppSteps } = useBookProgress()
+  const { progress: potProgress, masteredCount: potMastered } = usePotentialsProgress()
+  const { progress: ch4Progress, masteredCount: ch4Mastered } = useCh4Progress()
+  const { progress: t5Progress, masteredCount: t5Mastered } = useTarea5Progress()
   const recent = useRecentlyViewed()
 
   const entries = Object.values(progress).filter(Boolean)
@@ -60,6 +69,21 @@ export function BookProgressCard() {
   ]
 
   const pct = Math.round((solvedCount / BOOK_PROBLEMS.length) * 100)
+
+  // Potenciales en curso (actividad sin dominar) para el strip discreto.
+  const potInCourse = Object.values(potProgress).filter(e =>
+    e && !e.mastered && (e.derivationSteps > 0 || e.hintsUsed > 0 || (e.questionsDone?.length ?? 0) > 0)
+  ).length
+
+  // Temas del capítulo 4 en curso (actividad sin dominar).
+  const ch4InCourse = Object.values(ch4Progress).filter(e =>
+    e && !e.mastered && (e.derivationSteps > 0 || e.hintsUsed > 0 || (e.questionsDone?.length ?? 0) > 0)
+  ).length
+
+  // Problemas de la Tarea 5 en curso (actividad sin dominar).
+  const t5InCourse = Object.values(t5Progress).filter(e =>
+    e && !e.mastered && (e.derivationSteps > 0 || e.hintsUsed > 0 || (e.questionsDone?.length ?? 0) > 0)
+  ).length
 
   return (
     <Card className="border-violet-200/50 dark:border-violet-900/50">
@@ -108,6 +132,57 @@ export function BookProgressCard() {
             <MiniStat icon={Target} tone="teal" value={accuracy !== null ? `${accuracy}%` : '—'} label="aciertos" />
           </div>
         </div>
+
+        {/* Strip discreto: potenciales del libro (§2.2–§2.6) dominados */}
+        {BOOK_POTENTIALS.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setView({ name: 'book-potentials' })}
+            className="mt-3 flex w-full items-center gap-2.5 rounded-lg border border-emerald-300/50 bg-emerald-50/40 px-3 py-2 text-left text-xs text-emerald-900 transition-colors hover:border-emerald-400 hover:bg-emerald-100/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 dark:border-emerald-800/50 dark:bg-emerald-950/20 dark:text-emerald-200 dark:hover:bg-emerald-950/40"
+            title="Abrir los potenciales del libro (§2.2–§2.6)"
+          >
+            <Spline className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
+            <span className="min-w-0 flex-1">
+              Potenciales del libro — <strong>{potMastered}</strong> de {BOOK_POTENTIALS.length} dominados
+              {potInCourse > 0 && <> · <span className="font-medium">{potInCourse} en curso</span></>}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
+          </button>
+        )}
+
+        {/* Strip discreto: capítulo 4 (temas dominados) */}
+        {CH4_TOPICS.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setView({ name: 'ch4-topics' })}
+            className="mt-2 flex w-full items-center gap-2.5 rounded-lg border border-orange-300/50 bg-orange-50/40 px-3 py-2 text-left text-xs text-orange-900 transition-colors hover:border-orange-400 hover:bg-orange-100/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50 dark:border-orange-800/50 dark:bg-orange-950/20 dark:text-orange-200 dark:hover:bg-orange-950/40"
+            title="Abrir el capítulo 4: mecánica cuántica en tres dimensiones (§4.1–§4.4.3)"
+          >
+            <Orbit className="h-3.5 w-3.5 shrink-0 text-orange-600 dark:text-orange-400" aria-hidden />
+            <span className="min-w-0 flex-1">
+              Capítulo 4 · 3D y espín — <strong>{ch4Mastered}</strong> de {CH4_TOPICS.length} temas dominados
+              {ch4InCourse > 0 && <> · <span className="font-medium">{ch4InCourse} en curso</span></>}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
+          </button>
+        )}
+
+        {/* Strip discreto: Tarea 5 (entrega 24 de noviembre) */}
+        {TAREA5_PROBLEMS.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setView({ name: 'tarea5' })}
+            className="mt-2 flex w-full items-center gap-2.5 rounded-lg border border-sky-300/50 bg-sky-50/40 px-3 py-2 text-left text-xs text-sky-900 transition-colors hover:border-sky-400 hover:bg-sky-100/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/50 dark:border-sky-800/50 dark:bg-sky-950/20 dark:text-sky-200 dark:hover:bg-sky-950/40"
+            title="Abrir la Tarea 5: Further Problems del capítulo 4 (entrega en clase)"
+          >
+            <ClipboardList className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
+            <span className="min-w-0 flex-1">
+              Tarea 5 · entrega 24 nov — <strong>{t5Mastered}</strong> de {TAREA5_PROBLEMS.length} problemas dominados
+              {t5InCourse > 0 && <> · <span className="font-medium">{t5InCourse} en curso</span></>}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
+          </button>
+        )}
 
         {/* Progreso por sección */}
         {hasActivity ? (
