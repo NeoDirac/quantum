@@ -52,7 +52,7 @@ export const PART_B_PROBLEMS: Tarea5Problem[] = [
         },
         {
           title: 'Ensambia S₊ y S₋ como matrices',
-          text: 'Cada salto de $S_+$ es un elemento de matriz: $\\langle\\tfrac{3}{2},\\tfrac{3}{2}|S_+|\\tfrac{3}{2},\\tfrac{1}{2}\\rangle = \\sqrt{3}\\hbar$ va a la fila 1, columna 2. Resultado (diagonal superior):\n$$S_+ = \\frac{\\hbar}{2}\\begin{pmatrix}0 & \\sqrt{3} & 0 & 0\\\\ 0 & 0 & 2 & 0\\\\ 0 & 0 & 0 & \\sqrt{3}\\\\ 0 & 0 & 0 & 0\\end{pmatrix}, \\qquad S_- = S_+^{\\dagger} \\;\\text{(diagonal inferior)}.$$',
+          text: 'Cada salto de $S_+$ es un elemento de matriz: $\\langle\\tfrac{3}{2},\\tfrac{3}{2}|S_+|\\tfrac{3}{2},\\tfrac{1}{2}\\rangle = \\sqrt{3}\\hbar$ va a la fila 1, columna 2. Resultado (diagonal superior):\n$$S_+ = \\hbar\\begin{pmatrix}0 & \\sqrt{3} & 0 & 0\\\\ 0 & 0 & 2 & 0\\\\ 0 & 0 & 0 & \\sqrt{3}\\\\ 0 & 0 & 0 & 0\\end{pmatrix}, \\qquad S_- = S_+^{\\dagger} \\;\\text{(diagonal inferior)}.$$\\nOjo: el factor que acompaña a la matriz de saltos es $\\hbar$ (entero), **no** $\\frac{\\hbar}{2}$ — el $\\frac{1}{2}$ de $S_x = (S_+ + S_-)/2$ aparece solo al final, al promediar.',
         },
         {
           title: 'Suma y obtén S_x',
@@ -129,12 +129,12 @@ export const PART_B_PROBLEMS: Tarea5Problem[] = [
         id: 'p46-4',
         kind: 'tecnica',
         title: 'El determinante 4×4 sin dolor',
-        text: 'Con $A - \\mu I$ tridiagonal (solo diagonales adyacentes no nulas), expande **por la primera fila**: quedan dos menores de 3×3 tridiagonales que se expanden igual. El resultado se factoriza perfecto:\n$$\\mu^4 - 10\\mu^2 + 9 = (\\mu^2-9)(\\mu^2-1).$$El 10 es $2(3+4)/\\ldots$ — de hecho $\\frac{1}{2}\\mathrm{tr}(A^2) = 10$ y el 9 es $\\det A$: si conoces estos atajos, puedes **predecir** el polinomio antes de expandir.',
+        text: 'Con $A - \\mu I$ tridiagonal (solo diagonales adyacentes no nulas), expande **por la primera fila**: quedan dos menores de 3×3 tridiagonales que se expanden igual. El resultado se factoriza perfecto:\n$$\\mu^4 - 10\\mu^2 + 9 = (\\mu^2-9)(\\mu^2-1).$$Y puedes **predecir** el polinomio antes de expandirlo: para una matriz simétrica de traza cero, $\\det(A - \\mu I) = \\mu^4 - \\frac{1}{2}\\mathrm{tr}(A^2)\\,\\mu^2 + \\det A$. Aquí $\\mathrm{tr}(A^2) = 20$ (cuadrados de TODAS las entradas: $3+3+4+4+3+3$) da el coeficiente 10, y $\\det A = 9$ (producto $(3)(-3)(1)(-1)$) da el término independiente.',
         application: {
           intro: 'Dos caminos al mismo polinomio:',
           steps: [
             { title: 'Camino 1: expansión directa', text: 'Cofactor sobre la fila 1: $\\det(A-\\mu I) = -\\mu\\det(3\\times3) - \\sqrt{3}\\det(\\text{menor con } \\sqrt{3})$; cada 3×3 tridiagonal se expande de nuevo. Reúne: $\\mu^4 - 10\\mu^2 + 9$.' },
-            { title: 'Camino 2: atajos de matriz', text: 'Para matrices traza-cero: $\\det(A - \\mu I) = \\mu^4 - \\frac{\\mathrm{tr}(A^2)}{2}\\mu^2 + \\det A$. Aquí $\\mathrm{tr}(A^2) = 2(3+4) = 14$·… espera: $\\frac{14}{2} = 7$ NO da 10 — porque $A$ aquí **incluye** el factor: usa $A$ con entradas $\\sqrt{3}, 2, \\sqrt{3}$: $\\mathrm{tr}(A^2) = 2(3) + 2(4) = 20$ → $\\frac{20}{2} = 10$ ✓ y $\\det A = 3\\cdot3 - \\ldots$ — bóscala con el producto de autovalores $(3)(-3)(1)(-1) = 9$ ✓.' },
+            { title: 'Camino 2: atajos de matriz', text: 'Para matrices simétricas de traza cero: $\\det(A - \\mu I) = \\mu^4 - \\frac{1}{2}\\mathrm{tr}(A^2)\\,\\mu^2 + \\det A$. Con $A$ de entradas $\\sqrt{3}, 2, \\sqrt{3}$ en ambas diagonales: $\\mathrm{tr}(A^2) = 2(3+4+3) = 20$ → coeficiente $\\frac{20}{2} = 10$ ✓, y $\\det A = (3)(-3)(1)(-1) = 9$ ✓ (producto de autovalores).' },
             { title: 'Sanidad del factor 10', text: 'Si tu polinomio no tiene el 10, revisa si olvidaste algún cuadrado de escalón: $\\mathrm{tr}(A^2)$ suma los cuadrados de TODAS las entradas ($3+3+4+4+3+3 = 20$).' },
           ],
         },

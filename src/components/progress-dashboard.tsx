@@ -20,8 +20,12 @@ import { usePotentialsProgress } from '@/lib/potentials-progress'
 import { BOOK_POTENTIALS, totalPotentialAppSteps } from '@/data/book-potentials'
 import { useCh4Progress } from '@/lib/ch4-progress'
 import { CH4_TOPICS, totalCh4AppSteps } from '@/data/ch4-topics'
+import { useCh5Progress } from '@/lib/ch5-progress'
+import { CH5_TOPICS, totalCh5AppSteps } from '@/data/ch5-topics'
 import { useTarea5Progress } from '@/lib/tarea5-progress'
 import { TAREA5_PROBLEMS, totalTarea5AppSteps } from '@/data/tarea5'
+import { useTarea6Progress } from '@/lib/tarea6-progress'
+import { TAREA6_PROBLEMS, totalTarea6AppSteps } from '@/data/tarea6'
 
 interface ProgressData {
   conceptProgress: { conceptId: string; mastery: number; correctCount: number; errorsCount: number; errorBreakdown: Record<string, number> }[]
@@ -49,6 +53,8 @@ export function ProgressDashboard() {
   const { progress: potProgress } = usePotentialsProgress()
   const { progress: ch4Progress } = useCh4Progress()
   const { progress: t5Progress } = useTarea5Progress()
+  const { progress: ch5Progress } = useCh5Progress()
+  const { progress: t6Progress } = useTarea6Progress()
 
   // CSV unificado: conceptos + intentos (API) y problemas del libro (localStorage).
   // Funciona aunque la API falle: las filas del libro siempre están disponibles.
@@ -101,6 +107,27 @@ export function ProgressDashboard() {
           String(e?.questionsDone?.length ?? 0), '',
           `título:${p.title}; dominado:${e?.mastered ? 'sí' : 'no'}; pistas:${e?.hintsUsed ?? 0}/${p.hints.length}; solución:${Math.min(e?.derivationSteps ?? 0, derivTotal)}/${derivTotal}; aplicación:${appUsed}/${appTotal}; preguntas:${e?.questionsDone?.length ?? 0}/${p.examQuestions.length}; última actividad:${e?.lastStudiedAt ? new Date(e.lastStudiedAt).toISOString() : '—'}`]
       }),
+      // Temas del capítulo 5 (partículas idénticas, localStorage): dominio, pistas,
+      // pasos de derivación/aplicación, preguntas de examen y última actividad.
+      ...CH5_TOPICS.map(t => {
+        const e = ch5Progress[t.id]
+        const derivTotal = t.derivation.steps.length
+        const appTotal = totalCh5AppSteps(t)
+        const appUsed = Object.values(e?.appSteps ?? {}).reduce((a, b) => a + b, 0)
+        return ['Tema cap. 5', t.id, t.sectionId, e?.mastered ? '100' : '0',
+          String(e?.questionsDone?.length ?? 0), '',
+          `título:${t.title}; dominado:${e?.mastered ? 'sí' : 'no'}; pistas:${e?.hintsUsed ?? 0}/${t.hints.length}; derivación:${Math.min(e?.derivationSteps ?? 0, derivTotal)}/${derivTotal}; aplicación:${appUsed}/${appTotal}; preguntas:${e?.questionsDone?.length ?? 0}/${t.examQuestions.length}; última actividad:${e?.lastStudiedAt ? new Date(e.lastStudiedAt).toISOString() : '—'}`]
+      }),
+      // Tarea 6 (Assignment 6: 5.27/5.29/5.30, entrega al final del examen).
+      ...TAREA6_PROBLEMS.map(p => {
+        const e = t6Progress[p.id]
+        const derivTotal = p.derivation.steps.length
+        const appTotal = totalTarea6AppSteps(p)
+        const appUsed = Object.values(e?.appSteps ?? {}).reduce((a, b) => a + b, 0)
+        return ['Tarea 6', p.id, p.number, e?.mastered ? '100' : '0',
+          String(e?.questionsDone?.length ?? 0), '',
+          `título:${p.title}; dominado:${e?.mastered ? 'sí' : 'no'}; pistas:${e?.hintsUsed ?? 0}/${p.hints.length}; solución:${Math.min(e?.derivationSteps ?? 0, derivTotal)}/${derivTotal}; aplicación:${appUsed}/${appTotal}; preguntas:${e?.questionsDone?.length ?? 0}/${p.examQuestions.length}; última actividad:${e?.lastStudiedAt ? new Date(e.lastStudiedAt).toISOString() : '—'}`]
+      }),
     ]
     const csv = rows.map(r => r.map(c => `"${c.replace(/"/g, '""')}"`).join(',')).join('\n')
     const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' })
@@ -110,7 +137,7 @@ export function ProgressDashboard() {
     a.download = `progreso-qm-${new Date().toISOString().slice(0, 10)}.csv`
     a.click()
     URL.revokeObjectURL(url)
-    toast({ title: 'CSV exportado', description: `${rows.length - 1} filas · conceptos + intentos + problemas, potenciales, capítulo 4 y Tarea 5` })
+    toast({ title: 'CSV exportado', description: `${rows.length - 1} filas · conceptos + intentos + problemas, potenciales, capítulos 4 y 5 y Tareas 5 y 6` })
   }
 
   // Hay algo que exportar si la API trajo datos O si hay problemas/potenciales del libro con actividad.
@@ -119,11 +146,13 @@ export function ProgressDashboard() {
     Object.keys(bookProgress).length > 0 ||
     Object.keys(potProgress).length > 0 ||
     Object.keys(ch4Progress).length > 0 ||
-    Object.keys(t5Progress).length > 0
+    Object.keys(t5Progress).length > 0 ||
+    Object.keys(ch5Progress).length > 0 ||
+    Object.keys(t6Progress).length > 0
   )
 
   const exportJSON = () => {
-    const payload = { ...data, problemasLibro: bookProgress, potencialesLibro: potProgress, capitulo4: ch4Progress, tarea5: t5Progress }
+    const payload = { ...data, problemasLibro: bookProgress, potencialesLibro: potProgress, capitulo4: ch4Progress, tarea5: t5Progress, capitulo5: ch5Progress, tarea6: t6Progress }
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')

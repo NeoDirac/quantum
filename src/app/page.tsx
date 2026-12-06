@@ -11,6 +11,10 @@ import { BookProblemsList, BookProblemDetail } from '@/components/book-problems-
 import { BookPotentialsList, BookPotentialDetail } from '@/components/book-potentials-view'
 import { Ch4TopicsList, Ch4TopicDetail } from '@/components/ch4-topics-view'
 import { Tarea5List, Tarea5Detail } from '@/components/tarea5-view'
+import { Tarea6List, Tarea6Detail } from '@/components/tarea6-view'
+import { Ch5TopicsList, Ch5TopicDetail } from '@/components/ch5-topics-view'
+import { TiseSolverView } from '@/components/tise-solver-view'
+import { ExamPrepView } from '@/components/exam-prep-view'
 import { DecisionTreeView } from '@/components/decision-tree-view'
 import { ModelProblemView } from '@/components/model-problem-view'
 import { Visualizations } from '@/components/visualizations'
@@ -27,14 +31,12 @@ import { ALL_CONCEPTS } from '@/data/concepts-2'
 import { getExercise } from '@/data/exercises'
 import { Menu, Atom, Github, BookOpen, Keyboard } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { getActiveChapter } from '@/data/structure'
 import { useKeyboardShortcuts, KeyboardHelpDialog } from '@/components/keyboard-shortcuts'
 import { SearchPalette, useSearchPalette, SearchTrigger } from '@/components/search-palette'
 import { ThemeToggle } from '@/components/theme-toggle'
 
 export default function Home() {
   const { view, setView, setSidebarOpen, sidebarOpen } = useUI()
-  const chapter = getActiveChapter()
   const shortcuts = useKeyboardShortcuts()
   const search = useSearchPalette()
 
@@ -60,6 +62,12 @@ export default function Home() {
       case 'ch4-topic': return <Ch4TopicDetail topicId={view.topicId} />
       case 'tarea5': return <Tarea5List />
       case 'tarea5-problem': return <Tarea5Detail problemId={view.problemId} />
+      case 'tarea6': return <Tarea6List />
+      case 'tarea6-problem': return <Tarea6Detail problemId={view.problemId} />
+      case 'ch5-topics': return <Ch5TopicsList />
+      case 'ch5-topic': return <Ch5TopicDetail topicId={view.topicId} />
+      case 'tise': return <TiseSolverView />
+      case 'exam-prep': return <ExamPrepView />
       case 'decision-tree': return <DecisionTreeView />
       case 'model-problem': return <ModelProblemView />
       case 'visualizations': return <Visualizations />
@@ -88,7 +96,7 @@ export default function Home() {
           </div>
           <div className="hidden sm:block">
             <div className="text-sm font-semibold leading-none">Mecánica Cuántica · Griffiths</div>
-            <div className="text-[10px] text-muted-foreground">Cap. {chapter.number} — {chapter.title}</div>
+            <div className="text-[10px] text-muted-foreground">Caps. 2 · 4 · 5 — examen lunes 7 de diciembre</div>
           </div>
         </div>
         <div className="ml-auto flex items-center gap-2">
@@ -122,7 +130,7 @@ export default function Home() {
               <Atom className="h-3.5 w-3.5" />
             </div>
             <div>
-              <div className="font-medium text-foreground/80">Mecánica Cuántica · Griffiths Cap. {chapter.number}</div>
+              <div className="font-medium text-foreground/80">Mecánica Cuántica · Griffiths · caps. 2 · 4 · 5</div>
               <div className="text-[11px]">Plataforma de estudio · contenido pedagógico original</div>
             </div>
           </div>

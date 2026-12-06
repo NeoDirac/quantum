@@ -7,16 +7,20 @@
 import { useBookProgress } from '@/lib/book-progress'
 import { usePotentialsProgress } from '@/lib/potentials-progress'
 import { useCh4Progress } from '@/lib/ch4-progress'
+import { useCh5Progress } from '@/lib/ch5-progress'
 import { useTarea5Progress } from '@/lib/tarea5-progress'
+import { useTarea6Progress } from '@/lib/tarea6-progress'
 import { useRecentlyViewed } from '@/lib/recently-viewed'
 import { BOOK_PROBLEMS } from '@/data/book-problems'
 import { BOOK_POTENTIALS } from '@/data/book-potentials'
 import { CH4_TOPICS } from '@/data/ch4-topics'
+import { CH5_TOPICS } from '@/data/ch5-topics'
 import { TAREA5_PROBLEMS } from '@/data/tarea5'
+import { TAREA6_PROBLEMS } from '@/data/tarea6'
 import { SECTIONS } from '@/data/structure'
 import { useUI } from '@/lib/store'
 import { Card, CardContent } from '@/components/ui/card'
-import { BookMarked, ArrowRight, Lightbulb, Footprints, Scale, Target, Activity, XCircle, Spline, Orbit, ClipboardList } from 'lucide-react'
+import { BookMarked, ArrowRight, Lightbulb, Footprints, Scale, Target, Activity, XCircle, Spline, Orbit, ClipboardList, Boxes, ClipboardCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Tiempo relativo compacto («hace 2 h», «ayer»…).
@@ -47,7 +51,9 @@ export function BookProgressCard() {
   const { progress, solvedCount, totalAppSteps } = useBookProgress()
   const { progress: potProgress, masteredCount: potMastered } = usePotentialsProgress()
   const { progress: ch4Progress, masteredCount: ch4Mastered } = useCh4Progress()
+  const { progress: ch5Progress, masteredCount: ch5Mastered } = useCh5Progress()
   const { progress: t5Progress, masteredCount: t5Mastered } = useTarea5Progress()
+  const { progress: t6Progress, masteredCount: t6Mastered } = useTarea6Progress()
   const recent = useRecentlyViewed()
 
   const entries = Object.values(progress).filter(Boolean)
@@ -80,8 +86,18 @@ export function BookProgressCard() {
     e && !e.mastered && (e.derivationSteps > 0 || e.hintsUsed > 0 || (e.questionsDone?.length ?? 0) > 0)
   ).length
 
+  // Temas del capítulo 5 en curso (actividad sin dominar).
+  const ch5InCourse = Object.values(ch5Progress).filter(e =>
+    e && !e.mastered && (e.derivationSteps > 0 || e.hintsUsed > 0 || (e.questionsDone?.length ?? 0) > 0)
+  ).length
+
   // Problemas de la Tarea 5 en curso (actividad sin dominar).
   const t5InCourse = Object.values(t5Progress).filter(e =>
+    e && !e.mastered && (e.derivationSteps > 0 || e.hintsUsed > 0 || (e.questionsDone?.length ?? 0) > 0)
+  ).length
+
+  // Problemas de la Tarea 6 en curso (actividad sin dominar).
+  const t6InCourse = Object.values(t6Progress).filter(e =>
     e && !e.mastered && (e.derivationSteps > 0 || e.hintsUsed > 0 || (e.questionsDone?.length ?? 0) > 0)
   ).length
 
@@ -167,7 +183,7 @@ export function BookProgressCard() {
           </button>
         )}
 
-        {/* Strip discreto: Tarea 5 (entrega 24 de noviembre) */}
+        {/* Strip discreto: Tarea 5 (Further Problems del cap. 4) */}
         {TAREA5_PROBLEMS.length > 0 && (
           <button
             type="button"
@@ -177,8 +193,42 @@ export function BookProgressCard() {
           >
             <ClipboardList className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
             <span className="min-w-0 flex-1">
-              Tarea 5 · entrega 24 nov — <strong>{t5Mastered}</strong> de {TAREA5_PROBLEMS.length} problemas dominados
+              Tarea 5 · cap. 4 — <strong>{t5Mastered}</strong> de {TAREA5_PROBLEMS.length} problemas dominados
               {t5InCourse > 0 && <> · <span className="font-medium">{t5InCourse} en curso</span></>}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
+          </button>
+        )}
+
+        {/* Strip discreto: capítulo 5 (temas dominados) */}
+        {CH5_TOPICS.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setView({ name: 'ch5-topics' })}
+            className="mt-2 flex w-full items-center gap-2.5 rounded-lg border border-rose-300/50 bg-rose-50/40 px-3 py-2 text-left text-xs text-rose-900 transition-colors hover:border-rose-400 hover:bg-rose-100/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/50 dark:border-rose-800/50 dark:bg-rose-950/20 dark:text-rose-200 dark:hover:bg-rose-950/40"
+            title="Abrir el capítulo 5: partículas idénticas (§5.1–§5.4) — pregunta 3 del examen"
+          >
+            <Boxes className="h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-rose-400" aria-hidden />
+            <span className="min-w-0 flex-1">
+              Capítulo 5 · Partículas idénticas — <strong>{ch5Mastered}</strong> de {CH5_TOPICS.length} temas dominados
+              {ch5InCourse > 0 && <> · <span className="font-medium">{ch5InCourse} en curso</span></>}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
+          </button>
+        )}
+
+        {/* Strip discreto: Tarea 6 (Assignment 6 — entrega al final del examen) */}
+        {TAREA6_PROBLEMS.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setView({ name: 'tarea6' })}
+            className="mt-2 flex w-full items-center gap-2.5 rounded-lg border border-sky-300/50 bg-sky-50/40 px-3 py-2 text-left text-xs text-sky-900 transition-colors hover:border-sky-400 hover:bg-sky-100/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/50 dark:border-sky-800/50 dark:bg-sky-950/20 dark:text-sky-200 dark:hover:bg-sky-950/40"
+            title="Abrir la Tarea 6 (Assignment 6): 5.27, 5.29 y 5.30 — entrega al final del examen del 7 de diciembre"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
+            <span className="min-w-0 flex-1">
+              Tarea 6 · examen 7 dic — <strong>{t6Mastered}</strong> de {TAREA6_PROBLEMS.length} problemas dominados
+              {t6InCourse > 0 && <> · <span className="font-medium">{t6InCourse} en curso</span></>}
             </span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />
           </button>

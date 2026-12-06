@@ -9,10 +9,12 @@ import { MODEL_PROBLEMS } from '@/data/model-problems'
 import { BOOK_PROBLEMS } from '@/data/book-problems'
 import { BOOK_POTENTIALS } from '@/data/book-potentials'
 import { CH4_TOPICS } from '@/data/ch4-topics'
+import { CH5_TOPICS } from '@/data/ch5-topics'
 import { TAREA5_PROBLEMS } from '@/data/tarea5'
+import { TAREA6_PROBLEMS } from '@/data/tarea6'
 import { getBookHints } from '@/data/book-hints'
 import { SECTIONS } from '@/data/structure'
-import { BookOpen, ListChecks, GraduationCap, Layers, Search, BookMarked, Sparkles, Spline, Orbit, ClipboardList } from 'lucide-react'
+import { BookOpen, ListChecks, GraduationCap, Layers, Search, BookMarked, Sparkles, Spline, Orbit, ClipboardList, Boxes, ClipboardCheck, FlaskConical, AlarmClock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 // Blob de búsqueda por problema del libro (una sola pasada): número, título,
@@ -101,6 +103,43 @@ function buildTarea5Blobs(): Map<string, string> {
   return map
 }
 
+// Blob de búsqueda por tema del capítulo 5 (una sola pasada): título, tagline y
+// TODO el contenido de las pistas — así «⌘K Pauli» o «⌘K intercambio» encuentran
+// los temas del capítulo 5.
+function buildCh5Blobs(): Map<string, string> {
+  const map = new Map<string, string>()
+  for (const t of CH5_TOPICS) {
+    const parts = [t.title, t.tagline, t.sectionId]
+    for (const h of t.hints) {
+      parts.push(h.title, h.text)
+      if (h.application) {
+        if (h.application.intro) parts.push(h.application.intro)
+        for (const s of h.application.steps) parts.push(s.title, s.text)
+      }
+    }
+    map.set(t.id, parts.join(' ').toLowerCase())
+  }
+  return map
+}
+
+// Blob de búsqueda por problema de la Tarea 6 (Assignment 6: 5.27, 5.29, 5.30).
+function buildTarea6Blobs(): Map<string, string> {
+  const map = new Map<string, string>()
+  for (const p of TAREA6_PROBLEMS) {
+    const parts = [p.number, p.title, p.tagline, ...p.topics, ...p.statement, p.vignette]
+    for (const h of p.hints) {
+      parts.push(h.title, h.text)
+      if (h.application) {
+        if (h.application.intro) parts.push(h.application.intro)
+        for (const s of h.application.steps) parts.push(s.title, s.text)
+      }
+    }
+    parts.push(p.finalAnswer.answer)
+    map.set(p.id, parts.join(' ').toLowerCase())
+  }
+  return map
+}
+
 // Técnicas que aparecen una y otra vez en el capítulo — accesos rápidos
 // (verificado contra el contenido real: todas encuentran ≥1 problema).
 const TECHNIQUE_SUGGESTIONS = [
@@ -119,7 +158,9 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
   const bookBlobs = useMemo(() => buildBookSearchBlobs(), [])
   const potentialBlobs = useMemo(() => buildPotentialBlobs(), [])
   const ch4Blobs = useMemo(() => buildCh4Blobs(), [])
+  const ch5Blobs = useMemo(() => buildCh5Blobs(), [])
   const tarea5Blobs = useMemo(() => buildTarea5Blobs(), [])
+  const tarea6Blobs = useMemo(() => buildTarea6Blobs(), [])
 
   const go = (view: Parameters<typeof setView>[0]) => {
     setView(view)
@@ -152,6 +193,14 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
           <CommandItem onSelect={() => go({ name: 'decision-tree' })} className="cursor-pointer">
             <Layers className="mr-2 h-4 w-4 text-muted-foreground" />
             <span>Árbol de decisión</span>
+          </CommandItem>
+          <CommandItem onSelect={() => go({ name: 'tise' })} className="cursor-pointer">
+            <FlaskConical className="mr-2 h-4 w-4 text-muted-foreground" />
+            <span>TISE Lab · Assignment 4</span>
+          </CommandItem>
+          <CommandItem onSelect={() => go({ name: 'exam-prep' })} className="cursor-pointer">
+            <AlarmClock className="mr-2 h-4 w-4 text-muted-foreground" />
+            <span>Examen · simulacro oral (7 dic)</span>
           </CommandItem>
         </CommandGroup>
 
@@ -273,7 +322,26 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
           ))}
         </CommandGroup>
 
-        <CommandGroup heading={`Tarea 5 · entrega 24 nov (${TAREA5_PROBLEMS.length}) — Further Problems cap. 4`}>
+        <CommandGroup heading={`Capítulo 5 · Partículas idénticas (${CH5_TOPICS.length}) — §5.1–§5.4`}>
+          {CH5_TOPICS.map(t => (
+            <CommandItem
+              key={t.id}
+              value={`capitulo 5 tema ${t.title} ${t.tagline} ${t.sectionId} ${ch5Blobs.get(t.id) ?? ''}`}
+              onSelect={() => go({ name: 'ch5-topic', topicId: t.id })}
+              className="cursor-pointer"
+            >
+              <Boxes className="mr-2 h-4 w-4 text-rose-500" />
+              <div className="flex flex-1 items-center gap-2">
+                <span className="rounded bg-rose-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">§{t.sectionId}</span>
+                <span className="font-medium">{t.title}</span>
+                <span className="text-[10px] text-amber-500">{'★'.repeat(t.difficulty)}</span>
+              </div>
+              <span className="ml-auto hidden text-[10px] text-muted-foreground sm:inline">derivación + pistas</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+
+        <CommandGroup heading={`Tarea 5 · cap. 4 (${TAREA5_PROBLEMS.length}) — Further Problems cap. 4`}>
           {TAREA5_PROBLEMS.map(p => (
             <CommandItem
               key={p.id}
@@ -282,6 +350,25 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
               className="cursor-pointer"
             >
               <ClipboardList className="mr-2 h-4 w-4 text-sky-500" />
+              <div className="flex flex-1 items-center gap-2">
+                <span className="rounded bg-sky-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-sky-700 dark:bg-sky-950/50 dark:text-sky-300">{p.number}</span>
+                <span className="font-medium">{p.title}</span>
+                <span className="text-[10px] text-amber-500">{'★'.repeat(p.difficulty)}</span>
+              </div>
+              <span className="ml-auto hidden text-[10px] text-muted-foreground sm:inline">tarea · sol. guía + pistas</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+
+        <CommandGroup heading={`Tarea 6 · examen 7 dic (${TAREA6_PROBLEMS.length}) — Assignment 6 · 5.27 / 5.29 / 5.30`}>
+          {TAREA6_PROBLEMS.map(p => (
+            <CommandItem
+              key={p.id}
+              value={`tarea 6 problema ${p.number} ${p.title} ${p.tagline} ${tarea6Blobs.get(p.id) ?? ''}`}
+              onSelect={() => go({ name: 'tarea6-problem', problemId: p.id })}
+              className="cursor-pointer"
+            >
+              <ClipboardCheck className="mr-2 h-4 w-4 text-sky-500" />
               <div className="flex flex-1 items-center gap-2">
                 <span className="rounded bg-sky-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-sky-700 dark:bg-sky-950/50 dark:text-sky-300">{p.number}</span>
                 <span className="font-medium">{p.title}</span>

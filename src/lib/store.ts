@@ -17,6 +17,12 @@ export type View =
   | { name: 'ch4-topic'; topicId: string }
   | { name: 'tarea5' }
   | { name: 'tarea5-problem'; problemId: string }
+  | { name: 'tarea6' }
+  | { name: 'tarea6-problem'; problemId: string }
+  | { name: 'ch5-topics' }
+  | { name: 'ch5-topic'; topicId: string }
+  | { name: 'tise' }
+  | { name: 'exam-prep' }
   | { name: 'concept-graph' }
   | { name: 'decision-tree'; nodeId?: string }
   | { name: 'model-problem'; problemId: string }

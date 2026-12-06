@@ -8,15 +8,19 @@ import { BOOK_PROBLEMS } from '@/data/book-problems'
 import { BOOK_POTENTIALS } from '@/data/book-potentials'
 import { CH4_TOPICS } from '@/data/ch4-topics'
 import { TAREA5_PROBLEMS } from '@/data/tarea5'
+import { TAREA6_PROBLEMS } from '@/data/tarea6'
+import { CH5_TOPICS } from '@/data/ch5-topics'
 import { usePotentialsProgress } from '@/lib/potentials-progress'
 import { useCh4Progress } from '@/lib/ch4-progress'
+import { useCh5Progress } from '@/lib/ch5-progress'
 import { useTarea5Progress } from '@/lib/tarea5-progress'
+import { useTarea6Progress } from '@/lib/tarea6-progress'
 import { MODEL_PROBLEMS } from '@/data/model-problems'
 import { cn } from '@/lib/utils'
 import {
   LayoutDashboard, BookOpen, ListChecks, GitBranch, Network, Atom,
   GraduationCap, Timer, BarChart3, ChevronDown, ChevronRight, Waves, Brain, Star, Share2, X, Zap, CalendarDays,
-  BookMarked, Spline, Orbit, ClipboardList
+  BookMarked, Spline, Orbit, ClipboardList, Boxes, ClipboardCheck, FlaskConical, AlarmClock
 } from 'lucide-react'
 import { useState } from 'react'
 
@@ -25,6 +29,8 @@ export function Sidebar() {
   const { masteredCount: potentialsMastered } = usePotentialsProgress()
   const { masteredCount: ch4Mastered } = useCh4Progress()
   const { masteredCount: t5Mastered } = useTarea5Progress()
+  const { masteredCount: t6Mastered } = useTarea6Progress()
+  const { masteredCount: ch5Mastered } = useCh5Progress()
   const chapter = getActiveChapter()
   const sections = getSectionsForChapter(chapter.id)
   const [openSections, setOpenSections] = useState<Set<string>>(new Set([sections[0]?.id]))
@@ -93,7 +99,7 @@ export function Sidebar() {
               </div>
               <div>
                 <div className="text-sm font-bold leading-tight">Mecánica Cuántica</div>
-                <div className="text-[11px] text-muted-foreground">Griffiths · Cap. {chapter.number}</div>
+                <div className="text-[11px] text-muted-foreground">Griffiths · caps. 2 · 4 · 5</div>
               </div>
             </div>
             <button
@@ -114,7 +120,11 @@ export function Sidebar() {
             {navItem('Problemas del libro', BookMarked, view.name === 'book-problems' || view.name === 'book-problem', go(() => setView({ name: 'book-problems' })), BOOK_PROBLEMS.length)}
             {BOOK_POTENTIALS.length > 0 && navItem('Potenciales del libro', Spline, view.name === 'book-potentials' || view.name === 'book-potential', go(() => setView({ name: 'book-potentials' })), `${potentialsMastered}/${BOOK_POTENTIALS.length}`)}
             {CH4_TOPICS.length > 0 && navItem('Capítulo 4 · 3D y espín', Orbit, view.name === 'ch4-topics' || view.name === 'ch4-topic', go(() => setView({ name: 'ch4-topics' })), `${ch4Mastered}/${CH4_TOPICS.length}`)}
-            {TAREA5_PROBLEMS.length > 0 && navItem('Tarea 5 · entrega 24 nov', ClipboardList, view.name === 'tarea5' || view.name === 'tarea5-problem', go(() => setView({ name: 'tarea5' })), `${t5Mastered}/${TAREA5_PROBLEMS.length}`)}
+            {CH5_TOPICS.length > 0 && navItem('Capítulo 5 · Partículas idénticas', Boxes, view.name === 'ch5-topics' || view.name === 'ch5-topic', go(() => setView({ name: 'ch5-topics' })), `${ch5Mastered}/${CH5_TOPICS.length}`)}
+            {TAREA5_PROBLEMS.length > 0 && navItem('Tarea 5 · cap. 4', ClipboardList, view.name === 'tarea5' || view.name === 'tarea5-problem', go(() => setView({ name: 'tarea5' })), `${t5Mastered}/${TAREA5_PROBLEMS.length}`)}
+            {TAREA6_PROBLEMS.length > 0 && navItem('Tarea 6 · examen 7 dic', ClipboardCheck, view.name === 'tarea6' || view.name === 'tarea6-problem', go(() => setView({ name: 'tarea6' })), `${t6Mastered}/${TAREA6_PROBLEMS.length}`)}
+            {navItem('TISE Lab · Assignment 4', FlaskConical, view.name === 'tise', go(() => setView({ name: 'tise' })))}
+            {navItem('Examen · simulacro oral', AlarmClock, view.name === 'exam-prep', go(() => setView({ name: 'exam-prep' })))}
             {navItem('Árbol de decisión', Network, view.name === 'decision-tree', go(() => setView({ name: 'decision-tree' })))}
             {navItem('¿Qué hace Griffiths?', GraduationCap, view.name === 'model-problem', go(() => setView({ name: 'model-problem', problemId: MODEL_PROBLEMS[0].id })), MODEL_PROBLEMS.length)}
             {navItem('Visualizaciones', Waves, view.name === 'visualizations', go(() => setView({ name: 'visualizations' })))}
