@@ -124,7 +124,7 @@ export function Sidebar() {
             {TAREA5_PROBLEMS.length > 0 && navItem('Tarea 5 · cap. 4', ClipboardList, view.name === 'tarea5' || view.name === 'tarea5-problem', go(() => setView({ name: 'tarea5' })), `${t5Mastered}/${TAREA5_PROBLEMS.length}`)}
             {TAREA6_PROBLEMS.length > 0 && navItem('Tarea 6 · examen 7 dic', ClipboardCheck, view.name === 'tarea6' || view.name === 'tarea6-problem', go(() => setView({ name: 'tarea6' })), `${t6Mastered}/${TAREA6_PROBLEMS.length}`)}
             {navItem('TISE Lab · Assignment 4', FlaskConical, view.name === 'tise', go(() => setView({ name: 'tise' })))}
-            {navItem('Examen · simulacro oral', AlarmClock, view.name === 'exam-prep', go(() => setView({ name: 'exam-prep' })))}
+            {navItem('Examen · simulacro escrito', AlarmClock, view.name === 'exam-prep', go(() => setView({ name: 'exam-prep' })))}
             {navItem('Árbol de decisión', Network, view.name === 'decision-tree', go(() => setView({ name: 'decision-tree' })))}
             {navItem('¿Qué hace Griffiths?', GraduationCap, view.name === 'model-problem', go(() => setView({ name: 'model-problem', problemId: MODEL_PROBLEMS[0].id })), MODEL_PROBLEMS.length)}
             {navItem('Visualizaciones', Waves, view.name === 'visualizations', go(() => setView({ name: 'visualizations' })))}

@@ -200,7 +200,7 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
           </CommandItem>
           <CommandItem onSelect={() => go({ name: 'exam-prep' })} className="cursor-pointer">
             <AlarmClock className="mr-2 h-4 w-4 text-muted-foreground" />
-            <span>Examen · simulacro oral (7 dic)</span>
+            <span>Examen · simulacro escrito, 3 versiones (7 dic)</span>
           </CommandItem>
         </CommandGroup>
 
