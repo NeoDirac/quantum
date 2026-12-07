@@ -24,6 +24,7 @@ import {
   setProblemRevealed, resetVersionProgress,
 } from '@/lib/mock-exam-progress'
 import { BookMarkdown } from '@/components/book-problems-view'
+import { M } from '@/components/math'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -91,6 +92,23 @@ function ExamCountdown() {
   )
 }
 
+// ── Texto corto con math inline ($...$) para chips y píldoras ────────────────
+/** Renderiza prosa mezclada con fragmentos $...$ como math de KaTeX. */
+function InlineMathText({ text }: { text: string }) {
+  const parts = text.split(/(\$[^$]+\$)/g).filter(Boolean)
+  return (
+    <>
+      {parts.map((p, i) =>
+        p.startsWith('$') && p.endsWith('$') && p.length > 2 ? (
+          <M key={i}>{p.slice(1, -1)}</M>
+        ) : (
+          <span key={i}>{p}</span>
+        ),
+      )}
+    </>
+  )
+}
+
 // ── Botones de enlace teórico ────────────────────────────────────────────────
 function TheoryLinkChips({ links }: { links: TheoryLink[] }) {
   const { setView } = useUI()
@@ -113,6 +131,8 @@ function TheoryLinkChips({ links }: { links: TheoryLink[] }) {
 }
 
 // ── Solución de siete bloques ────────────────────────────────────────────────
+// El bloque «Resultado» se renderiza como una tarjeta de RESPUESTA FINAL
+// visualmente inconfundible: borde grueso esmeralda + \boxed{} en el contenido.
 function SolutionView({ literal }: { literal: ExamLiteral }) {
   return (
     <div className="space-y-3 rounded-lg border border-emerald-200/70 bg-emerald-50/30 p-3.5 dark:border-emerald-900/50 dark:bg-emerald-950/20 sm:p-4">
@@ -122,6 +142,21 @@ function SolutionView({ literal }: { literal: ExamLiteral }) {
       <ol className="space-y-3">
         {literal.solution.map((block, i) => {
           const meta = SOLUTION_BLOCK_META[block.kind]
+          if (block.kind === 'result') {
+            return (
+              <li key={i} className="w-full">
+                <div className="rounded-lg border-2 border-emerald-400/90 bg-gradient-to-br from-emerald-50/90 to-white p-3.5 shadow-sm sm:p-4 dark:border-emerald-600/80 dark:from-emerald-950/50 dark:to-transparent">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />
+                    Respuesta final — literal ({literal.id})
+                  </div>
+                  <div className="mt-2 min-w-0 text-[13px] leading-relaxed text-foreground/90 sm:text-sm">
+                    <BookMarkdown text={block.text} />
+                  </div>
+                </div>
+              </li>
+            )
+          }
           return (
             <li key={i} className="flex gap-3">
               <span
@@ -186,7 +221,7 @@ function LiteralBlock({
           </div>
           {literal.usesFrom && (
             <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-teal-100/60 px-2 py-0.5 text-[11px] font-medium text-teal-800 dark:bg-teal-950/40 dark:text-teal-300">
-              <ListOrdered className="h-3 w-3" aria-hidden /> {literal.usesFrom}
+              <ListOrdered className="h-3 w-3 shrink-0" aria-hidden /> <InlineMathText text={literal.usesFrom} />
             </div>
           )}
         </div>
@@ -260,9 +295,9 @@ function LiteralBlock({
             <Lightbulb className="h-3.5 w-3.5" aria-hidden /> Pistas
           </div>
           {literal.hints.map((h, i) => (
-            <p key={i} className="text-[13px] leading-relaxed text-amber-900/80 dark:text-amber-200/80">
+            <div key={i} className="text-[13px] leading-relaxed text-amber-900/80 dark:text-amber-200/80">
               <BookMarkdown text={h} />
-            </p>
+            </div>
           ))}
         </div>
       )}

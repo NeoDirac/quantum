@@ -218,3 +218,11 @@
     border-radius: 4px;
   }
 }
+
+  /* ── Simulacro del examen: respuestas finales en caja ───────────────────── */
+  /* KaTeX dibuja \boxed{} con un borde de 0.04em (~0.6px) casi invisible.    */
+  /* Las respuestas de los literales deben saltar a la vista: borde notable. */
+  .katex .fbox {
+    border: 0.09em solid currentColor;
+    border-radius: 3px;
+  }

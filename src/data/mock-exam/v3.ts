@@ -4,6 +4,10 @@
 // P1 · El álgebra del momento angular: la escalera de L± (L34–L35)
 // P2 · Hidrógeno: BO, espectro en unidades atómicas, masa reducida y series
 // P3 · Espín⊗espacio y el átomo de helio (L40 + L44)
+//
+// Estilo de esta versión: NINGÚN paso «al aire». Cada ecuación viene precedida
+// de la manipulación que la produce y seguida de su porqué. El bloque «result»
+// es una RESPUESTA en caja (\boxed{}) que se distingue del resto.
 // ════════════════════════════════════════════════════════════════════════════
 
 import type { ExamProblem, MockExamVersion } from './types'
@@ -33,7 +37,7 @@ const P1: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'Establecer el álgebra: los conmutadores de componentes, la prueba de que $\\hat L^2$ conmuta con $\\hat L_z$ y el corolario de la base común $|\\ell m\\rangle$.',
+          text: 'Establecer el álgebra: los conmutadores de componentes, la prueba de que $\\hat L^2$ conmuta con $\\hat L_z$ (expansión completa) y el corolario de la base común $|\\ell m\\rangle$.',
         },
         {
           kind: 'knowledge',
@@ -41,19 +45,19 @@ const P1: ExamProblem = {
         },
         {
           kind: 'approach',
-          text: 'Se parte de los conmutadores de componentes (señal de nacimiento del momento angular). Para $[\\hat L^2,\\hat L_z]$ se expande $\\hat L^2$ en sus tres cuadrados y se usa la antisimetría del conmutador.',
+          text: 'Se parte de los conmutadores de componentes (señal de nacimiento del momento angular). Para $[\\hat L^2,\\hat L_z]$ se expande $\\hat L^2$ en sus tres cuadrados y se usa la antisimetría del conmutador — cada línea con su regla.',
         },
         {
           kind: 'development',
-          text: 'El álgebra fundamental:\n$$\\left[\\hat L_{x},\\hat L_{y}\\right]=i\\hbar\\hat L_{z}\\quad\\text{y cíclicas}\\ \\left(\\left[\\hat L_{y},\\hat L_{z}\\right]=i\\hbar\\hat L_{x},\\ \\left[\\hat L_{z},\\hat L_{x}\\right]=i\\hbar\\hat L_{y}\\right).$$\nAhora, con $\\hat L^{2}=\\hat L_{x}^{2}+\\hat L_{y}^{2}+\\hat L_{z}^{2}$:\n$$\\left[\\hat L^{2},\\hat L_{z}\\right]=\\left[\\hat L_{x}^{2},\\hat L_{z}\\right]+\\left[\\hat L_{y}^{2},\\hat L_{z}\\right]+\\underbrace{\\left[\\hat L_{z}^{2},\\hat L_{z}\\right]}_{=0}$$\n$$=\\hat L_{x}\\left[\\hat L_{x},\\hat L_{z}\\right]+\\left[\\hat L_{x},\\hat L_{z}\\right]\\hat L_{x}+\\hat L_{y}\\left[\\hat L_{y},\\hat L_{z}\\right]+\\left[\\hat L_{y},\\hat L_{z}\\right]\\hat L_{y}$$\n$$=\\hat L_{x}\\left(-i\\hbar\\hat L_{y}\\right)+\\left(-i\\hbar\\hat L_{y}\\right)\\hat L_{x}+\\hat L_{y}\\left(i\\hbar\\hat L_{x}\\right)+\\left(i\\hbar\\hat L_{x}\\right)\\hat L_{y}=0$$\n(los términos se cancelan en pares). **Consecuencia:** $\\hat L^2$ y $\\hat L_z$ son compatibles → base común de autoestados\n$$\\hat L^{2}\\left|\\ell m\\right\\rangle=\\lambda\\left|\\ell m\\right\\rangle,\\qquad \\hat L_{z}\\left|\\ell m\\right\\rangle=\\hbar m\\left|\\ell m\\right\\rangle,$$\ndonde $\\lambda$ y $m$ (con unidades de $\\hbar^2$ y $\\hbar$) están por determinarse — eso hará la escalera.',
+          text: '**Paso 1 — El álgebra fundamental:**\n$$\\left[\\hat L_{x},\\hat L_{y}\\right]=i\\hbar\\hat L_{z}\\quad\\text{y cíclicas}\\ \\left(\\left[\\hat L_{y},\\hat L_{z}\\right]=i\\hbar\\hat L_{x},\\ \\left[\\hat L_{z},\\hat L_{x}\\right]=i\\hbar\\hat L_{y}\\right).$$\n**Paso 2 — La expansión de $[\\hat L^{2},\\hat L_{z}]$.** Con $\\hat L^{2}=\\hat L_{x}^{2}+\\hat L_{y}^{2}+\\hat L_{z}^{2}$ y linealidad del conmutador:\n$$\\left[\\hat L^{2},\\hat L_{z}\\right]=\\left[\\hat L_{x}^{2},\\hat L_{z}\\right]+\\left[\\hat L_{y}^{2},\\hat L_{z}\\right]+\\underbrace{\\left[\\hat L_{z}^{2},\\hat L_{z}\\right]}_{=0}$$\n(el tercer bloque es cero porque cualquier operador conmuta consigo mismo). Para los cuadrados se usa la regla del producto $[\\hat A\\hat B,\\hat C]=\\hat A[\\hat B,\\hat C]+[\\hat A,\\hat C]\\hat B$:\n$$\\left[\\hat L_{x}^{2},\\hat L_{z}\\right]=\\hat L_{x}\\left[\\hat L_{x},\\hat L_{z}\\right]+\\left[\\hat L_{x},\\hat L_{z}\\right]\\hat L_{x}=\\hat L_{x}\\left(-i\\hbar\\hat L_{y}\\right)+\\left(-i\\hbar\\hat L_{y}\\right)\\hat L_{x}$$\n$$\\left[\\hat L_{y}^{2},\\hat L_{z}\\right]=\\hat L_{y}\\left[\\hat L_{y},\\hat L_{z}\\right]+\\left[\\hat L_{y},\\hat L_{z}\\right]\\hat L_{y}=\\hat L_{y}\\left(i\\hbar\\hat L_{x}\\right)+\\left(i\\hbar\\hat L_{x}\\right)\\hat L_{y}$$\nSumando las dos líneas, los términos se **cancelan en pares** ($-i\\hbar\\hat L_{x}\\hat L_{y}+i\\hbar\\hat L_{y}\\hat L_{x}$ y $-i\\hbar\\hat L_{y}\\hat L_{x}+i\\hbar\\hat L_{x}\\hat L_{y}$):\n$$\\left[\\hat L^{2},\\hat L_{z}\\right]=0.\\qquad\\checkmark$$\n**Paso 3 — La consecuencia.** $\\hat L^2$ y $\\hat L_z$ son compatibles ⇒ base común de autoestados (teorema de observables que conmutan):\n$$\\hat L^{2}\\left|\\ell m\\right\\rangle=\\lambda\\left|\\ell m\\right\\rangle,\\qquad \\hat L_{z}\\left|\\ell m\\right\\rangle=\\hbar m\\left|\\ell m\\right\\rangle,$$\ndonde $\\lambda$ y $m$ (con unidades de $\\hbar^2$ y $\\hbar$) están por determinarse — eso hará la escalera.',
         },
         {
           kind: 'justification',
-          text: 'Se usó la regla del producto $[\\hat A\\hat B,\\hat C]=\\hat A[\\hat B,\\hat C]+[\\hat A,\\hat C]\\hat B$ y la antisimetría $[\\hat A,\\hat C]=-[\\hat C,\\hat A]$: los bloques que contienen al propio $\\hat L_z$ conmutan trivialmente, y los otros dos se cancelan en pares. El teorema de compatibilidad es el que autoriza etiquetar con DOS números.',
+          text: 'Se usó la regla del producto $[\\hat A\\hat B,\\hat C]=\\hat A[\\hat B,\\hat C]+[\\hat A,\\hat C]\\hat B$ (se deriva de la bilinealidad) y la antisimetría $[\\hat A,\\hat C]=-[\\hat C,\\hat A]$: los bloques que contienen al propio $\\hat L_z$ conmutan trivialmente, y los otros dos se cancelan en pares — por eso cualquier **cuadrado** de componente conmuta con $\\hat L^2$... y cualquier par que no sea «una componente y el cuadrado total» NO conmuta. El teorema de compatibilidad es el que autoriza etiquetar con DOS números.',
         },
         {
           kind: 'result',
-          text: '$[\\hat L_x,\\hat L_y]=i\\hbar\\hat L_z$ (cíclicas) y $[\\hat L^2,\\hat L_z]=0$ → base común $|\\ell m\\rangle$.',
+          text: '$$\\boxed{\\,\\left[\\hat L_{x},\\hat L_{y}\\right]=i\\hbar\\hat L_{z}\\ \\left(\\text{y cíclicas}\\right),\\qquad \\left[\\hat L^{2},\\hat L_{z}\\right]=0\\,}$$\n$$\\boxed{\\,\\Rightarrow\\ \\ \\text{base común}\\ \\left|\\ell m\\right\\rangle:\\ \\ \\hat L^{2}|\\ell m\\rangle=\\lambda|\\ell m\\rangle,\\quad \\hat L_{z}|\\ell m\\rangle=\\hbar m|\\ell m\\rangle\\,}$$\n($\\lambda$ y $m$ todavía incógnitas — los fija la escalera).',
         },
         {
           kind: 'interpretation',
@@ -76,7 +80,7 @@ const P1: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'Construir $\\hat L_\\pm$, probar su conmutador con $\\hat L_z$ y demostrar la propiedad de «desplazamiento» de los autoestados.',
+          text: 'Construir $\\hat L_\\pm$, probar su conmutador con $\\hat L_z$ (término a término) y demostrar la propiedad de «desplazamiento» de los autoestados — el argumento completo, no solo la conclusión.',
         },
         {
           kind: 'knowledge',
@@ -88,15 +92,15 @@ const P1: ExamProblem = {
         },
         {
           kind: 'development',
-          text: 'El conmutador:\n$$\\left[\\hat L_{z},\\hat L_{\\pm}\\right]=\\left[\\hat L_{z},\\hat L_{x}\\right]\\pm i\\left[\\hat L_{z},\\hat L_{y}\\right]=i\\hbar\\hat L_{y}\\pm i\\left(-i\\hbar\\hat L_{x}\\right)=\\pm\\hbar\\left(\\hat L_{x}\\pm i\\hat L_{y}\\right)=\\pm\\hbar\\hat L_{\\pm}.$$\n(Y además $\\left[\\hat L^{2},\\hat L_{\\pm}\\right]=0$ — cada $\\hat L_i$ conmuta con $\\hat L^2$.)\n**El desplazamiento:** sobre $|\\ell m\\rangle$ con $\\hat L_z|\\ell m\\rangle=\\hbar m|\\ell m\\rangle$:\n$$\\hat L_{z}\\left(\\hat L_{\\pm}|\\ell m\\rangle\\right)=\\left(\\hat L_{\\pm}\\hat L_{z}+\\left[\\hat L_{z},\\hat L_{\\pm}\\right]\\right)|\\ell m\\rangle=\\hat L_{\\pm}\\hbar m|\\ell m\\rangle\\pm\\hbar\\hat L_{\\pm}|\\ell m\\rangle$$\n$$=\\hbar\\left(m\\pm1\\right)\\left(\\hat L_{\\pm}|\\ell m\\rangle\\right).$$\nEs decir: si $\\hat L_\\pm|\\ell m\\rangle\\neq0$, es autoestado de $\\hat L_z$ con $m\\pm1$ — **y** de $\\hat L^2$ con el mismo $\\lambda$ (porque $[\\hat L^2,\\hat L_\\pm]=0$): la escalera sube y baja $m$ sin tocar $\\ell$.',
+          text: '**Paso 1 — El conmutador (término a término).** Por linealidad:\n$$\\left[\\hat L_{z},\\hat L_{\\pm}\\right]=\\left[\\hat L_{z},\\hat L_{x}\\right]\\pm i\\left[\\hat L_{z},\\hat L_{y}\\right]=\\left(i\\hbar\\hat L_{y}\\right)\\pm i\\left(-i\\hbar\\hat L_{x}\\right)=\\pm\\hbar\\left(\\hat L_{x}\\pm i\\hat L_{y}\\right)=\\pm\\hbar\\hat L_{\\pm},$$\n(usando $[\\hat L_z,\\hat L_x]=i\\hbar\\hat L_y$ y $[\\hat L_z,\\hat L_y]=-i\\hbar\\hat L_x$ — las cíclicas del literal a, con la antisimetría). Además $[\\hat L^{2},\\hat L_{\\pm}]=0$ — porque $\\hat L_{\\pm}$ es combinación lineal de $\\hat L_x,\\hat L_y$ y **ambas** conmutan con $\\hat L^2$ (el cuadrado conmuta con cada componente).\n**Paso 2 — El desplazamiento.** Se evalúa $\\hat L_{z}\\left(\\hat L_{\\pm}|\\ell m\\rangle\\right)$ insertando la identidad $\\hat L_{\\pm}\\hat L_{z}=\\hat L_{z}\\hat L_{\\pm}\\mp\\hbar\\hat L_{\\pm}$ (reordenando el conmutador del Paso 1):\n$$\\hat L_{z}\\left(\\hat L_{\\pm}|\\ell m\\rangle\\right)=\\left(\\hat L_{\\pm}\\hat L_{z}\\pm\\hbar\\hat L_{\\pm}\\right)|\\ell m\\rangle=\\hat L_{\\pm}\\left(\\hbar m|\\ell m\\rangle\\right)\\pm\\hbar\\left(\\hat L_{\\pm}|\\ell m\\rangle\\right)$$\n$$=\\hbar\\left(m\\pm1\\right)\\left(\\hat L_{\\pm}|\\ell m\\rangle\\right).$$\nEs decir: si $\\hat L_\\pm|\\ell m\\rangle\\neq0$, es autoestado de $\\hat L_z$ con $m\\pm1$. Y de $\\hat L^2$ con el mismo $\\lambda$:\n$$\\hat L^{2}\\left(\\hat L_{\\pm}|\\ell m\\rangle\\right)=\\hat L_{\\pm}\\hat L^{2}|\\ell m\\rangle=\\lambda\\left(\\hat L_{\\pm}|\\ell m\\rangle\\right)$$\n(por $[\\hat L^2,\\hat L_\\pm]=0$). La escalera sube y baja $m$ **sin tocar $\\ell$**.',
         },
         {
           kind: 'justification',
-          text: 'Todo el poder viene de un patrón de dos líneas: si $[\\hat A,\\hat B]=c\\hat B$ con $c$ constante, $\\hat B$ convierte autoestados de $\\hat A$ en autoestados con autovalor desplazado. Es la misma estructura de $[\\hat H,a^\\dagger]\\ldots$ del oscilador — la razón de que ambas escaleras funcionen idéntico.',
+          text: 'Todo el poder viene de un patrón de dos líneas: si $[\\hat A,\\hat B]=c\\hat B$ con $c$ constante, $\\hat B$ convierte autoestados de $\\hat A$ en autoestados con autovalor desplazado (la demostración del Paso 2 es genérica — cambia solo el conmutador). Es la misma estructura de $[\\hat H,a^\\dagger]$ del oscilador: la razón de que ambas escaleras funcionen idéntico.',
         },
         {
           kind: 'result',
-          text: '$[\\hat L_z,\\hat L_\\pm]=\\pm\\hbar\\hat L_\\pm$ ⇒ $\\hat L_\\pm|\\ell m\\rangle\\propto|\\ell,m\\pm1\\rangle$ (mismo $\\lambda$).',
+          text: '$$\\boxed{\\,\\left[\\hat L_{z},\\hat L_{\\pm}\\right]=\\pm\\hbar\\hat L_{\\pm},\\qquad \\left[\\hat L^{2},\\hat L_{\\pm}\\right]=0\\,}$$\n$$\\boxed{\\,\\hat L_{\\pm}|\\ell m\\rangle\\propto|\\ell,m\\pm1\\rangle\\ \\left(\\text{mismo }\\lambda,\\ \\text{si no se anula}\\right)\\,}$$',
         },
         {
           kind: 'interpretation',
@@ -120,7 +124,7 @@ const P1: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'El corazón de la derivación: cerrar la escalera por positividad de la norma, y extraer $\\hbar^2\\ell(\\ell+1)$ con $m\\in\\{-\\ell,\\dots,\\ell\\}$.',
+          text: 'El corazón de la derivación: cerrar la escalera por positividad de la norma (con las factorizaciones de $\\hat L_\\pm$ **derivadas**), y extraer $\\hbar^2\\ell(\\ell+1)$ con $m\\in\\{-\\ell,\\dots,\\ell\\}$ — cada paso encadenado al anterior.',
         },
         {
           kind: 'knowledge',
@@ -128,19 +132,19 @@ const P1: ExamProblem = {
         },
         {
           kind: 'approach',
-          text: 'El «paso estrella» del curso: la **norma acota la escalera**. Si $m$ pudiera crecer sin límite, $\\langle\\hat L_z^2\\rangle$ superaría a $\\langle\\hat L^2\\rangle$ — imposible porque $\\hat L^2-\\hat L_z^2=\\hat L_x^2+\\hat L_y^2$ tiene esperanza no negativa. Entonces hay tope y fondo; evaluando $\\lambda$ en los extremos se cierra el sistema.',
+          text: 'El «paso estrella» del curso: la **norma acota la escalera**. Si $m$ pudiera crecer sin límite, $\\langle\\hat L_z^2\\rangle$ superaría a $\\langle\\hat L^2\\rangle$ — imposible. Entonces hay tope y fondo; evaluando $\\lambda$ en los extremos se cierra el sistema.',
         },
         {
           kind: 'development',
-          text: '**Cota:** para cualquier $|\\ell m\\rangle$,\n$$\\langle\\hat L^{2}\\rangle-\\langle\\hat L_{z}^{2}\\rangle=\\langle\\hat L_{x}^{2}+\\hat L_{y}^{2}\\rangle\\ge0\\ \\Rightarrow\\ \\hbar^{2}m^{2}\\le\\lambda.$$\nSi la escalera no tuviera tope, $m$ crecería sin límite y violaría la cota: debe existir un **tope** $|\\ell,m_\\text{tope}\\rangle$ con $\\hat L_+|\\ell,m_\\text{tope}\\rangle=0$ y un **fondo** $|\\ell,m_\\text{fondo}\\rangle$ con $\\hat L_-|\\ell,m_\\text{fondo}\\rangle=0$ (si no fueran cero, serían autoestados con $m$ mayor/menor — contradicción con tope/fondo).\n**Evaluando en el tope** (con $\\hat L_-\\hat L_+=\\hat L^2-\\hat L_z^2-\\hbar\\hat L_z$):\n$$0=\\langle\\ell,m_\\text{tope}|\\hat L_-\\hat L_+|\\ell,m_\\text{tope}\\rangle=\\lambda-\\hbar^{2}m_\\text{tope}\\left(m_\\text{tope}+1\\right)\\ \\Rightarrow\\ \\lambda=\\hbar^{2}m_\\text{tope}\\left(m_\\text{tope}+1\\right).$$\n**En el fondo** (con $\\hat L_+\\hat L_-=\\hat L^2-\\hat L_z^2+\\hbar\\hat L_z$):\n$$\\lambda=\\hbar^{2}m_\\text{fondo}\\left(m_\\text{fondo}-1\\right).$$\n**Igualando** las dos formas de $\\lambda$:\n$$m_\\text{tope}\\left(m_\\text{tope}+1\\right)=m_\\text{fondo}\\left(m_\\text{fondo}-1\\right)\\ \\Rightarrow\\ \\left(m_\\text{tope}+m_\\text{fondo}\\right)\\left(m_\\text{tope}-m_\\text{fondo}+1\\right)=0.$$\nComo $m_\\text{tope}\\ge m_\\text{fondo}$, el segundo factor es positivo: $m_\\text{fondo}=-m_\\text{tope}$. Definiendo $\\ell\\equiv m_\\text{tope}$:\n$$\\lambda=\\hbar^{2}\\ell\\left(\\ell+1\\right),\\qquad m\\in\\left\\{-\\ell,-\\ell+1,\\dots,\\ell\\right\\}.$$\n',
+          text: '**Paso 0 — Las factorizaciones (derivadas, no citadas).** Se expande el producto:\n$$\\hat L_{+}\\hat L_{-}=\\left(\\hat L_{x}+i\\hat L_{y}\\right)\\left(\\hat L_{x}-i\\hat L_{y}\\right)=\\hat L_{x}^{2}+\\hat L_{y}^{2}+i\\left(\\hat L_{y}\\hat L_{x}-\\hat L_{x}\\hat L_{y}\\right)=\\left(\\hat L^{2}-\\hat L_{z}^{2}\\right)-i\\left[\\hat L_{x},\\hat L_{y}\\right]$$\n$$=\\left(\\hat L^{2}-\\hat L_{z}^{2}\\right)+\\hbar\\hat L_{z},$$\n(usando $[\\hat L_x,\\hat L_y]=i\\hbar\\hat L_z$). Análogamente (el signo del conmutador se voltea):\n$$\\hat L_{-}\\hat L_{+}=\\left(\\hat L^{2}-\\hat L_{z}^{2}\\right)-\\hbar\\hat L_{z}.$$\n**Paso 1 — La cota.** Para cualquier estado $|\\ell m\\rangle$:\n$$\\langle\\hat L^{2}\\rangle-\\langle\\hat L_{z}^{2}\\rangle=\\langle\\hat L_{x}^{2}+\\hat L_{y}^{2}\\rangle\\ge0,$$\nporque $\\langle\\hat L_{x}^{2}\\rangle=\\|\\hat L_{x}|\\ell m\\rangle\\|^{2}\\ge0$ y lo mismo $\\hat L_y$ (¡esa es la razón!). Evaluado en un autoestado: $\\lambda-\\hbar^{2}m^{2}\\ge0$.\n**Paso 2 — Tope y fondo.** Si la escalera no tuviera tope, subir $m$ para siempre violaría la cota: debe existir un **tope** $|\\ell,m_{\\text{tope}}\\rangle$ con $\\hat L_{+}|\\ell,m_{\\text{tope}}\\rangle=0$ (si no fuera cero, sería autoestado con $m$ mayor — contradicción con tope). Igual de necesario un **fondo** con $\\hat L_{-}|\\ell,m_{\\text{fondo}}\\rangle=0$.\n**Paso 3 — Evaluar $\\lambda$ en los extremos.** En el tope, usando la factorización de $\\hat L_-\\hat L_+$ del Paso 0:\n$$0=\\langle\\ell,m_{\\text{tope}}|\\,\\hat L_{-}\\hat L_{+}\\,|\\ell,m_{\\text{tope}}\\rangle=\\left\\langle\\ell m\\left|\\left(\\hat L^{2}-\\hat L_{z}^{2}-\\hbar\\hat L_{z}\\right)\\right|\\ell m\\right\\rangle=\\lambda-\\hbar^{2}m_{\\text{tope}}\\left(m_{\\text{tope}}+1\\right)$$\n— es la norma de $\\hat L_+|\\ell m_{\\text{tope}}\\rangle$ al cuadrado, y ese vector es cero. En el fondo, con la factorización de $\\hat L_+\\hat L_-$:\n$$\\lambda=\\hbar^{2}m_{\\text{fondo}}\\left(m_{\\text{fondo}}-1\\right).$$\n**Paso 4 — Igualar.** Las dos expresiones de la MISMA $\\lambda$:\n$$m_{\\text{tope}}\\left(m_{\\text{tope}}+1\\right)=m_{\\text{fondo}}\\left(m_{\\text{fondo}}-1\\right)\\ \\Longrightarrow\\ \\left(m_{\\text{tope}}+m_{\\text{fondo}}\\right)\\left(m_{\\text{tope}}-m_{\\text{fondo}}+1\\right)=0,$$\n(ya que restando y factorizando: $m_t^2+m_t-m_f^2+m_f=(m_t+m_f)(m_t-m_f+1)$). Como $m_\\text{tope}\\ge m_\\text{fondo}$, el segundo factor es $\\ge1>0$: entonces $m_\\text{fondo}=-m_\\text{tope}$. **Definiendo $\\ell\\equiv m_\\text{tope}$:**\n$$\\lambda=\\hbar^{2}\\ell\\left(\\ell+1\\right),\\qquad m\\in\\left\\{-\\ell,-\\ell+1,\\dots,\\ell\\right\\},\\qquad \\text{(}2\\ell+1\\ \\text{peldaños de estados).}$$\n',
         },
         {
           kind: 'justification',
-          text: 'Cada paso es inexorable: la positividad da la cota; la cota obliga a que la escalera se detenga; la anulación de $\\hat L_\\pm$ en los extremos permite evaluar $\\lambda$ de dos maneras; y la igualdad fuerza $m_\\text{fondo}=-m_\\text{tope}$ — la simetría de la escalera alrededor de 0. Nada se postuló: el espectro se **ganó**.',
+          text: 'Cada paso es inexorable y cada uno usó al anterior: las factorizaciones (Paso 0) se derivaron expandiendo; la positividad (Paso 1) es norma de vectores; la cota obliga a que la escalera se detenga (Paso 2); la anulación de $\\hat L_\\pm$ en los extremos permite evaluar $\\lambda$ de dos maneras (Paso 3); y la igualdad fuerza $m_\\text{fondo}=-m_\\text{tope}$ — la simetría de la escalera alrededor de 0 (Paso 4, con la factorización de la resta explícita). Nada se postuló: el espectro se **ganó**.',
         },
         {
           kind: 'result',
-          text: '$$\\hat L^{2}|\\ell m\\rangle=\\hbar^{2}\\ell\\left(\\ell+1\\right)|\\ell m\\rangle,\\qquad \\hat L_{z}|\\ell m\\rangle=\\hbar m|\\ell m\\rangle,\\qquad m=-\\ell,\\dots,\\ell.$$',
+          text: '$$\\boxed{\\,\\hat L^{2}|\\ell m\\rangle=\\hbar^{2}\\ell\\left(\\ell+1\\right)|\\ell m\\rangle,\\qquad \\hat L_{z}|\\ell m\\rangle=\\hbar m|\\ell m\\rangle,\\qquad m=-\\ell,-\\ell+1,\\dots,\\ell\\,}$$\nTope: $\\hat L_{+}|\\ell\\ell\\rangle=0$ · fondo: $\\hat L_{-}|\\ell,{-\\ell}\\rangle=0$ · $\\lambda=\\hbar^2\\ell(\\ell+1)$.',
         },
         {
           kind: 'interpretation',
@@ -163,7 +167,7 @@ const P1: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'Contar los peldaños $N=2\\ell$, concluir $\\ell\\in\\{0,\\tfrac12,1,\\tfrac32,\\dots\\}$, y separar orbital (entero) de general (semi-entero permitido) conectando con la degeneración del hidrógeno.',
+          text: 'Contar los peldaños $N=2\\ell$ (con el argumento de por qué debe ser entero), concluir $\\ell\\in\\{0,\\tfrac12,1,\\tfrac32,\\dots\\}$, y separar orbital (entero, por monodromía) de general (semi-entero permitido) conectando con la degeneración del hidrógeno.',
         },
         {
           kind: 'knowledge',
@@ -171,19 +175,19 @@ const P1: ExamProblem = {
         },
         {
           kind: 'approach',
-          text: 'Los peldaños de $-\\ell$ a $+\\ell$ son $2\\ell$ y deben ser un número **entero** de pasos de $\\hbar$. La exigencia extra del orbital ($Y$ unívoca) fuerza $\\ell$ entero; sin ella, el semi-entero es consistente — y la naturaleza lo usa para el espín.',
+          text: 'Los peldaños de $-\\ell$ a $+\\ell$ son $2\\ell$ y deben ser un número **entero** de pasos de $\\hbar$ (la escalera sube de a 1 en 1). La exigencia extra del orbital ($Y$ unívoca) fuerza $\\ell$ entero; sin ella, el semi-entero es consistente — y la naturaleza lo usa para el espín.',
         },
         {
           kind: 'development',
-          text: '**Conteo:** de $m=-\\ell$ a $m=+\\ell$ hay $2\\ell$ pasos de $\\hbar$; el número de peldaños debe ser entero:\n$$N=2\\ell\\in\\mathbb{Z}\\ \\Rightarrow\\ \\ell=0,\\tfrac{1}{2},1,\\tfrac{3}{2},2,\\dots$$\nCada escalera fija tiene $2\\ell+1$ estados (los $m$ desde $-\\ell$ hasta $\\ell$).\n**Orbital vs general:** para el momento angular **orbital** la función de onda $Y_\\ell^m(\\phi,\\theta)\\propto P_\\ell^{m}\\left(\\cos\\phi\\right)e^{im\\theta}$ debe ser unívoca — la monodromía exige $m$ entero y (por el rango $|m|\\le\\ell$) también $\\ell$ entero. Sin la exigencia orbital, el semi-entero es perfectamente consistente con el álgebra: **es el espín** (electrones: $\\ell=s=\\tfrac12$ con 2 peldaños $\\pm\\tfrac12$).\n**Bosones y fermiones:** la tabla del curso: espín entero → bosones ($\\Psi$ simétrica); espín semi-entero → fermiones ($\\Psi$ antisimétrica).\n**Conexión con el hidrógeno:** para cada $n$ del átomo, $\\ell=0\\dots n-1$ aporta $2\\ell+1$ estados $m$:\n$$\\sum_{\\ell=0}^{n-1}\\left(2\\ell+1\\right)=n^{2}\\ \\text{— la degeneración del hidrógeno}$$\n(cada peldaño $m$ de cada escalera $\\ell$ es un estado con la MISMA energía).',
+          text: '**Paso 1 — El conteo.** De $m=-\\ell$ a $m=+\\ell$ la escalera da $2\\ell$ pasos de $\\hbar$ (sube de a 1 en 1 — literal b). El número de pasos es un entero (no se puede dar «medio paso»):\n$$N=2\\ell\\in\\mathbb{Z}\\ \\Longrightarrow\\ \\ell=0,\\tfrac{1}{2},1,\\tfrac{3}{2},2,\\dots$$\nCada escalera fija tiene $N+1=2\\ell+1$ estados (los $m$ desde $-\\ell$ hasta $\\ell$, contando extremos).\n**Paso 2 — Orbital vs general.** Para el momento angular **orbital** la función de onda $Y_\\ell^{m}\\left(\\phi,\\theta\\right)\\propto P_\\ell^{m}\\left(\\cos\\phi\\right)e^{im\\theta}$ debe ser **unívoca** al girar el azimutal — la monodromía exige $m\\in\\mathbb Z$, y como $|m|\\le\\ell$ y los peldaños son de 1, también $\\ell$ entero. La exigencia es **topológica** (la del ángulo), no algebraica: el álgebra de escalera del literal c **no distingue** — sin la exigencia orbital, el semi-entero es perfectamente consistente: **es el espín** (electrones: $s=\\tfrac12$ con 2 peldaños $\\pm\\tfrac12$).\n**Paso 3 — Bosones y fermiones (la tabla del curso):** espín entero → bosones ($\\Psi$ simétrica); espín semi-entero → fermiones ($\\Psi$ antisimétrica).\n**Paso 4 — La conexión con el hidrógeno.** Para cada $n$ del átomo, $\\ell=0\\dots n-1$ aporta $2\\ell+1$ estados $m$:\n$$\\sum_{\\ell=0}^{n-1}\\left(2\\ell+1\\right)=2\\cdot\\tfrac{\\left(n-1\\right)n}{2}+n=n^{2}\\ \\ \\text{— la degeneración del hidrógeno}$$\n(cada peldaño $m$ de cada escalera $\\ell$ es un estado con la MISMA energía — la fórmula de la pregunta 2 de la versión 2).',
         },
         {
           kind: 'justification',
-          text: 'El conteo $N=2\\ell$ es la única aritmética pendiente tras el literal (c). La distinción orbital/general no es un capricho: el álgebra de escalera **no distingue** — la univocidad topológica de la función orbital sí. Por eso el espín semi-entero no es una excentricidad: es la misma escalera sin la exigencia de univocidad.',
+          text: 'El conteo $N=2\\ell$ es la única aritmética pendiente tras el literal (c). La distinción orbital/general no es un capricho: el álgebra de escalera **no distingue** — la univocidad topológica de la función orbital sí. Por eso el espín semi-entero no es una excentricidad: es la misma escalera sin la exigencia de univocidad. El conteo $2\\ell+1$ por escalera es exactamente lo que el hidrógeno suma para su degeneración $n^2$.',
         },
         {
           kind: 'result',
-          text: '$\\ell=0,\\tfrac12,1,\\tfrac32,\\dots$ (general); orbital: $\\ell$ entero. $2\\ell+1$ estados por escalera; $n^2$ estados por nivel del hidrógeno.',
+          text: '$$\\boxed{\\,\\ell=0,\\tfrac{1}{2},1,\\tfrac{3}{2},\\dots\\ \\text{(general)},\\qquad \\text{orbital}:\\ \\ell\\in\\mathbb{Z}\\ \\text{(univocidad de }Y\\text{)}\\,}$$\n$$\\boxed{\\,2\\ell+1\\ \\text{estados por escalera};\\qquad \\sum_{\\ell=0}^{n-1}\\left(2\\ell+1\\right)=n^{2}\\ \\text{(degeneración del hidrógeno)}\\,}$$',
         },
         {
           kind: 'interpretation',
@@ -219,7 +223,7 @@ const P2: ExamProblem = {
   themeLabel: 'Átomo de hidrógeno',
   title: 'Del sistema de dos cuerpos al espectro observable',
   statement:
-    '**«From the two-body problem to the observable spectrum.»** Reduzca el sistema electrón–protón al problema efectivo de una partícula, calcule el espectro en unidades atómicas, cuantifique el efecto de la masa reducida y del espectro de emisín las series de Lyman y Balmer.',
+    '**«From the two-body problem to the observable spectrum.»** Reduzca el sistema electrón–protón al problema efectivo de una partícula, calcule el espectro en unidades atómicas, cuantifique el efecto de la masa reducida y del espectro de emisión las series de Lyman y Balmer.',
   minutes: 40,
   lectures: 'L27 (Bohr Hamiltonian, BO) · L30 (espectro) · anclas numéricas del curso',
   literals: [
@@ -234,7 +238,7 @@ const P2: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'Escribir el Hamiltoniano real y ejecutar la reducción a una partícula, con las dos justificaciones: escala de masas y separación exacta CM/relativa.',
+          text: 'Escribir el Hamiltoniano real y ejecutar la reducción a una partícula — la regla de la cadena completa, con la cancelación de términos cruzados a la vista — y las dos justificaciones: separación exacta CM/relativa y escala de masas.',
         },
         {
           kind: 'knowledge',
@@ -246,15 +250,15 @@ const P2: ExamProblem = {
         },
         {
           kind: 'development',
-          text: 'El «Bohr Hamiltonian» del sistema real:\n$$\\hat{\\mathcal H}=-\\frac{\\hbar^{2}}{2m_e}\\nabla_{1}^{2}-\\frac{\\hbar^{2}}{2m_p}\\nabla_{2}^{2}-\\frac{e^{2}}{4\\pi\\varepsilon_0|\\vec r_{1}-\\vec r_{2}|}.$$\nCon $\\vec R=\\tfrac{m_e\\vec r_1+m_p\\vec r_2}{M}$ y $\\vec r=\\vec r_1-\\vec r_2$, la regla de la cadena (los términos cruzados se cancelan — la maquinaria de §5.1) da **exactamente**:\n$$\\hat{\\mathcal H}=-\\frac{\\hbar^{2}}{2M}\\nabla_{R}^{2}-\\frac{\\hbar^{2}}{2\\mu}\\nabla_{r}^{2}-\\frac{e^{2}}{4\\pi\\varepsilon_0 r}.$$\n**El CM es un espectador:** $M=m_e+m_p\\approx1836\\,m_e$ — la cinética del CM es mil veces más «dura» de excitar; en el estado ligado el CM se mueve como partícula libre (sin interacción con $\\vec r$), y la física del átomo vive entera en la pieza relativa.\n**Masa reducida:**\n$$\\mu=\\frac{m_em_p}{m_e+m_p}=\\frac{m_e}{1+m_e/m_p}=m_e\\left(1-\\tfrac{1}{1836}+\\dots\\right)\\approx m_e.$$\n',
+          text: '**Paso 1 — El «Bohr Hamiltonian»** del sistema real:\n$$\\hat{\\mathcal H}=-\\frac{\\hbar^{2}}{2m_e}\\nabla_{1}^{2}-\\frac{\\hbar^{2}}{2m_p}\\nabla_{2}^{2}-\\frac{e^{2}}{4\\pi\\varepsilon_0|\\vec r_{1}-\\vec r_{2}|}.$$\n**Paso 2 — El cambio de variables.** $\\vec R=\\tfrac{m_e\\vec r_1+m_p\\vec r_2}{M}$, $\\vec r=\\vec r_1-\\vec r_2$, $M=m_e+m_p$; inversa: $\\vec r_1=\\vec R+\\tfrac{m_p}{M}\\vec r$, $\\vec r_2=\\vec R-\\tfrac{m_e}{M}\\vec r$ (se comprueba re-sustituyendo). Por la regla de la cadena, componente a componente:\n$$\\vec\\nabla_{1}=\\tfrac{m_e}{M}\\vec\\nabla_{R}+\\vec\\nabla_{r},\\qquad \\vec\\nabla_{2}=\\tfrac{m_p}{M}\\vec\\nabla_{R}-\\vec\\nabla_{r},$$\n(de $\\tfrac{\\partial R_x}{\\partial x_1}=\\tfrac{m_e}{M}$, $\\tfrac{\\partial r_x}{\\partial x_1}=1$, y análogas). Elevando al cuadrado aparecen los términos cruzados $\\pm$:\n$$\\nabla_{1}^{2}=\\tfrac{m_e^{2}}{M^{2}}\\nabla_{R}^{2}+\\tfrac{2m_e}{M}\\,\\vec\\nabla_{R}\\!\\cdot\\!\\vec\\nabla_{r}+\\nabla_{r}^{2},\\qquad \\nabla_{2}^{2}=\\tfrac{m_p^{2}}{M^{2}}\\nabla_{R}^{2}-\\tfrac{2m_p}{M}\\,\\vec\\nabla_{R}\\!\\cdot\\!\\vec\\nabla_{r}+\\nabla_{r}^{2}.$$\n**Paso 3 — La suma ponderada (con la cancelación a la vista).** Recolectando $\\tfrac{1}{m_e}\\nabla_1^2+\\tfrac{1}{m_p}\\nabla_2^2$:\n- coeficiente de $\\nabla_{R}^{2}$: $\\tfrac{m_e}{M^{2}}+\\tfrac{m_p}{M^{2}}=\\tfrac{1}{M}$ ✓\n- término cruzado: $\\tfrac{2}{M}-\\tfrac{2}{M}=0$ — **se cancela exactamente**\n- coeficiente de $\\nabla_{r}^{2}$: $\\tfrac{1}{m_e}+\\tfrac{1}{m_p}=\\tfrac{M}{m_em_p}=\\tfrac{1}{\\mu}$ — que **define** $\\mu$\n$$\\hat{\\mathcal H}=-\\frac{\\hbar^{2}}{2M}\\nabla_{R}^{2}-\\frac{\\hbar^{2}}{2\\mu}\\nabla_{r}^{2}-\\frac{e^{2}}{4\\pi\\varepsilon_0 r}.$$\nSin acoplo entre $\\vec R$ y $\\vec r$: el ansatz $\\Psi(\\vec R,\\vec r)=\\chi(\\vec R)\\varphi(\\vec r)$ parte la TISE (bloques de variables distintas — el mismo argumento de siempre) en una **partícula libre** de masa $M$ y una partícula de masa $\\mu$ en el coulombiano.\n**Paso 4 — Por qué ignorar al CM.** $M=m_e+m_p\\approx1836\\,m_e$: el CM es mil veces más pesado — su cinética es despreciable frente a la escala de energía de enlace; además está **desacoplado** (libre). En un átomo en reposo el CM está en el estado $k=0$: «un espectador». La única traza del protón en la física ligada:\n$$\\mu=\\frac{m_em_p}{M}=\\frac{m_e}{1+m_e/m_p}\\approx m_e\\left(1-\\tfrac{1}{1836}\\right)\\approx m_e.$$\n',
         },
         {
           kind: 'justification',
-          text: 'La cancelación de los términos cruzados de los laplacianos es el paso algebraico clave (regla de la cadena componente a componente). El «BO» del profesor en su versión cuántica exacta: no se fija el protón por capricho — se separa su movimiento (libre) del relativo, y como $M\\gg\\mu$, la escala de energías del CM (traslación) es despreciable frente a la de enlace.',
+          text: 'La reducción es **exacta** — la cancelación del Paso 3 es aritmética, no física. El «BO» del profesor en su versión cuántica: no se fija el protón por capricho — se separa su movimiento (libre, pesado) del relativo, y como $M\\gg\\mu$, la escala de energías del CM (traslación) es despreciable frente a la de enlace. La masa reducida $\\mu<m_e$ es la única memoria del protón en el espectro (el literal c la cuantifica).',
         },
         {
           kind: 'result',
-          text: 'Problema efectivo: una partícula de masa $\\mu\\approx m_e$ en $-\\tfrac{e^2}{4\\pi\\varepsilon_0r}$; el CM libre aparte. Toda la energía de enlace la determina $\\mu$.',
+          text: '$$\\boxed{\\,\\hat{\\mathcal H}=-\\tfrac{\\hbar^{2}}{2M}\\nabla_{R}^{2}-\\tfrac{\\hbar^{2}}{2\\mu}\\nabla_{r}^{2}-\\tfrac{e^{2}}{4\\pi\\varepsilon_{0}r},\\qquad \\mu=\\tfrac{m_{e}m_{p}}{m_{e}+m_{p}}\\approx m_{e}\\,}$$\nProblema efectivo: una partícula de masa $\\mu$ en el coulombiano; el CM libre aparte (espectador: $M\\approx1836\\,m_e$).',
         },
         {
           kind: 'interpretation',
@@ -277,7 +281,7 @@ const P2: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'Evaluar el espectro en las unidades atómicas del curso y extraer las anclas numéricas: $E_1$ y la energía de ionización.',
+          text: 'Evaluar el espectro en las unidades atómicas del curso (mostrando por qué «todo se vuelve 1») y extraer las anclas numéricas: $E_1$ y la energía de ionización.',
         },
         {
           kind: 'knowledge',
@@ -285,19 +289,19 @@ const P2: ExamProblem = {
         },
         {
           kind: 'approach',
-          text: 'En a.u. la fórmula se simplifica sola (todo se vuelve 1 salvo $n$); después se traduce a eV con la tabla de anclas: $\\text{Ha}=2\\,\\text{Ryd}$, $\\text{Ryd}=13{.}6$ eV.',
+          text: 'En a.u. cada constante de la fórmula vale 1 y desaparece — la fórmula colapsa a un número puro. Después se traduce a eV con la tabla de anclas: $\\text{Ha}=2\\,\\text{Ryd}$, $\\text{Ryd}=13{.}6$ eV.',
         },
         {
           kind: 'development',
-          text: 'En unidades atómicas ($\\mu\\approx m_e\\to1$):\n$$E_{n}=-\\frac{1}{2n^{2}}\\ \\text{Ha}=-\\frac{1}{n^{2}}\\ \\text{Ryd}.$$\nEl estado fundamental:\n$$E_{1}=-\\tfrac{1}{2}\\ \\text{Ha}=-1\\ \\text{Ryd}=-13{.}6\\ \\text{eV}.$$\n**Energía de ionización:** la energía mínima para arrancar el electrón del base es $|E_1|$:\n$$E_\\text{ion}=13{.}6\\ \\text{eV}.$$\nNiveles superiores: $E_n$ se acerca a 0 por debajo ($E_2=-3{.}4$ eV, $E_3=-1{.}51$ eV, …) — el continuo de ionización empieza en $E=0$.',
+          text: '**Paso 1 — Colapso a unidades atómicas.** En a.u. ($\\mu\\approx m_e\\to1$, $e=\\hbar=4\\pi\\varepsilon_0=1$), cada factor de la fórmula se vuelve 1 — **por eso** se usan: el espectro queda número puro:\n$$E_{n}=-\\frac{\\mu e^{4}}{2\\left(4\\pi\\varepsilon_{0}\\right)^{2}\\hbar^{2}}\\frac{1}{n^{2}}\\ \\ \\longrightarrow\\ \\ E_{n}=-\\frac{1}{2n^{2}}\\ \\text{Ha}=-\\frac{1}{n^{2}}\\ \\text{Ryd}$$\n(con $\\text{Ha}=2\\,\\text{Ryd}$: el $\\tfrac12$ de Ha son dos Rydberg).\n**Paso 2 — El estado fundamental.** Con $n=1$:\n$$E_{1}=-\\tfrac{1}{2}\\ \\text{Ha}=-1\\ \\text{Ryd}=-13{.}6\\ \\text{eV}.$$\n**Paso 3 — La energía de ionización.** Arrancar el electrón del base exige llevarlo de $E_1$ al continuo (que empieza en $E=0$ — el umbral $\\kappa\\to0$ de la cadena de Frobenius):\n$$E_{\\text{ion}}=\\left|E_{1}\\right|=13{.}6\\ \\text{eV}.$$\nLos niveles superiores se apilan hacia el continuo: $E_{2}=-3{.}4$ eV, $E_{3}=-1{.}51$ eV, $\\dots$ — cada vez más juntos bajo $E=0$.',
         },
         {
           kind: 'justification',
-          text: 'La reducción a a.u. es consistente: cada constante de la fórmula ($e,\\hbar,m_e,4\\pi\\varepsilon_0$) vale 1 y desaparece; solo quedan los números puros. El Ryd emerges como la unidad natural de energía de enlace coulombiano.',
+          text: 'La reducción a a.u. es consistente porque la fórmula solo contiene las cuatro constantes que la unidad fija a 1 — nada más queda. El Rydberg emerge como la unidad natural de energía de enlace coulombiano. Y «ionización = $|E_1|$» es conservación de energía pura: del base al umbral (continuo en $E=0$) sin exceso.',
         },
         {
           kind: 'result',
-          text: '$E_n=-\\tfrac{1}{2n^2}$ Ha $=-\\tfrac{13{.}6\\text{ eV}}{n^2}$; $E_1=-13{.}6$ eV; ionización: $13{.}6$ eV.',
+          text: '$$\\boxed{\\,E_{n}=-\\tfrac{1}{2n^{2}}\\ \\text{Ha}=-\\tfrac{13{.}6\\ \\text{eV}}{n^{2}},\\qquad E_{1}=-13{.}6\\ \\text{eV},\\qquad E_{\\text{ion}}=13{.}6\\ \\text{eV}\\,}$$',
         },
         {
           kind: 'interpretation',
@@ -319,7 +323,7 @@ const P2: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'Cuantificar el efecto de $\\mu$: la corrección fina del hidrógeno y el drástico caso del positronio.',
+          text: 'Cuantificar el efecto de $\\mu$: primero el porqué de la escala lineal (leída de la fórmula), después la corrección fina del hidrógeno y el drástico caso del positronio — con las cuentas hechas.',
         },
         {
           kind: 'knowledge',
@@ -327,23 +331,23 @@ const P2: ExamProblem = {
         },
         {
           kind: 'approach',
-          text: 'La energía escala **linealmente** con $\\mu$: basta calcular $\\mu/m_e$ en cada sistema y multiplicar. Hidrógeno: corrección del orden de $1/1836$; positronio: $\\mu=m_e/2$ exactamente — el espectro se parte a la mitad.',
+          text: 'De la fórmula $E_n=-\\tfrac{\\mu e^4}{2(4\\pi\\varepsilon_0)^2\\hbar^2}\\tfrac{1}{n^2}$: la energía es **lineal** en $\\mu$ (todo lo demás son constantes de la naturaleza). Basta calcular $\\mu/m_e$ en cada sistema y multiplicar.',
         },
         {
           kind: 'development',
-          text: 'La escala: $E_{n}\\left(\\mu\\right)=\\frac{\\mu}{m_e}E_{n}\\left(m_e\\right)$.\n**Hidrógeno:**\n$$\\frac{\\mu}{m_e}=\\frac{1}{1+m_e/m_p}=\\frac{1}{1+1/1836}\\approx1-\\frac{1}{1836}=0{.}99946$$\n$$\\Rightarrow\\ E_1^{\\left(H\\right)}=-13{.}6\\times0{.}99946\\ \\text{eV}\\approx-13{.}598\\ \\text{eV}$$\n— una corrección de $\\sim0{.}007$ eV ($5\\times10^{-4}$ relativa): chica pero **medible** en espectroscopía fina (y distinta entre H y D — el deuterio con $m_d\\approx3672\\,m_e$ queda aún más cerca de $m_e$).\n**Positronio** (electrón + positrón, $m_1=m_2=m_e$):\n$$\\mu=\\frac{m_e\\cdot m_e}{2m_e}=\\frac{m_e}{2}\\ \\Rightarrow\\ \\frac{\\mu}{m_e}=\\frac{1}{2}$$\n$$\\Rightarrow\\ E_{1}^{\\left(Ps\\right)}=-\\frac{13{.}6}{2}\\ \\text{eV}=-6{.}8\\ \\text{eV}.$$\n(Y análogamente $a_{Ps}=2a_0$ — el positronio es el doble de grande y la mitad de profundo.)',
+          text: '**Paso 0 — La escala lineal (leída de la fórmula).** En $E_n=-\\tfrac{\\mu e^{4}}{2(4\\pi\\varepsilon_0)^{2}\\hbar^{2}}\\tfrac{1}{n^{2}}$ la única variable de masa es $\\mu$: dos sistemas con la misma carga y distinta masa efectiva tienen espectros proporcionales:\n$$E_{n}\\left(\\mu\\right)=\\frac{\\mu}{m_{e}}\\,E_{n}\\left(m_{e}\\right).$$\n**Paso 1 — Hidrógeno.**\n$$\\frac{\\mu}{m_{e}}=\\frac{m_{e}m_{p}}{M}\\cdot\\frac{1}{m_{e}}=\\frac{1}{1+m_{e}/m_{p}}=\\frac{1}{1+1/1836}=0{.}99946$$\n(dividiendo numerador y denominador entre $m_p$ — y $\\tfrac{1}{1+x}\\approx1-x$ para $x=\\tfrac{1}{1836}$ pequeño). Entonces:\n$$E_{1}^{\\left(H\\right)}=-13{.}6\\times0{.}99946\\ \\text{eV}\\approx-13{.}592\\ \\text{eV}$$\n— una corrección de $\\sim0{.}008$ eV ($5{.}4\\times10^{-4}$ relativa): chica pero **medible** en espectroscopía fina — y distinta entre H y D (el deuterio, con $m_d\\approx3672\\,m_e$, queda aún más cerca de $m_e$: $\\mu_D$ apenas difiere de $m_e$ en $1/3672$).\n**Paso 2 — Positronio** (electrón + positrón: $m_1=m_2=m_e$):\n$$\\mu=\\frac{m_{e}\\cdot m_{e}}{2m_{e}}=\\frac{m_{e}}{2}\\ \\ \\Longrightarrow\\ \\frac{\\mu}{m_{e}}=\\frac{1}{2}$$\n$$\\Longrightarrow\\ E_{1}^{\\left(Ps\\right)}=\\tfrac{1}{2}\\times\\left(-13{.}6\\right)\\ \\text{eV}=-6{.}8\\ \\text{eV}.$$\n(Análogamente el radio: $a\\propto\\tfrac{1}{\\mu}$, así que $a_{Ps}=2a_{0}$ — el positronio es el doble de grande y la mitad de profundo.)',
         },
         {
           kind: 'justification',
-          text: 'Toda la dependencia de masas vive en $\\mu$: la derivación espectral no distingue **quién** orbita a quién — solo la masa efectiva del problema relativo. Dos sistemas con la misma carga y la misma $\\mu$ tendrían espectros idénticos.',
+          text: 'Toda la dependencia de masas vive en $\\mu$: la derivación espectral no distingue **quién** orbita a quién — solo la masa efectiva del problema relativo (la fórmula del Paso 0 lo dice y por eso se escala linealmente). Dos sistemas con la misma carga y la misma $\\mu$ tendrían espectros idénticos. La expansión $\\tfrac{1}{1+x}\\approx1-x$ es el primer orden de la serie geométrica — válido porque $x=\\tfrac{1}{1836}\\ll1$.',
         },
         {
           kind: 'result',
-          text: 'H: corrección $\\approx-0{.}007$ eV (factor $1-\\tfrac{1}{1836}$). Positronio: $E_1=-6{.}8$ eV — exactamente la mitad del hidrógeno.',
+          text: '$$\\boxed{\\,\\text{H}:\\ \\ \\mu/m_{e}=\\tfrac{1}{1+1/1836}=0{.}99946,\\qquad E_{1}\\approx-13{.}592\\ \\text{eV}\\ \\left(\\text{corrección }\\sim-0{.}008\\ \\text{eV}\\right)\\,}$$\n$$\\boxed{\\,\\text{Positronio}:\\ \\ \\mu=m_{e}/2\\ \\Longrightarrow\\ E_{1}=-6{.}8\\ \\text{eV}=\\tfrac{1}{2}E_{1}^{\\left(H\\right)},\\qquad a_{Ps}=2a_{0}\\,}$$',
         },
         {
           kind: 'interpretation',
-          text: 'La masa reducida es la memoria del protón en el espectro: pequeñísima en el hidrógeno (¡pero con firma experimental — isótopos!), dramática cuando las masas se igualan. En el positronio el «núcleo» no es fijo en absoluto: ambas partículas orbitan su CM común, y el enlace se degrada por exactly ese baile.',
+          text: 'La masa reducida es la memoria del protón en el espectro: pequeñísima en el hidrógeno (¡pero con firma experimental — isótopos!), dramática cuando las masas se igualan. En el positronio el «núcleo» no es fijo en absoluto: ambas partículas orbitan su CM común, y el enlace se degrada por exactamente ese baile.',
         },
       ],
       links: [
@@ -362,7 +366,7 @@ const P2: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'Convertir el espectro en radiación: fórmula de transiciones, dos líneas concretas, y el conteo de degeneración que explica por qué $E$ solo ve a $n$.',
+          text: 'Convertir el espectro en radiación: fórmula de transiciones (por conservación de energía), dos líneas concretas (con su aritmética), y el conteo de degeneración que explica por qué $E$ solo ve a $n$.',
         },
         {
           kind: 'knowledge',
@@ -370,19 +374,19 @@ const P2: ExamProblem = {
         },
         {
           kind: 'approach',
-          text: 'La diferencia de niveles da el fotón; las series espectrales son las familias de transiciones que **acaban** en un nivel fijo ($n_f=1$: Lyman; $n_f=2$: Balmer). La degeneración se cuenta con la escalera del literal anterior — pero ya de $\\ell$ y $m$ no ve la energía.',
+          text: 'La diferencia de niveles da el fotón; las series espectrales son las familias de transiciones que **acaban** en un nivel fijo ($n_f=1$: Lyman; $n_f=2$: Balmer). La degeneración se cuenta con la escalera — pero ya ni $\\ell$ ni $m$ los ve la energía.',
         },
         {
           kind: 'development',
-          text: '**Fórmula de transición** (emisión):\n$$E_{\\gamma}=E_{n_i}-E_{n_f}=13{.}6\\left(\\frac{1}{n_{f}^{2}}-\\frac{1}{n_{i}^{2}}\\right)\\ \\text{eV}.$$\n**Lyman α** ($2\\to1$):\n$$E_{\\gamma}=13{.}6\\left(1-\\tfrac{1}{4}\\right)=10{.}2\\ \\text{eV}\\ \\left(\\lambda\\approx121\\ \\text{nm, UV}\\right).$$\n**Balmer α** ($3\\to2$):\n$$E_{\\gamma}=13{.}6\\left(\\tfrac{1}{4}-\\tfrac{1}{9}\\right)=1{.}89\\ \\text{eV}\\ \\left(\\lambda\\approx656\\ \\text{nm, rojo — la H}\\alpha\\right).$$\n**Degeneración:**\n$$n=2:\\ \\ell=0,1\\Rightarrow\\left(2\\cdot0+1\\right)+\\left(2\\cdot1+1\\right)=1+3=4\\ \\text{estados}\\left(2s,2p\\right)$$\n$$n=3:\\ \\ell=0,1,2\\Rightarrow1+3+5=9\\ \\text{estados}\\left(3s,3p,3d\\right).$$\n**Por qué solo $n$ manda:** la energía es\n$$E_{n}=-\\frac{\\mu e^{4}}{2\\left(4\\pi\\varepsilon_0\\right)^{2}\\hbar^{2}}\\frac{1}{n^{2}}$$\nsin $\\ell$ ni $m$: la simetría rotacional hace invisible la orientación ($m$) y la simetría coulombiana adicional hace invisible $\\ell$ (la degeneración «accidental» — la que el pozo esférico NO tiene).',
+          text: '**Paso 1 — La fórmula del fotón.** En la transición $n_i\\to n_f$ (emisión), el átomo cae de $E_{n_i}$ (menos ligado) a $E_{n_f}$ (más ligado); el exceso se lo lleva el fotón — conservación de energía:\n$$E_{\\gamma}=E_{n_{i}}-E_{n_{f}}=13{.}6\\left(\\frac{1}{n_{f}^{2}}-\\frac{1}{n_{i}^{2}}\\right)\\ \\text{eV}>0.$$\n**Paso 2 — Lyman α ($2\\to1$):**\n$$E_{\\gamma}=13{.}6\\left(1-\\tfrac{1}{4}\\right)=13{.}6\\times\\tfrac{3}{4}=10{.}2\\ \\text{eV}\\ \\ \\left(\\lambda\\approx121\\ \\text{nm, UV}\\right).$$\n**Paso 3 — Balmer α ($3\\to2$):**\n$$E_{\\gamma}=13{.}6\\left(\\tfrac{1}{4}-\\tfrac{1}{9}\\right)=13{.}6\\times\\tfrac{5}{36}=1{.}89\\ \\text{eV}\\ \\ \\left(\\lambda\\approx656\\ \\text{nm — rojo, la H}\\alpha\\right).$$\n**Paso 4 — Degeneración de $n=2$ y $n=3$** (con $\\ell\\le n-1$ del literal a, y $2\\ell+1$ por $\\ell$):\n$$n=2:\\ \\ \\ell=0,1\\ \\Rightarrow\\ 1+3=4\\ \\text{estados}\\ \\left(2s,\\ 2p\\right)$$\n$$n=3:\\ \\ \\ell=0,1,2\\ \\Rightarrow\\ 1+3+5=9\\ \\text{estados}\\ \\left(3s,\\ 3p,\\ 3d\\right).$$\n**Paso 5 — Por qué solo $n$ manda.** $E_{n}$ no contiene ni $\\ell$ ni $m$:\n- sin $m$: la simetría rotacional (cualquier potencial central la produce),\n- sin $\\ell$: la degeneración «accidental» exclusiva del coulombiano $1/r$ — el pozo esférico de la pregunta 1 de la versión 2 NO la tiene (allí cada $\\ell$ pagaba su propio escalón).',
         },
         {
           kind: 'justification',
-          text: 'La fórmula del fotón es conservación de energía pura: el átomo cae a un nivel más ligado y el exceso se lo lleva el fotón. Que muchas parejas $(\\ell,m)$ compartan el mismo $E_n$ significa que la transición $n_i\\to n_f$ agrupa muchas micro-transiciones con el MISMO $E_\\gamma$ — las líneas espectrales son nítidas por eso.',
+          text: 'La fórmula del fotón es conservación de energía pura. Las cuentas del Paso 2–3 se hicieron fracción por fracción ($1-\\tfrac14=\\tfrac34$; $\\tfrac14-\\tfrac19=\\tfrac{5}{36}$ — comunes denominadores). Y que muchas parejas $(\\ell,m)$ compartan el mismo $E_n$ significa que la transición $n_i\\to n_f$ agrupa muchas micro-transiciones con el MISMO $E_\\gamma$ — las líneas espectrales son nítidas por eso.',
         },
         {
           kind: 'result',
-          text: '$E_\\gamma=13{.}6(\\tfrac{1}{n_f^2}-\\tfrac{1}{n_i^2})$ eV · Lyman α: $10{.}2$ eV · Balmer α: $1{.}89$ eV · $g(2)=4$, $g(3)=9$ — $E$ solo depende de $n$ (rotación + accidental).',
+          text: '$$\\boxed{\\,E_{\\gamma}=13{.}6\\left(\\tfrac{1}{n_{f}^{2}}-\\tfrac{1}{n_{i}^{2}}\\right)\\ \\text{eV}\\,}$$\n$$\\boxed{\\,\\text{Lyman }\\alpha\\left(2\\to1\\right):\\ 10{.}2\\ \\text{eV}\\ \\left(\\lambda\\approx121\\ \\text{nm, UV}\\right);\\qquad \\text{Balmer }\\alpha\\left(3\\to2\\right):\\ 1{.}89\\ \\text{eV}\\ \\left(\\lambda\\approx656\\ \\text{nm, visible}\\right)\\,}$$\n$$\\boxed{\\,g\\left(2\\right)=4\\ \\left(2s+3\\cdot2p\\right),\\qquad g\\left(3\\right)=9\\ \\left(3s+3\\cdot3p+5\\cdot3d\\right)\\,}$$\n$E$ solo depende de $n$: rotación (m) + degeneración accidental del coulombiano (ℓ).',
         },
         {
           kind: 'interpretation',
@@ -433,11 +437,11 @@ const P3: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'Montar el sistema: el estado completo de cada electrón y el Hamiltoniano del helio con su anatomía de términos.',
+          text: 'Montar el sistema: el estado completo de cada electrón (y por qué es un producto) y el Hamiltoniano del helio con su anatomía de términos — cada uno con su nombre físico.',
         },
         {
           kind: 'knowledge',
-          text: 'El producto $\\Psi(\\vec r)\\chi(s)$ como estado completo del electrón; el Hamiltoniano hidrogenoide con carga nuclear $Z$; la repulsión culombiana $e$–$e$.',
+          text: 'El producto $\\Psi(\\vec r)\\chi(s)$ como estado completo del electrón; el Hamiltoniano hidrogenoide con carga nuclear $Z$; la repulsión coulombiana $e$–$e$.',
         },
         {
           kind: 'approach',
@@ -445,15 +449,15 @@ const P3: ExamProblem = {
         },
         {
           kind: 'development',
-          text: '**El estado completo del electrón:**\n$$\\Psi_{\\text{tot}}\\left(\\vec r,s\\right)=\\psi\\left(\\vec r\\right)\\chi\\left(s\\right)$$\n— parte espacial (la de §4.1–4.2) y espinor (el de §4.4). Para el helio, DOS electrones: $\\Psi(\\vec r_1,\\vec r_2;\\ s_1,s_2)$.\n**El Hamiltoniano del helio** (con su anatomía — la nomenclatura del curso):\n$$\\hat{\\mathcal H}_{He}=\\underbrace{\\left[-\\frac{\\hbar^{2}}{2m_e}\\nabla_{1}^{2}-\\frac{2e^{2}}{4\\pi\\varepsilon_0 r_{1}}\\right]}_{\\text{hidrogenoide }Z=2,\\ \\text{electrón }1}+\\underbrace{\\left[-\\frac{\\hbar^{2}}{2m_e}\\nabla_{2}^{2}-\\frac{2e^{2}}{4\\pi\\varepsilon_0 r_{2}}\\right]}_{\\text{hidrogenoide }Z=2,\\ \\text{electrón }2}+\\underbrace{\\frac{e^{2}}{4\\pi\\varepsilon_0 r_{12}}}_{V_{ee}}$$\ncon $r_{12}=|\\vec r_1-\\vec r_2|$. **El término problema es $V_{ee}$:** sin él el sistema es **exactamente** dos hidrogenoides independientes; con él, la ecuación no es separable (cada electrón ve al otro) — y hay que estimar.',
+          text: '**Paso 1 — El estado completo del electrón.** El electrón tiene dos grados de libertad que viven en espacios distintos: posición $\\vec r$ y espín $s$. Como son independientes (nada del Hamiltoniano de una partícula acopla $\\vec r$ con $s$ — no hay término de espín-órbita en el nivel del curso), el estado general es un producto:\n$$\\Psi_{\\text{tot}}\\left(\\vec r,s\\right)=\\psi\\left(\\vec r\\right)\\chi\\left(s\\right)$$\n— parte espacial (la de §4.1–4.2) y espinor (el de §4.4, dos componentes para $s=\\tfrac12$). Para el helio, DOS electrones: $\\Psi(\\vec r_1,\\vec r_2;\\ s_1,s_2)$.\n**Paso 2 — El Hamiltoniano del helio** (anatomía, término a término):\n$$\\hat{\\mathcal H}_{He}=\\underbrace{\\left[-\\frac{\\hbar^{2}}{2m_e}\\nabla_{1}^{2}-\\frac{2e^{2}}{4\\pi\\varepsilon_0 r_{1}}\\right]}_{\\text{hidrogenoide }Z=2,\\ \\text{electrón }1}+\\underbrace{\\left[-\\frac{\\hbar^{2}}{2m_e}\\nabla_{2}^{2}-\\frac{2e^{2}}{4\\pi\\varepsilon_0 r_{2}}\\right]}_{\\text{hidrogenoide }Z=2,\\ \\text{electrón }2}+\\underbrace{\\frac{e^{2}}{4\\pi\\varepsilon_0 r_{12}}}_{V_{ee}}$$\ncon $r_{12}=|\\vec r_1-\\vec r_2|$: cada electrón siente al núcleo ($Z=2$ — por eso $-\\tfrac{2e^2}{4\\pi\\varepsilon_0r_i}$) y al otro electrón (repulsión, $+$).\n**Paso 3 — El término problema.** Sin $V_{ee}$ el Hamiltoniano es suma de dos piezas **de una variable cada una** — separable, exactamente resoluble: cada electrón es un hidrogenoide $Z\\to2$. Con $V_{ee}$, la ecuación de cada electrón depende de la posición del otro: **no separable** — hay que estimar (literal d).',
         },
         {
           kind: 'justification',
-          text: 'La anatomía «$V_{en}+V_{ee}$» es el patrón del many-body: cada término con su nombre físico ($V_{ee}$ es el que también domina la estructura de bandas y el XPS del curso). Sin $V_{ee}$, el Hamiltoniano es suma de dos piezas **de una variable cada una** — separable, y cada pieza es un hidrógeno con $Z\\to2$.',
+          text: 'El producto $\\psi(\\vec r)\\chi(s)$ es el estado general porque el Hamiltoniano de una partícula no acopla espacial con espín (sin espín-órbita): los espacios se factorizan. La anatomía «$V_{en}+V_{ee}$» es el patrón del many-body: cada término con su nombre físico ($V_{ee}$ es el que también domina la estructura de bandas y el XPS del curso). Y la palabra «problema» para $V_{ee}$ es precisa: es el único término que mezcla $\\vec r_1$ con $\\vec r_2$ (a través de $r_{12}$).',
         },
         {
           kind: 'result',
-          text: '$\\Psi_{\\text{electrón}}=\\psi(\\vec r)\\chi(s)$; $\\hat{\\mathcal H}_{He}=2$ hidrogenoides $Z=2$ $+V_{ee}$ — el término $V_{ee}=\\tfrac{e^2}{4\\pi\\varepsilon_0r_{12}}$ es «el problema».',
+          text: '$$\\boxed{\\,\\Psi_{\\text{electrón}}=\\psi\\left(\\vec r\\right)\\chi\\left(s\\right)\\,}$$\n$$\\boxed{\\,\\hat{\\mathcal H}_{He}=\\left(\\text{hidrogenoide }Z=2\\right)_{1}+\\left(\\text{hidrogenoide }Z=2\\right)_{2}+V_{ee},\\qquad V_{ee}=\\tfrac{e^{2}}{4\\pi\\varepsilon_{0}r_{12}}\\ \\text{— «el problema»}\\,}$$',
         },
         {
           kind: 'interpretation',
@@ -476,7 +480,7 @@ const P3: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'Construir el triplete con la escalera y el singlete por ortogonalidad; clasificar los cuatro por simetría de intercambio.',
+          text: 'Construir el triplete con la escalera (cada aplicación mostrada sobre los factores) y el singlete por ortogonalidad; clasificar los cuatro por simetría de intercambio — verificando, no suponiendo.',
         },
         {
           kind: 'knowledge',
@@ -488,15 +492,15 @@ const P3: ExamProblem = {
         },
         {
           kind: 'development',
-          text: 'La base producto: $|\\uparrow\\uparrow\\rangle$ ($m=+1$), $|\\uparrow\\downarrow\\rangle,|\\downarrow\\uparrow\\rangle$ ($m=0$), $|\\downarrow\\downarrow\\rangle$ ($m=-1$).\n**El estirado:** $|1,1\\rangle=|\\uparrow\\uparrow\\rangle$ (evidentemente autoestado de $\\hat S_z^{\\text{tot}}$ con $m=+1$).\n**La escalera:** con $\\hat S_-=\\hat S_{1-}+\\hat S_{2-}$ y $\\hat S_{i-}|\\downarrow\\rangle=0$:\n$$\\hat S_{-}|\\uparrow\\uparrow\\rangle=\\hbar|\\downarrow\\uparrow\\rangle+\\hbar|\\uparrow\\downarrow\\rangle=\\hbar\\sqrt2\\,\\frac{|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle}{\\sqrt2}$$\n$$\\Rightarrow\\ |1,0\\rangle=\\frac{|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle}{\\sqrt{2}}\\quad\\text{(el coeficiente }\\hbar\\sqrt2\\text{ cuadra: }\\sqrt{2\\cdot1-0}=\\sqrt2).$$\nY bajando otra vez: $|1,-1\\rangle=|\\downarrow\\downarrow\\rangle$ ✓.\n**El cuarto, por ortogonalidad:** en el bloque $m=0$ falta un estado ortogonal a $|1,0\\rangle$:\n$$|0,0\\rangle=\\frac{|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle}{\\sqrt{2}}.$$\n**Simetría bajo intercambio** ($1\\leftrightarrow2$ intercambia los espinores):\n- Triplete: $|1,1\\rangle\\to|1,1\\rangle$ ✓, $|1,0\\rangle\\to|1,0\\rangle$ (la suma es conmutativa) ✓, $|1,-1\\rangle\\to|1,-1\\rangle$ ✓ — **simétrico**.\n- Singlete: $|0,0\\rangle\\to-|0,0\\rangle$ (la resta cambia de signo) — **antisimétrico**.',
+          text: '**Paso 1 — La base producto y el estirado.** Base: $|\\uparrow\\uparrow\\rangle$ ($m_{\\text{tot}}=+1$), $|\\uparrow\\downarrow\\rangle,|\\downarrow\\uparrow\\rangle$ ($m=0$), $|\\downarrow\\downarrow\\rangle$ ($m=-1$). El estirado es autoestado de $\\hat S_{z}=\\hat S_{1z}+\\hat S_{2z}$ con $m=+1$: $|1,1\\rangle=|\\uparrow\\uparrow\\rangle$ (evidente: cada $\\uparrow$ aporta $+\\tfrac12$).\n**Paso 2 — La escalera, aplicada factor a factor.** $\\hat S_{-}=\\hat S_{1-}+\\hat S_{2-}$ actúa sobre **cada** espinor con $\\hat S_{i-}|\\uparrow\\rangle=\\hbar|\\downarrow\\rangle$ y $\\hat S_{i-}|\\downarrow\\rangle=0$ (definición de la escalera de espín $\\tfrac12$):\n$$\\hat S_{-}|\\uparrow\\uparrow\\rangle=\\hbar\\left|\\downarrow\\uparrow\\right\\rangle+\\hbar\\left|\\uparrow\\downarrow\\right\\rangle=\\hbar\\sqrt{2}\\,\\frac{\\left|\\uparrow\\downarrow\\right\\rangle+\\left|\\downarrow\\uparrow\\right\\rangle}{\\sqrt{2}}$$\nPor la fórmula de escalada, $\\hat S_-|1,1\\rangle=\\hbar\\sqrt{1\\left(2\\right)-1\\left(0\\right)}\\,|1,0\\rangle=\\hbar\\sqrt{2}\\,|1,0\\rangle$ — coeficientes que **cuadran** entre sí ✓. Entonces:\n$$|1,0\\rangle=\\frac{|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle}{\\sqrt{2}}.$$\nBajando otra vez (mismo procedimiento, factor a factor): $\\hat S_{-}|1,0\\rangle=\\tfrac{1}{\\sqrt{2}}\\left[\\hbar\\left|\\downarrow\\downarrow\\right\\rangle+\\hbar\\left|\\downarrow\\downarrow\\right\\rangle\\right]=\\tfrac{2\\hbar}{\\sqrt{2}}\\,|\\downarrow\\downarrow\\rangle=\\hbar\\sqrt{2}\\,|1,-1\\rangle$ — y la fórmula de escalada cuadra: $\\hbar\\sqrt{s\\left(s+1\\right)-m\\left(m-1\\right)}=\\hbar\\sqrt{2-0}=\\hbar\\sqrt2$ ✓ (consistente además con el piso: $\\hat S_{-}|\\downarrow\\downarrow\\rangle=0$, la escalera se detiene).\n**Paso 3 — El cuarto, por ortogonalidad.** En el bloque $m=0$ hay dos estados base ($|\\uparrow\\downarrow\\rangle,|\\downarrow\\uparrow\\rangle$) y ya se usó uno ($|1,0\\rangle$): falta un estado ortogonal a él dentro de ese bloque (dimensión 2):\n$$\\left|0,0\\right\\rangle=\\frac{|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle}{\\sqrt{2}}$$\n(ortogonalidad: $\\langle10|00\\rangle=\\tfrac12(1-1)=0$ ✓; norma 1 por la misma cuenta de la pregunta 3 de la versión 1).\n**Paso 4 — Simetrías (verificadas, no supuestas).** Intercambiar $1\\leftrightarrow2$ (los espinores de cada factor):\n- $|1,1\\rangle\\to|1,1\\rangle$ ✓ · $|1,-1\\rangle\\to|1,-1\\rangle$ ✓ (no cambia nada)\n- $|1,0\\rangle\\to\\tfrac{|\\downarrow\\uparrow\\rangle+|\\uparrow\\downarrow\\rangle}{\\sqrt2}=|1,0\\rangle$ ✓ (la **suma** es conmutativa)\n- $|0,0\\rangle\\to\\tfrac{|\\downarrow\\uparrow\\rangle-|\\uparrow\\downarrow\\rangle}{\\sqrt2}=-|0,0\\rangle$ (la **resta** cambia de signo)\nTriplete: **simétrico** (3 estados). Singlete: **antisimétrico** (1).',
         },
         {
           kind: 'justification',
-          text: 'La escalera garantiza que lo que construye son autoestados de $\\vec S_{\\text{tot}}^2$ — y el conteo $2S+1$ confirma: 3 estados para $S=1$ (triplete) + 1 para $S=0$ (singlete) = 4 = $2\\times2$ (el tamaño de la base producto). La simetría de intercambio de cada uno es inspección directa: suma → simétrica, resta → antisimétrica.',
+          text: 'La escalera garantiza que lo que construye son autoestados de $\\vec S_{\\text{tot}}^2$ — y el conteo $2S+1$ confirma: 3 estados para $S=1$ (triplete) + 1 para $S=0$ (singlete) = 4 = $2\\times2$ (el tamaño de la base producto se agota, nada sobra). El paso de ortogonalidad del singlete es legítimo porque el bloque $m=0$ es de dimensión 2 y ya ocupó un vector. La simetría de cada estado se **verificó** término a término: suma → simétrica, resta → antisimétrica.',
         },
         {
           kind: 'result',
-          text: 'Triplete (simétrico): $|↑↑⟩$, $\\tfrac{|↑↓⟩+|↓↑⟩}{\\sqrt2}$, $|↓↓⟩$ · Singlete (antisimétrico): $\\tfrac{|↑↓⟩-|↓↑⟩}{\\sqrt2}$.',
+          text: '$$\\boxed{\\,\\text{Triplete (simétrico)}:\\ \\ |1,1\\rangle=|\\uparrow\\uparrow\\rangle,\\ \\ |1,0\\rangle=\\tfrac{|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle}{\\sqrt2},\\ \\ |1,-1\\rangle=|\\downarrow\\downarrow\\rangle\\,}$$\n$$\\boxed{\\,\\text{Singlete (antisimétrico)}:\\ \\ |0,0\\rangle=\\tfrac{|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle}{\\sqrt2}\\,}$$',
         },
         {
           kind: 'interpretation',
@@ -520,7 +524,7 @@ const P3: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'Aplicar la regla espín⊗espacio a las dos primeras configuraciones del helio: qué combinaciones sobreviven y sus nombres espectrales.',
+          text: 'Aplicar la regla espín⊗espacio a las dos primeras configuraciones del helio: qué combinaciones sobreviven (con las verificaciones de simetría) y sus nombres espectrales.',
         },
         {
           kind: 'knowledge',
@@ -528,19 +532,19 @@ const P3: ExamProblem = {
         },
         {
           kind: 'approach',
-          text: 'La tabla de signos que hay que recitar: el producto total debe llevar $-$. Cada factor puede ser $+$ o $-$ — las combinaciones legales son $(-)\\times(+)$ y $(+)\\times(-)$. Se aplica a cada configuración.',
+          text: 'La tabla de signos que hay que recitar: el producto total debe llevar $-$. Cada factor puede ser $+$ o $-$ — las combinaciones legales son $(-)\\times(+)$ y $(+)\\times(-)$. Se aplica a cada configuración, verificando la simetría de cada pieza antes de combinar.',
         },
         {
           kind: 'development',
-          text: '**La contabilidad de simetrías:** el estado total\n$$\\Psi_{\\text{tot}}=\\psi_{\\text{espacial}}\\left(\\vec r_{1},\\vec r_{2}\\right)\\,\\chi\\left(s_{1},s_{2}\\right)$$\ndebe ser antisimétrico: los signos de los factores deben multiplicar $-1$. Opciones: (espacial $+$, espín $-$) o (espacial $-$, espín $+$).\n**Configuración $1s\\,1s$:** la espacial es el producto simple\n$$\\psi_{100}\\left(\\vec r_{1}\\right)\\psi_{100}\\left(\\vec r_{2}\\right)\\quad\\text{— simétrica}$$\n(interCambiar $1\\leftrightarrow2$ no cambia nada). Entonces el espín DEBE ser el singlete:\n$$\\Psi_{\\text{base}}=\\psi_{100}\\left(\\vec r_{1}\\right)\\psi_{100}\\left(\\vec r_{2}\\right)\\otimes\\frac{|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle}{\\sqrt{2}}.$$\n**Configuración $1s\\,2s$:** ahora hay DOS espaciales posibles:\n$$\\psi_{\\pm}=\\frac{\\psi_{100}\\left(1\\right)\\psi_{200}\\left(2\\right)\\pm\\psi_{200}\\left(1\\right)\\psi_{100}\\left(2\\right)}{\\sqrt2}\\quad\\text{(simétrica / antisimétrica)}$$\nLas combinaciones permitidas:\n- $\\psi_{+}\\times\\text{singlete}$ — **parahelio** (espines apareados)\n- $\\psi_{-}\\times\\text{triplete}$ — **ortohelio** (espines «paralelos»)\nY las combinaciones prohibidas: $\\psi_+\\times$ triplete y $\\psi_-\\times$ singlete (ambas darían simetría total $+$).',
+          text: '**Paso 1 — La contabilidad de simetrías.** El estado total\n$$\\Psi_{\\text{tot}}=\\psi_{\\text{espacial}}\\left(\\vec r_{1},\\vec r_{2}\\right)\\,\\chi\\left(s_{1},s_{2}\\right)$$\ndebe ser antisimétrico: $\\hat P_{12}\\Psi_{\\text{tot}}=-\\Psi_{\\text{tot}}$. Como $\\hat P_{12}$ actúa a la vez sobre ambos factores, el signo del total es el **producto** de los signos de los factores: las combinaciones legales son (espacial $+$, espín $-$) o (espacial $-$, espín $+$).\n**Paso 2 — Configuración $1s\\,1s$.** La espacial es el producto simple\n$$\\psi_{100}\\left(\\vec r_{1}\\right)\\psi_{100}\\left(\\vec r_{2}\\right):$$\nintercambiar $1\\leftrightarrow2$ lo deja **idéntico** (los dos factores son la misma función — no hay resta posible): simétrica, sin alternativa (la antisimétrica $\\psi_{100}(1)\\psi_{100}(2)-\\psi_{100}(2)\\psi_{100}(1)$ se anula idénticamente: no existe). Entonces el espín DEBE ser el singlete:\n$$\\Psi_{\\text{base}}=\\psi_{100}\\left(\\vec r_{1}\\right)\\psi_{100}\\left(\\vec r_{2}\\right)\\otimes\\frac{|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle}{\\sqrt{2}}.$$\n**Paso 3 — Configuración $1s\\,2s$.** Ahora los orbitales son distintos y hay DOS espaciales posibles (la suma y la resta — como en la pregunta 3 de la versión 1, con $a\\ne b$):\n$$\\psi_{\\pm}=\\frac{\\psi_{100}\\left(1\\right)\\psi_{200}\\left(2\\right)\\pm\\psi_{200}\\left(1\\right)\\psi_{100}\\left(2\\right)}{\\sqrt2}\\ \\ \\left(\\text{simétrica}/\\text{antisimétrica — se verifica igual que en el Paso 4 de antes}\\right).$$\nLas combinaciones permitidas por la tabla de signos:\n- $\\psi_{+}\\times\\text{singlete}$ — **parahelio** (espines apareados)\n- $\\psi_{-}\\times\\text{triplete}$ — **ortohelio** (espines «paralelos»)\nY las prohibidas: $\\psi_+\\times$ triplete y $\\psi_-\\times$ singlete (ambas darían simetría total $+$ — violan Pauli).',
         },
         {
           kind: 'justification',
-          text: 'Ningún postulado nuevo: solo el requisito $\\hat P_{12}\\Psi_\\text{tot}=-\\Psi_\\text{tot}$ aplicado al producto. Para $1s\\,1s$ no existe la espacial antisimétrica (se anula — Pauli), así que el singlete es la única salida; para $1s\\,2s$ ambas espaciales existen y cada una arrastra su espín obligado.',
+          text: 'Ningún postulado nuevo: solo el requisito $\\hat P_{12}\\Psi_\\text{tot}=-\\Psi_\\text{tot}$ aplicado al producto. La simetría de cada pieza se verificó antes de combinar (la espacial $1s1s$ es simétrica **porque no existe otra opción** — la antisimétrica se anula; las $\\psi_\\pm$ de $1s2s$ por la suma/resta). Los nombres parahelio/ortohelio son la nomenclatura histórica de las dos familias que resultan.',
         },
         {
           kind: 'result',
-          text: '$1s\\,1s$: solo singlete (parahelio base). $1s\\,2s$: $\\psi_+\\times$ singlete (**parahelio**) y $\\psi_-\\times$ triplete (**ortohelio**) — las combinaciones de signo igual están prohibidas.',
+          text: '$$\\boxed{\\,1s\\,1s:\\ \\ \\text{SOLO singlete}:\\ \\ \\psi_{100}\\left(1\\right)\\psi_{100}\\left(2\\right)\\otimes|0,0\\rangle\\ \\ \\left(\\text{parahelio base}\\right)\\,}$$\n$$\\boxed{\\,1s\\,2s:\\ \\ \\psi_{+}\\otimes|0,0\\rangle\\ \\left(\\text{parahelio}\\right)\\quad\\text{y}\\quad \\psi_{-}\\otimes\\left(\\text{triplete}\\right)\\ \\left(\\text{ortohelio}\\right)\\,}$$\nProhibidas: $\\psi_+\\times$ triplete y $\\psi_-\\times$ singlete (simetría total $+$).',
         },
         {
           kind: 'interpretation',
@@ -564,11 +568,11 @@ const P3: ExamProblem = {
       solution: [
         {
           kind: 'asked',
-          text: 'La cadena de energías del helio base: orden cero (ignorar $V_{ee}$), corrección de repulsión y comparación con el experimento.',
+          text: 'La cadena de energías del helio base: orden cero (ignorar $V_{ee}$ — con su porqué hidrogenoide), corrección de repulsión (con el ancla de 27.2 eV explicado) y comparación con el experimento.',
         },
         {
           kind: 'knowledge',
-          text: 'El espectro hidrogenoide $E_n=-\\tfrac{Z^2\\cdot13{.}6\\text{ eV}}{n^2}$; la estimación de $\\langle V_{ee}\\rangle$ con $\\langle1/r_{12}\\rangle=\\tfrac{5Z}{8a_0}$; y la unidad $\\tfrac{e^2}{4\\pi\\varepsilon_0a_0}=27{.}2$ eV.',
+          text: 'El espectro hidrogenoide $E_n=-\\tfrac{Z^2\\cdot13{.}6\\text{ eV}}{n^2}$; la estimación de $\\langle V_{ee}\\rangle$ con $\\langle1/r_{12}\\rangle=\\tfrac{5Z}{8a_0}$; y la unidad $\\tfrac{e^2}{4\\pi\\varepsilon_0a_0}=27{.}2$ eV (= 1 Ha).',
         },
         {
           kind: 'approach',
@@ -576,15 +580,15 @@ const P3: ExamProblem = {
         },
         {
           kind: 'development',
-          text: '**Paso 1 — sin $V_{ee}$:** cada electrón en el $1s$ hidrogenoide con $Z=2$:\n$$E_{1}^{\\left(Z\\right)}=-Z^{2}\\cdot13{.}6\\ \\text{eV}=-4\\times13{.}6=-54{.}4\\ \\text{eV}$$\n$$E^\\left(0\\right)=2\\times\\left(-54{.}4\\right)=-108{.}8\\ \\text{eV}\\ \\left(\\approx-109\\ \\text{eV}\\right)$$\n(las funciones: $\\psi_{100}^{\\left(Z=2\\right)}=\\sqrt{\\tfrac{8}{\\pi a_0^{3}}}\\,e^{-2r/a_0}$ — cada una con $a_0\\to a_0/2$).\n**Paso 2 — la repulsión:** sobre el estado base singlete (espacial $=\\psi_{100}(1)\\psi_{100}(2)$, simétrica):\n$$\\langle V_{ee}\\rangle=\\frac{e^{2}}{4\\pi\\varepsilon_0}\\left\\langle\\frac{1}{r_{12}}\\right\\rangle=\\frac{e^{2}}{4\\pi\\varepsilon_0}\\cdot\\frac{5Z}{8a_0}=\\frac{5\\cdot2}{8}\\times27{.}2\\ \\text{eV}=\\frac{5}{4}\\times27{.}2=34\\ \\text{eV}$$\n(usando $\\tfrac{e^2}{4\\pi\\varepsilon_0a_0}=27{.}2$ eV — el Ha del curso).\n**Total estimado:**\n$$E_{\\text{base}}\\approx-108{.}8+34=-74{.}8\\approx-75\\ \\text{eV}$$\n**Comparación:** el experimental es $\\approx-79$ eV — el modelo simple queda $\\sim4$ eV por encima. **El residuo:** la correlación que el producto no ve: cada electrón debería **apartarse** cuando el otro se acerca («correlation hole»); el producto independiente lo prohíbe, y esa energía de correlación faltante es el 4 eV de diferencia.',
+          text: '**Paso 1 — Sin $V_{ee}$ (orden cero).** Cada electrón en el $1s$ hidrogenoide con $Z=2$: el espectro hidrogenoide escala como $Z^{2}$ (con $Z$ cargando el coulombiano, $E_1=-Z^{2}\\cdot13{.}6$ eV — de la misma fórmula espectral con $e^{2}\\to Ze^{2}$):\n$$E_{1}^{\\left(Z\\right)}=-2^{2}\\cdot13{.}6\\ \\text{eV}=-54{.}4\\ \\text{eV}\\ \\ \\text{por electrón}$$\n$$E^{\\left(0\\right)}=2\\times\\left(-54{.}4\\right)=-108{.}8\\ \\text{eV}\\ \\left(\\approx-109\\ \\text{eV}\\right).$$\n(Las funciones: $\\psi_{100}^{\\left(Z=2\\right)}=\\sqrt{\\tfrac{8}{\\pi a_{0}^{3}}}\\,e^{-2r/a_{0}}$ — cada una con $a_0\\to a_0/2$: el hidrogenoide encoge con $Z$.)\n**Paso 2 — La repulsión en primer orden.** Sobre el estado base (espacial $\\psi_{100}(1)\\psi_{100}(2)$ — la simétrica del literal c):\n$$\\langle V_{ee}\\rangle=\\frac{e^{2}}{4\\pi\\varepsilon_0}\\left\\langle\\frac{1}{r_{12}}\\right\\rangle=\\frac{e^{2}}{4\\pi\\varepsilon_0}\\cdot\\frac{5Z}{8a_{0}},$$\ncon $\\langle1/r_{12}\\rangle=\\tfrac{5Z}{8a_0}$ la integral clásica del producto de dos hidrogenoides (integrales de Slater — el problema 5.10 del libro; se **cita**, como el examen permitiría). El ancla que aparece sola:\n$$\\frac{e^{2}}{4\\pi\\varepsilon_{0}a_{0}}=1\\ \\text{Ha}=27{.}2\\ \\text{eV}$$\n— es la definición misma de la unidad atómica de energía. Con $Z=2$:\n$$\\langle V_{ee}\\rangle=\\frac{5\\cdot2}{8}\\times27{.}2\\ \\text{eV}=\\frac{5}{4}\\times27{.}2=34\\ \\text{eV}.$$\n**Paso 3 — El total estimado.**\n$$E_{\\text{base}}\\approx-108{.}8+34=-74{.}8\\approx-75\\ \\text{eV}.$$\n**Paso 4 — Comparación y residuo.** El experimental es $\\approx-79$ eV: el modelo queda $\\sim4$ eV **por encima** (menos ligado). El residuo es la **correlación** que el producto no ve: cada electrón debería **apartarse** cuando el otro se acerca («correlation hole»); el producto independiente lo prohíbe, y esa energía faltante es la diferencia.',
         },
         {
           kind: 'justification',
-          text: 'El $\\langle1/r_{12}\\rangle=\\tfrac{5Z}{8a_0}$ es la integral clásica del producto de dos hidrogenoides (integrales de Slater) — el mismo número del problema 5.10 del libro. La estimación es de **primer orden**: se evalúa $V_{ee}$ sobre el estado no perturbado, sin re-relajar las funciones.',
+          text: 'La escala $Z^{2}$ del hidrogenoide sale de la misma fórmula espectral (coulombiano $\\tfrac{Ze^2}{4\\pi\\varepsilon_0r}$: $E\\propto\\left(Ze^{2}\\right)^{2}\\cdot\\mu$, y $\\mu$ no cambia). La estimación de $V_{ee}$ es de **primer orden**: se evalúa $V_{ee}$ sobre el estado no perturbado, sin re-relajar las funciones — método legítimo cuando la perturbación es «pequeña» (aquí: $34$ de $109$ — no tan pequeña, de ahí el residuo). El $\\langle1/r_{12}\\rangle=\\tfrac{5Z}{8a_0}$ es resultado citable (la integral de Slater), como el examen permitiría.',
         },
         {
           kind: 'result',
-          text: '$-109\\ \\text{eV}\\ \\left(\\text{sin }V_{ee}\\right)\\ +\\ 34\\ \\text{eV}\\ \\left(\\text{repulsión}\\right)\\ =\\ -75\\ \\text{eV}$ frente a $-79$ eV experimental — residuo $\\approx4$ eV (correlación).',
+          text: '$$\\boxed{\\,E^{\\left(0\\right)}=2\\times\\left(-Z^{2}\\cdot13{.}6\\right)=-108{.}8\\ \\text{eV}\\ \\left(\\text{sin }V_{ee}\\right)\\,}$$\n$$\\boxed{\\,\\langle V_{ee}\\rangle=\\tfrac{5Z}{8}\\cdot27{.}2=34\\ \\text{eV}\\ \\left(Z=2\\right)\\ \\Longrightarrow\\ E_{\\text{base}}\\approx-75\\ \\text{eV}\\ vs\\ -79\\ \\text{eV experimental}\\,}$$\nResiduo $\\approx4$ eV: energía de correlación (el producto independiente no la ve).',
         },
         {
           kind: 'interpretation',

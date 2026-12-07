@@ -22,6 +22,7 @@ export type {
 export { EXAM_META, literalKey, countLiterals } from './types'
 
 import type { MockExamVersion } from './types'
+import { countLiterals } from './types'
 
 export const MOCK_EXAM_VERSIONS: MockExamVersion[] = [VERSION_1, VERSION_2, VERSION_3]
 

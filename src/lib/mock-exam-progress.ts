@@ -27,9 +27,10 @@ function load(): MockExamProgress {
     const clean: MockExamProgress = {}
     for (const [k, v] of Object.entries(parsed)) {
       if (typeof k === 'string' && v && typeof v === 'object') {
+        const rec = v as Record<string, unknown>
         const entry: MockLiteralProgress = {}
-        if (typeof v.revealed === 'boolean') entry.revealed = v.revealed
-        if (typeof v.solved === 'boolean') entry.solved = v.solved
+        if (typeof rec.revealed === 'boolean') entry.revealed = rec.revealed
+        if (typeof rec.solved === 'boolean') entry.solved = rec.solved
         if (entry.revealed !== undefined || entry.solved !== undefined) clean[k] = entry
       }
     }
