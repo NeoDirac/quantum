@@ -6,15 +6,14 @@
 //   • Mecánica Cuántica     → fuente: libro de texto (Griffiths), caps. 2, 4, 5
 //   • Mecánica Estadística  → fuente: apuntes de clase (Prof. Eduardo Ludeña)
 //
-// Cada asignatura declara sus UNIDADES: capítulos del libro o unidades de las
+// Cada asignatura declara sus UNIDADES: capítulos del libro o lotes de las
 // notas del profesor, según el tipo de fuente. Incorporar contenido futuro =
 // añadir una unidad aquí + su vista correspondiente; la navegación no hay que
 // rediseñarla.
 //
-// REGLA (protocolo de trabajo): no se inventan unidades ni contenido. La
-// asignatura de Mecánica Estadística tiene units: [] hasta que lleguen los
-// apuntes del profesor, que se incorporan por lotes conservando la numeración
-// y paginación originales de las notas.
+// REGLA (protocolo de trabajo): no se inventan unidades ni contenido. Las
+// unidades de Mecánica Estadística son los LOTES de notas del profesor,
+// incorporadas conservando la numeración y paginación originales.
 
 import type { LucideIcon } from 'lucide-react'
 import { Atom, Thermometer } from 'lucide-react'
@@ -31,7 +30,7 @@ export interface SubjectUnit {
   subtitle: string
   status: 'developed' | 'pending'
   /** Vista de entrada cuando la unidad tiene contenido desarrollado. */
-  entry?: 'subject' | 'chapter-map' | 'ch4-topics' | 'ch5-topics'
+  entry?: 'subject' | 'chapter-map' | 'ch4-topics' | 'ch5-topics' | 'sm-topics'
 }
 
 export interface SubjectSource {
@@ -96,10 +95,23 @@ export const SUBJECTS: Subject[] = [
     source: { kind: 'professor-notes', label: 'Apuntes de clase · Prof. Eduardo Ludeña' },
     accent: 'amber',
     icon: Thermometer,
-    status: 'in-preparation',
+    status: 'active',
     units: [
-      // Sin unidades registradas: el contenido llega con los apuntes del
-      // profesor (lotes). Aquí NO se inventan unidades para llenar el espacio.
+      {
+        id: 'lote-1',
+        label: 'Lote 1 · Notas 13–18a',
+        title: 'Fundamentos: del conteo de microestados a las tres estadísticas',
+        subtitle: 'Espacio de fases · Ω y entropía · Γ y N-esfera · herramientas · gas ideal · ensembles · MB, BE y FD',
+        status: 'developed',
+        entry: 'sm-topics',
+      },
+      {
+        id: 'lote-2',
+        label: 'Lote 2 · Notas 18p–27',
+        title: 'Aplicaciones: funciones de partición, fotones, cristales y el gas de Fermi',
+        subtitle: 'McQuarrie cap. 18 · distribuciones · Einstein y Debye · cuerpo negro · gas de Fermi · metales',
+        status: 'pending',
+      },
     ],
   },
 ]
@@ -121,8 +133,8 @@ const GLOBAL_VIEW_NAMES = new Set([
 
 /**
  * Asignatura a la que pertenece una vista (null = vista global/plataforma).
- * Hoy todo el contenido desarrollado es de Mecánica Cuántica; cuando lleguen
- * los apuntes de Mecánica Estadística, sus vistas se registrarán aquí.
+ * Las vistas sm-* son de Mecánica Estadística (apuntes del profesor); el
+ * resto de vistas de contenido son de Mecánica Cuántica.
  */
 export function subjectOfView(viewName: string, subjectId?: string): SubjectId | null {
   if (
@@ -131,6 +143,7 @@ export function subjectOfView(viewName: string, subjectId?: string): SubjectId |
   ) {
     return subjectId
   }
+  if (viewName === 'sm-topics' || viewName === 'sm-topic') return 'mecanica-estadistica'
   if (GLOBAL_VIEW_NAMES.has(viewName)) return null
   return 'mecanica-cuantica'
 }

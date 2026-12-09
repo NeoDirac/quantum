@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react'
 
 export interface RecentlyViewedItem {
-  type: 'concept' | 'exercise' | 'book-problem' | 'book-potential' | 'ch4-topic' | 'tarea5-problem' | 'tarea6-problem' | 'ch5-topic'
+  type: 'concept' | 'exercise' | 'book-problem' | 'book-potential' | 'ch4-topic' | 'tarea5-problem' | 'tarea6-problem' | 'ch5-topic' | 'sm-topic'
   id: string
   title: string
   sectionId: string
