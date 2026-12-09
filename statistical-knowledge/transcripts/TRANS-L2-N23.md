@@ -1,131 +1,132 @@
-# Transcripción VLM — Nota 23 — Bose Einstein Fermi Dirac Statistics (Lote 2)
-**Origen:** PDF escaneado · 5 páginas · Modelo: glm-5.3-flash · Transcripción fiel con LaTeX
+# Transcripción VLM — Nota 23 — Bose-Einstein and Fermi-Dirac Statistics (Lote 2)
+**Origen:** PDF (5 páginas) · MD5: 8392acc2875665e63fa6c4fec78af2da · Modelo: z-ai vision (CLI) · Transcripción fiel con LaTeX
 
 --- 
 ### [n23 · page-01]
 
-[Blue handwritten notes. Top left: circled "2" (page/section marker). Top right: circled "①"]
+[margen: circled "12", circled "①"]
 
-**Bose–Einstein and Fermi–Dirac Statistics** [underlined]
+Bose-Einstein and Fermi-Dirac Statistics
 
-**The Ideal Bose Gas and the Ideal Fermi–Dirac Gas** [underlined; "Dirac" appears written over a crossed-out word]
+The Ideal Bose Gas and the Ideal Fermi~~[tachado: Dirace]~~ Gas
 
 The grand canonical partition function
 
-$$\Xi(V,T,\mu) = \sum_{N=0}^{\infty} e^{\beta\mu N}\; Q(N,V,T)$$
+$$\vec{E}(V,T,\mu) = \sum_{N=0}^{\infty} e^{\beta\mu N} \; (Q(N,V,T))$$
 
 $$Q(N,V,T) = \sum_{j} e^{-\beta E_j}$$
 
 which in turn can be written as
 
-$$Q(N,V,T) = \sum_{\{n_k\}} e^{-\beta \sum_i \varepsilon_i n_i}$$
+$$Q(N,V,T) = \sum_{\{n_k\}} e^{-\beta \sum_i \epsilon_i n_i}$$
 
-[Left margin annotation: the sum $\sum_i$ appears crossed out and replaced by an alternative symbol $\sum_k$ written below it]
+[margen: crossed-out symbols left of $Q(N,V,T)$: [tachado: illegible]]
 
 with the condition that $N = \sum_k n_k$
 
-In the canonical ensemble $N$ is conserved. But in the grand canonical ensemble, $N$ is not conserved and ranges over the values $N = 0, \ldots \; \infty$.
+In the canonical ensemble $N$ is conserved. But in the grand canonical ensemble, $N$ is not conserved and ranges over the values $N = 0, \ldots \infty$.
 
 So, in the Grand Canonical ensemble
 
-$$\Xi(V,T,\mu) = e^{\beta\mu\,(0)} Q(0,V,T) + e^{\beta\mu\,1} Q(1,V,T) + e^{\beta\mu\,2} Q(2,V,T) + \cdots$$
+$$\vec{E}(V,T,\mu) = e^{\beta\mu(0)} Q(0,V,T) + e^{\beta\mu 1} Q(1,V,T) +$$
+$$+ e^{\beta\mu 2} Q(2,V,T) + \cdots$$
 
 --- 
 ### [n23 · page-02]
 
-[Page number circled: 2]
+(5)
 
 The grand canonical ensemble can be rewritten as
 
-$$\Xi(V,T,\mu) = \sum_{N=0}^{\infty} \sum_{\{n_k\}} e^{-\beta \sum_k (\varepsilon_k - \mu)n_k}$$
+$$\Xi(V,T,\mu) = \sum_{N=0}^{\infty} \sum_{\{n_k\}} e^{-\beta \sum_k (\varepsilon_k - \mu) n_k}$$
 
 This may be again rewritten as
 
-$$e^{-\beta \sum_k (\varepsilon_k - \mu)n_k} = e^{-\beta\left[(\varepsilon_1-\mu)n_1 + (\varepsilon_2-\mu)n_2 + \cdots\right]}$$
+$$e^{-\beta \sum_k (\varepsilon_k - \mu) n_k}$$
 
-$$= e^{-\beta(\varepsilon_1-\mu)n_1} e^{-\beta(\varepsilon_2-\mu)n_2} e^{-\beta(\varepsilon_3-\mu)n_3} \ldots$$
+$$= e^{-\beta \left[ (\varepsilon_1 - \mu) n_1 + (\varepsilon_2 - \mu) n_2 + \cdots \right]}$$
 
-$$= \left(e^{-\beta(\varepsilon_1-\mu)}\right)^{n_1} \left(e^{-\beta(\varepsilon_2-\mu)}\right)^{n_2} \left(e^{-\beta(\varepsilon_3-\mu)}\right)^{n_3} \ldots$$
+$$= e^{-\beta(\varepsilon_1 - \mu) n_1} \; e^{-\beta(\varepsilon_2 - \mu) n_2} \; e^{-\beta(\varepsilon_3 - \mu) n_3} \cdots$$
 
-$$= \prod_k \left(e^{-\beta(\varepsilon_k-\mu)}\right)^{n_k}$$
+$$= \left( e^{-\beta(\varepsilon_1 - \mu)} \right)^{n_1} \left( e^{-\beta(\varepsilon_2 - \mu)} \right)^{n_2} \left( e^{-\beta(\varepsilon_3 - \mu)} \right)^{n_3} \cdots$$
 
-$$\Xi(V,T,\mu) = \sum_{N=0}^{\infty} \sum_{\{n_k\}} \prod_k \left(e^{-\beta(\varepsilon_k-\mu)}\right)^{n_k}$$
+$$= \prod_k \left( e^{-\beta(\varepsilon_k - \mu)} \right)^{n_k}$$
 
-Now, since for each N value, we have that $N = \sum_k n_k$ , it follows that the $\{n_k\}$ can take any value from $n_k = 0$ up to a maximum value $n_k^{\max}$ so that
+$$\Xi(V,T,\mu) = \sum_{N=0}^{\infty} \sum_{\{n_k\}} \prod_k \left( e^{-\beta(\varepsilon_k - \mu)} \right)^{n_k}$$
 
-$$\Xi(V,T,\mu) = \sum_{n_1=0}^{n_1^{\max}} \sum_{n_2=0}^{n_2^{\max}} \ldots \prod_k \left(e^{-\beta(\varepsilon_k-\mu)}\right)^{n_k}$$
+Now, since for each $N$ value, we have that $N = \sum_k n_k$ , it follows that the $\{n_k\}$ can take any value from $n_k = 0$ up to a maximum value $n_k^{\max}$ so that
+
+$$\Xi(V,T,\mu) = \sum_{n_1=0}^{n_1^{\max}} \sum_{n_2=0}^{n_2^{\max}} \cdots \prod_k \left( e^{-\beta(\varepsilon_k - \mu)} \right)^{n_k}$$
 
 --- 
 ### [n23 · page-03]
 
-$$\Xi(v,T,\mu) = \sum_{n_1=0}^{n_1^{max}} \left(e^{-\beta(\varepsilon_1-\mu)}\right)^{n_1} \sum_{n_2=0}^{n_2^{max}} \left(e^{-\beta(\varepsilon_2-\mu)}\right)^{n_2} \cdots$$
+(margen: (3))
 
-$$= \prod_k \sum_{n_k=0}^{n_k^{max}} \left(e^{-\beta(\varepsilon_k-\mu)}\right)^{n_k}$$
+$$\Xi(v,T,n) = \sum_{n_1=0}^{n_1^{max}} \left(e^{-\beta(\varepsilon_1-n)}\right)^{n_1} \sum_{n_2=0}^{n_2^{max}} \left(e^{-\beta(\varepsilon_2-n)}\right)^{n_2} \ldots$$
 
-For Fermi-Dirac statistics the
-$n_k$ can have values of $0$ and $1$. Any state can be not occupied or occupied by only one particle. [words "can be" squeezed in above line]
+$$= \prod_k \sum_{n_k=0}^{n_k^{max}} \left(e^{-\beta(\varepsilon_k-n)}\right)^{n_k}$$
 
-$$\Xi_{FD}(v,T,\mu) = \prod_k \sum_{n_k=0}^{1} \left(e^{-\beta(\varepsilon_k-\mu)}\right)^{n_k}$$
+For Fermi-Dirac statistics the $n_k$ can have values of 0 and 1. Any state can be not occupied or occupied by only one particle.
 
-$$= \prod_k \left[\left(e^{-\beta(\varepsilon_k-\mu)}\right)^0 + \left(e^{-\beta(\varepsilon_k-\mu)}\right)^1\right]$$
+$$\Xi_{FD}(v,T,n) = \prod_k \sum_{n_k=0} \left(e^{-\beta(\varepsilon_k-n)}\right)^{n_k}$$
 
-$$\boxed{\Xi_{FD}(v,T,\mu) = \prod_k \left[\ 1 + e^{-\beta(\varepsilon_k-\mu)}\right]}$$
+$$= \prod_k \left[ \left(e^{-\beta(\varepsilon_k-n)}\right)^0 + \left(e^{-\beta(\varepsilon_k-n)}\right)^1 \right]$$
 
-For Bose-Einstein statistics the
+$$\boxed{\Xi_{FD}(v,T,n) = \prod_k \left[\, 1 + e^{-\beta(\varepsilon_k-n)} \,\right]}$$
 
-$n_k$ can take values $0, 1, 2, \ldots$. This is because there is no restriction on the occupation. The state can be either not occupied or occupied by 1 or more particles
+For Bose-Einstein statistics the $n_k$ can take values 0, 1, 2, ……. This is because there is no restriction on the occupation. The state can be either not occupied or occupied by 1 or more particles
 
-$$\Xi(v,T,\mu) = \prod_k \sum_{n_k=0}^{\infty} \left(e^{-\beta(\varepsilon_k-\mu)}\right)^{n_k}$$
+$$\Xi(v,T,\mu) = \prod_k \sum_{n_k=0}^{\infty} \left(e^{-\beta(\varepsilon_k-n)}\right)^{n_k}$$
 
-If we call $x = e^{-\beta(\varepsilon_k-\mu)}$
-
-[Page number "3" circled in top right corner]
+If we call $x = e^{-\beta(\varepsilon_k-n)}$
 
 --- 
 ### [n23 · page-04]
 
-$$\sum_{n_k=0}^{\infty}\left(e^{-\beta(\varepsilon_k-\mu)}\right)^{n_k}=\sum_{n_k=0}x^{n_k}=\sum x^0+x^1+x^2+\cdots$$
+$$\sum_{n_k=0}^{\infty} \left( e^{-\beta(\varepsilon_k - \mu)} \right)^{n_k} = \sum_{n_k=0}^{\infty} x^{n_k} = 1 + x^0 + x^1 + x^2 + \cdots$$
 
-Annotation top right: circled ψ (psi symbol).
+(margen arriba a la derecha: circled Ψ)
 
-But $$\sum_{i=0}x^i=\frac{1}{1-x}$$
+But $\sum_{i=0}^{c} x^i = \frac{1}{1-x}$
 
 So
 
-$$\boxed{\;\Xi_{BE}(v,T,\mu)=\prod_k\frac{1}{1-e^{-\beta(\varepsilon_k-\mu)}}\;}$$
+$$\boxed{\Xi_{BE}(v,T,\mu) = \prod_k \frac{1}{\left(1 - e^{-\beta(\varepsilon_k - \mu)}\right)}}$$
 
 So, we have
 
-$$\Xi_{\substack{FD\\ BE}}(v,T,\mu)=\prod_k\left(1\pm e^{-\beta(\varepsilon_k-\mu)}\right)^{\pm 1}$$
+$$\Xi_{\substack{FD \\ BE}}(v,T,\mu) = \prod_k \left(1 \pm e^{-\beta(\varepsilon_k - \mu)}\right)^{\pm 1}$$
 
 ---
 
-In the calculation of the <u>photon gas</u>
+In the calculation of the photon gas we used the canonical ensemble for Bose-Einstein statistics
 
-we used the canonical ensemble for Bose–Einstein statistics
+$$\Phi(v,T) = \prod_k \left( \sum_{n_k=0}^{\infty} e^{-\beta\varepsilon_k n_k} \right)$$
 
-$$\varphi(v,T)=\prod_k\left(\sum_{n_k=0}^{\infty}e^{-\beta\varepsilon_k n_k}\right)$$
+$$= \prod_k \sum_{n_k=0}^{\infty} \left( e^{-\beta\varepsilon_k} \right)^{n_k}$$
 
-$$=\prod_k\sum_{n_k=0}^{\infty}\left(e^{-\beta\varepsilon_k}\right)^{n_k}$$
+$$= \prod_k \left[ \left( e^{-\beta\varepsilon_k} \right)^0 + \left( e^{-\beta\varepsilon_k} \right)^1 + \left( e^{-\beta\varepsilon_k} \right)^2 + \cdots \right]$$
 
-$$=\prod_k\left[\left(e^{-\beta\varepsilon_k}\right)^0+\left(e^{-\beta\varepsilon_k}\right)^1+\left(e^{-\beta\varepsilon_k}\right)^2+\cdots\right]$$
-
-$$Q(v,T)=\prod_k\frac{1}{1-e^{-\beta\varepsilon_k}}\qquad\text{Bose–Einstein partition function}$$
+$$Q(v,T) = \prod_k \frac{1}{1 - e^{-\beta\varepsilon_k}}$$ [margen derecha: Bose-Einstein partition function]
 
 --- 
 ### [n23 · page-05]
 
-[Page number "5" circled in top right corner; small illegible marks in top left corner]
+[margen: 5]
 
-Also, in the calaculation of the heat capacity of metal crystals (Einstein's model) we have used the Bose-Einstein partition function in the description of
+Also, in the calculation of the heat capacity of metal crystals (Einstein's model) we have used the Bose-Einstein partition function in the description of
 
-$$q_{h_0}(T) = \sum_{n=0}^{\infty} e^{-\beta\left(n+\frac{1}{2}\right)\hbar\omega}$$
+$$q_{h_0}(T) = \sum_{n=0}^{\infty} e^{-\beta(n+\frac{1}{2})\hbar\omega}$$
 
 $$= e^{-\beta\frac{\hbar\omega}{2}} \sum_{n=0}^{\infty} e^{-\beta n\hbar\omega}$$
 
 $$= e^{-\beta\frac{\hbar\omega}{2}} \sum_{n=0}^{\infty} \left(e^{-\beta\hbar\omega}\right)^n$$
 
-[Boxed equation:]
-$$q_{h_0} = e^{-\beta\frac{\hbar\omega}{2}} \frac{1}{1 - e^{-\beta\hbar\omega}}$$
+$$\boxed{q_{h_0} = e^{-\frac{\beta\hbar\omega}{2}} \frac{1}{1 - e^{-\beta\hbar\omega}}}$$
 
-This is a partition function of Bose-Einstein statistis. We treat the vibrations by means of <u>ideal phonons</u>
+This is a partition function of Bose-Einstein statistis. We treat the vibrations by means of ideal phonons
+
+[espacio en blanco]
+
+--- 
