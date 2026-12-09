@@ -1,0 +1,71 @@
+# Metodología del profesor — registro acumulativo de patrones (Física Estadística)
+
+**Actualizado:** 2026-12-09 (cierre del Lote 1) · **Notas de evidencia:** 10 (13, 13p, 13pp, 14, 14p, 15, 16, 17, 18, 18a)
+
+Profesor: **Eduardo Ludeña**. Todo patrón listado tiene al menos UNA nota citada como evidencia.
+
+## Regla de oro
+
+Solo se registran patrones **respaldados por al menos una Nota citada** (evidencia: Nota NN + pág. + qué hizo exactamente). Se prohíbe inventar preferencias. La confianza crece con el número de notas que respaldan cada patrón.
+
+## 1. Planteamiento inicial típico
+
+- **Contraste motivador como apertura:** la 13 abre Termodinámica↔Mecánica Estadística («las ecuaciones de estado suelen ser empíricas»); la 18 abre «la ecuación de Schrödinger de N cuerpos es insoluble» — cada bloque arranca con el problema-motor. [13 pág. 1; 18 pág. 1]
+- **«Let us remember that…»:** la 17 abre repasando el canónico completo (tabla, restricciones, Q) antes de extenderlo. [17 pág. 1]
+- **Listas de conceptos por adelantado:** «Important concepts: Microstate · Number of microstates · Ensemble · Probability densities · Phase space» (13 pág. 2) — el índice interno del curso anunciado.
+- **El paso físico antes del formalismo:** «if we allow the walls to be permeable to particle transfer…» (17 pág. 2) — el gran canónico se MOTIVA físicamente antes de la maquinaria.
+
+## 2. Herramientas y técnicas recurrentes
+
+- **El principio de Cavalieri como puente σ↔ω:** «calcular superficies de E constante es muy difícil; mejor el volumen» [13 pág. 6; re-explicado 15 pág. 1] — con la analogía de la esfera 3D (W(R)=4πR³/3 → σ(R)=4πR²) repetida en ambas.
+- **«The trick» gaussiano:** evaluar la misma integral de dos maneras (directa factorizada y en hiperesféricas) — el truco nombrado del curso. [13 pág. 11; 13p págs. 5–8; 15 págs. 4–5 — TRES apariciones]
+- **La maximización con multiplicadores (α, β, γ):** nace informal en 14 («each term must be zero» + restricciones sumadas), se repite en 16 (Lagrange formal + Stirling), en 17 («following the same steps» con TRES multiplicadores) y estructura la 18 (los pesos g). [14 págs. 8–10; 16 pág. 6; 17 pág. 4] — **el algoritmo central del curso (4 apariciones)**.
+- **El truco de derivar respecto a p** para promedios binomiales (n₁p^{n₁}=p∂p^{n₁}/∂p) [14p págs. 11–12 — 2 usos].
+- **Stirling usada y controlada numéricamente:** «For x=100, ln 100!≈364 vs 100 ln 100 − 100 = 361 — for very large x the approximation is very accurate». [14 pág. 6; usada 15 pág. 6; 16 pág. 6]
+
+## 3. Cómo construye el conteo
+
+- **La tabla completa antes de la fórmula:** los 16 microestados A–P escritos UNO A UNO (14 págs. 1–2); las tablas 2×3 de MB/BE/FD (18 págs. 2–3); la enumeración E=5 en dos subsistemas (13 pág. 7) — el conteo siempre se toca antes de abstraerse.
+- **Verificación fila a fila de las fórmulas:** Ω=4!/∏nᵢ! verificada para los 5 macroestados (14 pág. 4); las factoriales expandidas numéricamente (4·3·2·1/(3·2·1×1)).
+- **La MISMA combinatoria reciclada con nombres distintos:** Ω de macroestados (14 pág. 3) → coeficiente multinomial (14p pág. 6) → W(a) del ensemble (16 pág. 4) → peso g^MB (18 pág. 7) — el profesor explicita que es la misma estructura.
+
+## 4. Cómo presenta los resultados
+
+- **Recuadros jerárquicos:** S=k ln Ω (13 pág. 8), h^{3N} (13 pág. 9), Γ(1)=1 (13pp), S=−k∑nᵢln(nᵢ/N) (14 pág. 7), dS (14 pág. 8), Pᵢ=e^{−εᵢ/kT}/Z (14 pág. 11, EN ROJO), Q (16 pág. 7), a*_j (16 pág. 6), S del gas ideal (15 pág. 6) — «esto es resultado que hay que memorizar».
+- **Anclas numéricas que impresionan:** w(E,ΔE)≈10²⁸ (13p pág. 4); N≈10²², 10²³ partículas/10¹⁵ niveles (14 pág. 3); ln 100!≈364 (14 pág. 6).
+- **Tablas-síntesis integradoras:** la tabla de los TRES ensembles en paralelo (17 págs. 8–9) — el cierre integrador de bloque.
+- **Página-título literal de continuación:** la 13 termina escribiendo «Statistical calculation of the entropy of an ideal gas» — que es el TÍTULO de la 15.
+
+## 5. Grafía y lenguaje (identidad de puño)
+
+- **Bilingüe inglés con grafías propias:** «sen» por sin (13p), «Ensenblo» por Ensemble (17 pág. 9), «undistinguishable» (18), «Statististrical» (13 pág. 1), «Groiner» por Greiner (15), «Mathematicl» (nombre del archivo de 14p), «Lamor»-style. NO se corrigen — son firma del original.
+- **Abreviaturas:** «ct.» por constante (13 pág. 7, 14 pág. 8), «∑*» para sumas restringidas (14p págs. 6–7), «st.» por «-th» (18 pág. 6).
+- **Nombres de letras griegas nuevas se declaran:** «Greek letter Xi (Ξ, ξ)» subrayado al introducir la Ξ. [17 pág. 5]
+- **«Ensenblo»/correcciones visibles:** tachones abundantes (13 págs. 2–3, 15 págs. 2–5, 17 pág. 2 «microcanonical»→canónico, 18a caja del μ) — piensa en vivo; las correcciones se conservan en el análisis.
+
+## 6. Patrones transversales (aparecen en ≥2 notas)
+
+| Patrón | Primera evidencia | Confirmaciones | Confianza |
+|---|---|---|---|
+| Tabla-completa de conteo antes de la fórmula | 13 (pág. 7, enumeración E=5) | 14 (16 microestados), 18 (tablas 2×3) | **alta (3)** |
+| Maximización con multiplicadores como algoritmo central | 14 (págs. 8–10) | 16 (pág. 6), 17 (pág. 4), 18 (estructura de pesos) | **alta (4)** |
+| El truco gaussiano (misma integral dos maneras) | 13 (pág. 11) | 13p (5–8), 15 (4–5) | **alta (3)** |
+| Cavalieri + analogía de la esfera | 13 (pág. 6) | 15 (pág. 2, idéntica) | **alta (2)** |
+| Recuadros para resultados-memorables | 13 (pág. 8) | 13pp, 14 (×3), 15, 16, 17 | **alta (6+)** |
+| Anclas numéricas (10²⁸, 10²³, ln 100!) | 13p (pág. 4) | 14 (pág. 3, 6) | **media (2)** |
+| Re-derivación comprimida antes de aplicar | 15 (págs. 1–5 re-deriva 13/13p/13pp) | 17 (pág. 1 repasa canónico) | **alta (2)** |
+| Notas-herramienta anexas (13pp, 14p) con numeración ligada | 13pp (Γ) | 14p (probabilidad) | **alta (2)** |
+| Material de libro integrado al dictado (McQuarrie/Greiner/Reif citados) | 13p (Problem 1-24) | 14p (ch.1 + Reif), 15 (Greiner), 18a (ch. 17 entregado) | **alta (4)** |
+| Autocorrecciones/tachones visibles | 13 (págs. 2–3) | 15 (pág. 2), 17 (pág. 2, 7), 18a | **alta (4)** |
+| Enunciados honestos sin prueba («when N→∞ all properties coincide») | 16 (pág. 2) | 18 (Ξ^MB cortada — la nota termina donde terminó la clase) | **media (2)** |
+
+## 7. Relación con el material de libro (McQuarrie)
+
+- El profesor entrega capítulos completos del McQuarrie como material del curso (18a = ch. 17 íntegro, 30 págs.) y dicta sus apuntes EN PARALELO semántico (18 ≈ §17-6/§17-7; 16 ≈ §17-1..5 en otra ruta).
+- **Rutas distintas para lo mismo:** McQuarrie deduce e^{βE} funcionalmente (§17-1, elegante); el profesor la obtiene maximizando S (14) — la web de Fase 2 puede mostrar ambas rutas como complementarias (trazabilidad doble).
+- McQuarrie confirma grafías dudosas de los apuntes: la ec. 17.3 con h²/8ma² resuelve la duda h/ħ de 13p.
+
+## 8. Comparación con el curso de MQ del mismo usuario (referencia cruzada, no mezcla)
+
+- **Patrones compartidos con quantum-knowledge (Prof. de MQ):** colores semánticos (el rojo del recuadro final de la 14 pág. 11), tachones en vivo, anclas numéricas, recap antes del clímax — estilo docente común del entorno; **NO se mezclan contenidos** (asignaturas distintas, libros distintos: Griffiths vs McQuarrie/Greiner/Reif).
+- El cruce LEGÍTIMO es el prerrequisito de QM citado en la 18 pág. 1 (simetría de Ψ — Griffiths §5.1): contenido de la asignatura de MQ del usuario, invocado como punto de partida aquí.

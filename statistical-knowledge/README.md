@@ -1,0 +1,154 @@
+# Repositorio de conocimiento — Apuntes de Física Estadística (proyecto QuantumNeo)
+
+**Ubicación persistente:** `/home/z/my-project/statistical-knowledge/` (= «Statistical Knowledge»)
+**Creado:** 2026-12-09 · **Estado:** FASE 1 ABIERTA — 0 lotes procesados · 0 notas analizadas · esperando Lote 1 (~10 PDF)
+
+## 0. Las dos fases (contrato con el usuario)
+
+- **FASE 1 — ACTIVA (este repositorio):** recepción, análisis y consolidación del
+  conocimiento por lotes de ~10 PDF. Se ANALIZA y se ALMACENA; NO se toca la web.
+- **FASE 2 — BLOQUEADA hasta instrucción expresa del usuario:** desarrollo didáctico e
+  implementación en la sección de Mecánica Estadística de QuantumNeo, usando este
+  repositorio como única fuente.
+- **Restricciones de Fase 1 (obligatorias):**
+  1. No modificar la página web ni implementar contenido de Física Estadística.
+  2. No reutilizar apuntes de Mecánica Cuántica como material de esta asignatura.
+  3. No inventar documentos ni temas no proporcionados.
+  4. No finalizar el análisis del curso hasta recibir TODOS los lotes.
+- **Fin de Fase 1:** solo con confirmación expresa del usuario → presentar inventario
+  general del curso (todas las notas: números, títulos, subtemas, relaciones entre ellas)
+  y comprobar que todo quedó almacenado aquí.
+
+## 1. Propósito
+
+Conservar y organizar el análisis académico de los apuntes de Física Estadística del
+profesor (Prof. Eduardo Ludeña, según la capa de asignaturas de la plataforma), de forma
+que:
+
+1. Sobreviva a reinicios del servidor (los archivos son la fuente de verdad, NO la
+   memoria de conversación).
+2. Permita reconstruir la metodología de enseñanza del profesor.
+3. Sirva de fundamento para la Fase 2 (implementación didáctica en QuantumNeo:
+   quantumneo.vercel.app · repo https://github.com/neodirac/quantum).
+4. Registre la **orientación didáctica** necesaria para convertir los apuntes en
+   material de aprendizaje autónomo (ver `DIDACTIC_ORIENTATION.md`).
+
+## 2. Estructura
+
+```
+statistical-knowledge/
+├── README.md                  ← este archivo (protocolo)
+├── MASTER_INDEX.md            ← estado general: lotes procesados, conteos, historial
+├── MASTER_KNOWLEDGE.md         ← síntesis acumulativa de conocimientos
+├── NOTES_INDEX.md             ← todas las Notas (numeración ORIGINAL del profesor)
+├── PROFESSOR_METHODOLOGY.md   ← patrones de enseñanza/resolución detectados
+├── DIDACTIC_ORIENTATION.md    ← registro de la orientación didáctica para la Fase 2
+├── notes/                      ← NOTA_NN.md (un archivo por nota, plantilla §7)
+├── topics/                     ← síntesis por tema (con procedencia de cada Nota)
+├── transcripts/                ← transcripciones VLM página a página (TRANS-L1-NXX.md)
+└── _raw/                       ← copias de los archivos originales recibidos (no git)
+```
+
+## 3. Protocolo por cada lote de archivos (~10 PDF)
+
+1. Identificar todos los archivos recibidos y copiarlos intactos a `_raw/lote-N/`.
+2. Comprobar legibilidad de cada uno (extracción de PDF; imágenes con visión — si el
+   servicio falla, se reporta en el informe, NO se inventa contenido).
+3. Identificar la numeración original de cada Nota y TODOS los temas que contiene
+   (una nota puede contener varios temas: p. ej. **Nota 14** → *Mathematical Tools for
+   Distribution* + *Some Statistical Concepts*). SIEMPRE se conserva la numeración y los
+   títulos del profesor; huecos y saltos se anotan, jamás se renumera ni se reagrupa en
+   capítulos inventados.
+4. Analizar individualmente cada nota con la plantilla del §7 (comprender qué pretende
+   enseñar el profesor, no transcribir literal).
+5. Guardar cada análisis en `notes/NOTA_NN.md`.
+5b. Conservar la transcripción VLM página a página en `transcripts/TRANS-L1-NXX.md`
+    (materia prima re-verificable sin re-ejecutar el VLM).
+6. Actualizar: NOTES_INDEX, MASTER_KNOWLEDGE, topics/*, PROFESSOR_METHODOLOGY,
+   DIDACTIC_ORIENTATION.
+7. Actualizar MASTER_INDEX (tabla de lotes + historial).
+8. Commit git dedicado: `git add statistical-knowledge && git commit -m "knowledge: lote N"`.
+9. Refrescar la copia de seguridad descargable:
+   `download/statistical-knowledge-snapshot.zip` (todos los .md + originales).
+10. Verificación (§4) e informe breve al usuario: qué documentos se procesaron, qué
+    temas se identificaron, relaciones entre documentos, duplicaciones/continuaciones/
+    inconsistencias detectadas.
+
+Duplicados o numeraciones ambiguas: se reportan y se conservan ambos; NO se elimina
+nada sin verificación previa.
+
+## 4. Verificación de persistencia (obligatoria tras cada lote)
+
+- Relectura de cada archivo escrito (existencia + tamaño esperado, `wc -l`).
+- Commit con hash registrado en MASTER_INDEX → `git log --oneline` auditable.
+- Snapshot zip refrescado y verificado con `unzip -l`.
+- Nunca afirmar "guardado" sin haber releído el archivo en disco.
+
+## 5. Recuperación tras un reinicio (protocolo de arranque)
+
+1. Leer `README.md`, luego `MASTER_INDEX.md`, luego `NOTES_INDEX.md`.
+2. Verificar con `git log --oneline` qué lotes quedaron commiteados.
+3. Continuar desde el último estado guardado; NO volver a pedir archivos ya
+   procesados; NO sobrescribir análisis anteriores.
+4. Los originales siguen en `_raw/` (o en el snapshot zip) si hay que re-verificar algo.
+
+## 6. Idioma y títulos
+
+- Idioma del análisis: español. Matemáticas en LaTeX (`$...$`).
+- **Los títulos originales en inglés SE CONSERVAN** (p. ej. «Nota 15 — Statistical
+  Calculation of the Entropy»). Las traducciones al español se incorporan como
+  COMPLEMENTO, nunca como sustitución.
+- La numeración de Notas es SIEMPRE la original del profesor; una nota puede contener
+  varios temas y esa organización interna se respeta rigurosamente.
+
+## 7. Plantilla de `notes/NOTA_NN.md`
+
+```markdown
+# NOTA NN — [título(s) original(es) EN] (traducción ES complementaria)
+**Lote de recepción:** N · **Archivo origen:** nombre.ext · **Analizada:** fecha
+**Estado:** completa | parcial (indicar por qué) | ilegible
+
+## A. Identificación
+- Número original de Nota: NN
+- Nombre del archivo recibido:
+- Títulos/temas que contiene (EN + traducción ES):
+- Páginas de referencia / fechas, cuando consten:
+
+## B. Objetivo pedagógico
+- Punto de partida (problema/concepto del que parte):
+- Conocimiento previo que utiliza:
+- Qué quiere introducir o demostrar:
+- Resultado al que pretende llegar:
+- Propósito de los procedimientos matemáticos:
+
+## C. Reconstrucción del contenido académico
+(Por tema y subtema, en el ORDEN del profesor: planteamiento → definiciones y
+conceptos fundamentales → ecuaciones relevantes → hipótesis y condiciones de
+validez → demostraciones matemáticas → ejemplos y ejercicios → aplicaciones
+físicas → interpretación. Sin operaciones triviales, sí todas las derivaciones
+y argumentos relevantes. Citar páginas cuando sea posible.)
+
+## D. Relaciones con el resto del curso
+- Prerrequisitos que utiliza (Notas anteriores citadas):
+- Qué habilita (Notas posteriores):
+- Duplicaciones / continuaciones / inconsistencias detectadas:
+
+## E. Metodología del profesor (aportes de ESTA nota)
+- Patrones detectados (con evidencia concreta y página de esta Nota):
+
+## F. Orientación didáctica para la Fase 2
+- Qué explicaciones adicionales necesitará (marco de las 8 preguntas — ver
+  DIDACTIC_ORIENTATION.md): qué se estudia · por qué importa · qué problema
+  físico resuelve · fundamentos · desarrollo de ecuaciones · demostraciones ·
+  aplicaciones · cómo resolver ejercicios.
+- Ejercicios representativos a preparar (enunciado + resolución detallada):
+- Conceptos que requerarán desarrollo progresivo adicional:
+```
+
+## 8. Reglas de no-invención
+
+- No inventar: lo no verificable se marca "sin verificar" o "pendiente".
+- `topics/*.md` integran varias Notas **citando procedencia** (Nota NN).
+- El material de `quantum-knowledge/` (Mecánica Cuántica) NO se usa como contenido de
+  esta asignatura; a lo sumo como contexto de cruces, claramente marcado.
+- Fase 2 solo con instrucción expresa del usuario.
