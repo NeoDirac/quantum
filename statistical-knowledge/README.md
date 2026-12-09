@@ -1,7 +1,7 @@
 # Repositorio de conocimiento — Apuntes de Física Estadística (proyecto QuantumNeo)
 
 **Ubicación persistente:** `/home/z/my-project/statistical-knowledge/` (= «Statistical Knowledge»)
-**Creado:** 2026-12-09 · **Actualizado:** 2026-12-09 · **Estado:** FASE 1 — **Lotes 1–3 cerrados** (26 notas: 13–18a, 18p–27, 28–32 · 272 págs.) · **LOTE 3 CERRADO** (3.ª cuenta): 6 PDF re-entregados por el usuario, analizados con plantilla §7 y verificados (46/46 págs. VLM + 8 verificaciones visuales dirigidas); el registro perviviente de la 2.ª cuenta era EXACTO · Entrega pendiente del push manual del usuario (`quantum-push-lote3.zip` → `APLICAR-LOTE3.bat`, que también restaura los transcripts de referencia del Lote 2 y sube `_raw/lote-3/` + `_raw/lote-1/`) · Última nota recibida: **32 (27-5-2025)** — pendiente confirmar si hay material posterior · **Pendiente de recepción: pruebas/tareas antiguas del profesor** · Auditoría de las dos versiones del Lote 2: `LOTE2_AUDIT.md` (referencia = versión externa + transcripts originales con MD5) · Fase 2 (web) con base documental COMPLETA para los Lotes 1–3 (ver `AUDITORIA-WEB-FASE2.md` + MASTER_INDEX «Próxima acción»)
+**Creado:** 2026-12-09 · **Actualizado:** 2026-12-09 · **Estado:** FASE 1 — **Lotes 1–3 cerrados** (26 notas: 13–18a, 18p–27, 28–32 · 272 págs.) + **LOTE FINAL CERRADO** (material de evaluación: syllabus firmado ECFN-1008, midterm real sem2-2025, HW4/HW5 actuales, 3 sets de práctica — 9 documentos, 89 págs., categoría nueva `assessments/` con síntesis de estilo de evaluación `EVAL_STYLE.md`) · **Todos los push aplicados por el usuario y verificados** (Lote 3: `origin/main` @ `12d27f3`, MD5 íntegros; 36 PDFs en `_raw/lote-{1,2,3,final}`) · Última nota recibida: **32 (27-5-2025)** — pendiente confirmar si hay material posterior · Auditoría de las dos versiones del Lote 2: `LOTE2_AUDIT.md` (referencia = versión externa + transcripts originales con MD5) · Fase 2 (web) con base documental COMPLETA Lotes 1–3 + evaluación (ver `AUDITORIA-WEB-FASE2.md` + MASTER_INDEX «Próxima acción»)
 
 ## 0. Las dos fases (contrato con el usuario)
 
@@ -49,11 +49,13 @@ statistical-knowledge/
 ├── DIDACTIC_ORIENTATION.md    ← registro de la orientación didáctica para la Fase 2
 ├── LOTE2_AUDIT.md             ← auditoría de las dos versiones del Lote 2 + decisión de referencia
 ├── LOTE3_PROGRESO.md          ← log de progreso de la sesión del Lote 3 (bitácora anti-amnesia)
+├── LOTEFINAL_PROGRESO.md      ← log de progreso de la sesión del Lote Final (bitácora anti-amnesia)
 ├── notes/                      ← NOTA_NN.md (un archivo por nota, plantilla §7)
 │   └── lote_2 _18p-27/         ← versión alternativa del Lote 2 (complementaria; ver LOTE2_AUDIT.md)
+├── assessments/                ← LOTE FINAL: análisis del material de EVALUACIÓN (EVAL_* por documento + EVAL_STYLE.md = síntesis del estilo del profesor)
 ├── topics/                     ← síntesis por tema (con procedencia de cada Nota)
-├── transcripts/                ← transcripciones VLM página a página (TRANS-LX-NXX.md)
-└── _raw/                       ← copias de los archivos originales recibidos
+├── transcripts/                ← transcripciones VLM página a página (TRANS-LX-NXX.md notas · TRANS-LF-* evaluación)
+└── _raw/                       ← copias de los archivos originales recibidos (lote-1/10 · lote-2/10 · lote-3/6 · lote-final/9)
 ```
 
 > **Nota de estado (2026-12-09):** los originales del Lote 1 quedaron subidos al repo en

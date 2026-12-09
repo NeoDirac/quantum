@@ -78,3 +78,16 @@ Cada tema, al implementarse, debe permitir comprender:
 7. **Tabla de notación del lote (colisiones a unificar):** ξ↔ζ · g_n(z)↔g(ε) (advertidos por el profesor) · ε↔E total (30 p. 2) · u↔μ (29/31) · z↔2 (manuscrito recurrente) · Z mayúscula↔z (30 p. 7) · ρ pura↔ρ̂ canónica (32) · guiones↔puntos suspensivos (32 p. 2) · πn/L↔2πn/L (30p vs 26/29).
 8. **Los deslices del profesor como material didáctico (nuevo):** primera vez que el análisis verifica contra la imagen los deslices del original (z líder, «z<0», etiqueta N/V) — los deslices NO se propagan: los resultados finales son correctos. Usarlos como ejercicios de «encuentra el desliz» con verificación contra el original (fidelidad al documento, no a la transcripción).
 9. **Erratas con origen separado en los anexos:** profesor / VLM / documento fuente (Schwartz Eq. 8, «Weimann») — la plataforma debe distinguir las tres procedencias para no atribuir al profesor erratas del OCR ni viceversa.
+
+---
+
+## Registro del Lote Final (material de evaluación — añadido al cierre del lote)
+
+**Naturaleza del material y su uso en Fase 2:** el lote final NO son notas nuevas sino material de EVALUACIÓN (9 documentos, 89 págs., `assessments/`). La Fase 2 puede usarlo para un **módulo de preparación de examen** con la síntesis `EVAL_STYLE.md` como índice: (1) formato 4×5 puntos/90 min del midterm real; (2) los 10 problemas del HW5 como pronóstico priorizado (Fermi+Bose+BEC); (3) los 10 del Study 6 como calentamiento rápido (respuestas de 1–3 líneas); (4) los 10 del BEC Study como nivel techo (cúspide de C_V, plano P–v, catástrofe gran canónica, no-BEC 2D, trampa armónica, fotones); (5) los 15 del Study 5 como repaso de ensembles.
+
+**Lagunas didácticas detectadas en el propio material de práctica (a cubrir en la web):**
+1. **Study 5 tiene placeholders rojos sin completar** («Here goes a detailed explanation…»): la web debe aportar las explicaciones que faltan — con las notas como fuente.
+2. **El solucionario Tarea5 está en formato «write this on your homework»** — útil como registro de lo entregado, pero la web debe re-didactizarlo para estudio (no para copia), integrando las autopruebas «¿Entendiste?» que ya vienen bien diseñadas.
+3. **El hueco del N! de Gibbs (Notas 15/19) apareció EN el midterm real**: la web debe cerrar el hueco explícitamente en el tema de entropía del gas ideal (por qué S necesita 1/N! y qué rompe sin él) — es ventaja de examen documentada.
+4. **Los números-firma del curso** (ζ(3/2)=2.612, ζ(5/2)=1.341, C_V(T_c)=1.925 Nk_B, T_F≈7.9×10⁴ K, E_F≈6.77 eV, salto 3.66 Nk_B/T_c, S/N_ex≈1.28 k_B) deben ser tarjetas de repaso del módulo de examen: el profesor elige datos que dan resultados verificables de cabeza.
+5. **La condición nλ_T³ ≳ 2.612 (Study 6 P10) es la forma física del criterio de BEC** que las notas 29–31 llevan vía g_{3/2}(z): la web debe enseñar AMBAS formas y su equivalencia — el examen puede pedir cualquiera.

@@ -69,3 +69,9 @@ inglés; traducción española solo como complemento.
 8. **La familia ζ completa:** ζ(2)=π²/6 (27) · ζ(3/2)=2.612 (30, 30p) · ζ(4)=π⁴/90 (22) · ζ(5/2) (31, sin valor en la nota: 1.341) — el lenguaje unificado de fotones/fonones/electrones/bosones que la Fase 2 puede consolidar.
 9. **Duplicados:** 0 (6 PDF, 6 MD5 únicos registrados en los transcripts). Duplicación INTERNA productiva: 30 p. 9 ≈ 31 p. 5 (el mismo cálculo de g_{1/2} en dos pasadas); 30 p. 1 ≈ 29 p. 4 (la serie de N/V re-escrita correctamente).
 10. **El estado del curso tras el Lote 3:** notas 1–12 siguen sin recibirse; la 32 (27-5-2025) es la última entregada — si el curso siguió (exámenes finales de junio), el material posterior no ha sido entregado; NO preguntar todavía (regla del README).
+
+---
+
+## Observación — Lote Final (2026-12-09): material de EVALUACIÓN, no notas
+
+Este índice cubre EXCLUSIVAMENTE las Notas del profesor (26 analizadas). El **Lote Final** (9 documentos: syllabus ECFN-1008, midterm real sem2-2025, HW4, HW5, Tarea5 resuelta ×2 extractos, Study Problems 5/6, BEC Study Problems) es material de EVALUACIÓN con categoría propia: ver `assessments/` (9 análisis EVAL_* + síntesis `EVAL_STYLE.md` con el mapeo completo syllabus↔notas y el pronóstico del examen final). Los PDF originales están en `_raw/lote-final/` con MD5 registrados en cada TRANS-LF-*.
