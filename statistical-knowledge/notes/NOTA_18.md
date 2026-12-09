@@ -88,7 +88,7 @@
 ### C.9. La Ξ^MB en construcción (pág. 9 — cierre de la nota)
 - Para Maxwell-Boltzmann (con el factor 1/n_k! del peso):
   $$\Xi^{MB}=\sum_{n_1,n_2,\ldots=0}\frac1{n_1!\,n_2!\cdots}\left[e^{-\beta(\varepsilon_1-\mu)}\right]^{n_1}\cdots=\prod_{k=1}^\infty\sum_{n_k=0}\frac1{n_k!}\left[e^{-\beta(\varepsilon_k-\mu)}\right]^{n_k}$$
-  — la suma ∑(1/n!)e^{-nβ(ε−μ)} = e^{e^{-β(ε−μ)}} (no se alcanza a escribir — la nota termina en la línea del producto).
+  — la suma ∑(1/n!)e^{-nβ(ε−μ)} = e^{e^{−β(ε−μ)}} (no se alcanza a escribir — la nota termina en la línea del producto).
 
 ## D. Relaciones con el resto del curso
 
@@ -112,7 +112,7 @@
 
 **Lagunas didácticas detectadas:**
 1. **El salto tablas→fórmulas:** las tablas 2×3 muestran el CONTEO pero las fórmulas Ξ llegan sin conexión visible con las tablas — la web debe tender el puente (contar las configuraciones g para {n_k} generaliza 9/6/3).
-2. **El peso g^MB=1/n! «extraño»:** el peso MB no es 1 — es 1/∏n_k! — por el modo de contar por ocupaciones; la web debe explicar el cambio de base de conteo (microestados etiquetados → configuraciones {n_k}).
+2. **El peso g^MB=1/n!** «extraño»:** el peso MB no es 1 — es 1/∏n_k! — por el modo de contar por ocupaciones; la web debe explicar el cambio de base de conteo (microestados etiquetados → configuraciones {n_k}).
 3. **La factorización Q=q_aq_bq_c:** el paso «la suma de productos de exponenciales = producto de sumas» merece demostración explícita (con 2×2 como caso mínimo verificable a mano).
 4. **La condición «número de niveles ≫ N»:** criterio del límite clásico — la web debe conectarlo con la desigualdad 17.40 de McQuarrie (18a) y con la tabla 17.1 (He líquido, electrones en metales — los contraejemplos).
 5. **Las ⟨n_k⟩ no llegan:** la nota NO saca las distribuciones de ocupación promedio (n(ε)=1/(e^{β(ε−μ)}∓1)) — la web NO debe anticiparlas como contenido del profesor; cuando lleguen (o vía McQuarrie cap. que el profesor asigne) se integrarán.
@@ -126,7 +126,7 @@
 4. Evaluar Ξ^BE y Ξ^FD para un sistema de 2 niveles (explotando la serie geométrica) y comparar con la tabla del apartado 1.
 5. Límite clásico: mostrar que para ε−μ ≫ kT las tres dan la misma ⟨n⟩ ∝ e^{−β(ε−μ)} (cuando las distribuciones existan como contenido).
 
-**Conceptos que requerarán desarrollo progresivo:** las distribuciones de ocupación (pendiente — no anticipar), la conexión con Griffiths §5.4 del usuario (cruce inter-asignaturas explotable en la plataforma), el régimen de degeneración cuántica (tabla 17.1 de McQuarrie).
+**Conceptos que requerán desarrollo progresivo:** las distribuciones de ocupación (pendiente — no anticipar), la conexión con Griffiths §5.4 del usuario (cruce inter-asignaturas explotable en la plataforma), el régimen de degeneración cuántica (tabla 17.1 de McQuarrie).
 
 ## Anexo — Erratas y deslices de transcripción (marcados; el análisis no depende de ellos)
 

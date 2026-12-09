@@ -19,7 +19,7 @@
 
 ### C.1. Introducción (pág. 1 = p. 693)
 - Estados cuantizados; pregunta motora: ¿cómo se distribuyen las moléculas sobre los estados a temperatura dada? (fracción en el estado vibracional fundamental, excitados…).
-- $p_j\propto e^{-E_j/k_BT}$ (el factor de Boltzmann, «one of the most fundamental and useful quantities of physical chemistry"); normalización:
+- $p_j\propto e^{-E_j/k_BT}$ (el factor de Boltzmann, «one of the most fundamental and useful quantities of physical chemistry»); normalización:
   $$Q=\sum_je^{-E_j/k_BT}$$
   «we can calculate the energy, heat capacity, and pressure of a system in terms of Q».
 
@@ -99,7 +99,7 @@
 5. 17-38/17-39 (fluctuaciones) — cierre conceptual del «por qué el promedio funciona».
 6. 17-41 (poblaciones electrónicas del Na) — Boltzmann aplicado con datos espectrales reales.
 
-**Conceptos que requerarán desarrollo progresivo:** la deducción formal de e^{βE} (17-2), las funciones termodinámicas canónicas completas (F, S — el libro las reparte), los capítulos futuros que el profesor entregue (18: q de gases perfectos; 19-25 según su programa — NO anticiparlos).
+**Conceptos que requerán desarrollo progresivo:** la deducción formal de e^{βE} (17-2), las funciones termodinámicas canónicas completas (F, S — el libro las reparte), los capítulos futuros que el profesor entregue (18: q de gases perfectos; 19-25 según su programa — NO anticiparlos).
 
 ## Anexo — Erratas y deslices de transcripción
 
