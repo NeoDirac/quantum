@@ -1,7 +1,7 @@
 # Repositorio de conocimiento — Apuntes de Física Estadística (proyecto QuantumNeo)
 
 **Ubicación persistente:** `/home/z/my-project/statistical-knowledge/` (= «Statistical Knowledge»)
-**Creado:** 2026-12-09 · **Actualizado:** 2026-12-09 · **Estado:** FASE 1 — Lote 1 cerrado (10 notas: 13–18A, 109 págs.) · Lote 2 en proceso (Notas 18P–27) · **FASE 2 ACTIVADA en paralelo** (autorización expresa del usuario, 2026-12-09)
+**Creado:** 2026-12-09 · **Actualizado:** 2026-12-09 · **Estado:** FASE 1 — Lotes 1–3 cerrados (26 notas: 13–18a, 18p–27 y 28–32; 272 págs.; Lote 2 subido por el usuario — `7abed21`; Lote 3 subido vía plugin del asistente + zip `quantum-push-lote3.zip`) · Lote 4 pendiente (si existe — notas 33+ no recibidas) · **FASE 2 EN PRODUCCIÓN** con el Lote 1 (lotes 2–3 pendientes de incorporar a la web) · PDFs de los lotes 2–3 pendientes de subida manual por el usuario
 
 ## 0. Las dos fases (contrato con el usuario)
 
