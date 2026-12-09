@@ -217,17 +217,17 @@ export function BookProgressCard() {
           </button>
         )}
 
-        {/* Strip discreto: Tarea 6 (Assignment 6 — entrega al final del examen) */}
+        {/* Strip discreto: Tarea 6 (Assignment 6 — problemas 5.27, 5.29 y 5.30) */}
         {TAREA6_PROBLEMS.length > 0 && (
           <button
             type="button"
             onClick={() => setView({ name: 'tarea6' })}
             className="mt-2 flex w-full items-center gap-2.5 rounded-lg border border-sky-300/50 bg-sky-50/40 px-3 py-2 text-left text-xs text-sky-900 transition-colors hover:border-sky-400 hover:bg-sky-100/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/50 dark:border-sky-800/50 dark:bg-sky-950/20 dark:text-sky-200 dark:hover:bg-sky-950/40"
-            title="Abrir la Tarea 6 (Assignment 6): 5.27, 5.29 y 5.30 — entrega al final del examen del 7 de diciembre"
+            title="Abrir la Tarea 6 (Assignment 6): 5.27, 5.29 y 5.30"
           >
             <ClipboardCheck className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
             <span className="min-w-0 flex-1">
-              Tarea 6 · examen 7 dic — <strong>{t6Mastered}</strong> de {TAREA6_PROBLEMS.length} problemas dominados
+              Tarea 6 · Assignment 6 — <strong>{t6Mastered}</strong> de {TAREA6_PROBLEMS.length} problemas dominados
               {t6InCourse > 0 && <> · <span className="font-medium">{t6InCourse} en curso</span></>}
             </span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden />

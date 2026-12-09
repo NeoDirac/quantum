@@ -2,9 +2,11 @@
 
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
+import { subjectOfView, type SubjectId } from '@/data/subjects'
 
 export type View =
   | { name: 'dashboard' }
+  | { name: 'subject'; subjectId: SubjectId }
   | { name: 'chapter-map' }
   | { name: 'concept'; conceptId: string }
   | { name: 'exercise'; exerciseId: string }
@@ -41,6 +43,8 @@ interface UIState {
   setView: (v: View) => void
   sidebarOpen: boolean
   setSidebarOpen: (b: boolean) => void
+  /** Asignatura activa: drivea el sidebar y el chip de contexto de la barra superior. */
+  activeSubject: SubjectId
   // student identity (persisted)
   studentId: string | null
   setStudentId: (id: string) => void
@@ -50,9 +54,16 @@ export const useUI = create<UIState>()(
   persist(
     (set) => ({
       view: { name: 'dashboard' },
-      setView: (v) => set({ view: v }),
+      // Al navegar se detecta automáticamente a qué asignatura pertenece la
+      // vista (subjectOfView): el sidebar y la barra superior siempre muestran
+      // el contexto correcto sin que cada botón tenga que gestionarlo.
+      setView: (v) => set((s) => {
+        const subject = subjectOfView(v.name, (v as { subjectId?: SubjectId }).subjectId)
+        return { view: v, activeSubject: subject ?? s.activeSubject }
+      }),
       sidebarOpen: true,
       setSidebarOpen: (b) => set({ sidebarOpen: b }),
+      activeSubject: 'mecanica-cuantica',
       studentId: null,
       setStudentId: (id) => set({ studentId: id }),
     }),

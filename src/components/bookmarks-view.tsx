@@ -103,7 +103,7 @@ export function BookmarksView() {
       @media print{body{margin:0}}</style></head>
       <body>
         <h1>Mis notas de estudio</h1>
-        <p class="meta">Mecánica Cuántica · Griffiths Cap. 2 · Generado el ${new Date().toLocaleDateString()}</p>
+        <p class="meta">QuantumNeo · Plataforma de estudio de Física · Generado el ${new Date().toLocaleDateString()}</p>
         ${concepts.length > 0 ? `<h1 style="font-size:20px;color:#0f766e">Conceptos favoritos (${concepts.length})</h1>${conceptNotes}` : ''}
         ${exercises.length > 0 ? `<h1 style="font-size:20px;color:#0369a1">Ejercicios favoritos (${exercises.length})</h1>${exNotes}` : ''}
       </body></html>`

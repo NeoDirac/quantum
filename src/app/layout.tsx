@@ -15,10 +15,28 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mecánica Cuántica · Griffiths — Caps. 2 · 4 · 5 — Plataforma de estudio",
-  description: "Plataforma interactiva para aprender a resolver problemas de mecánica cuántica (Griffiths, capítulos 2, 4 y 5): conceptos en capas, ejercicios guiados, pistas progresivas, Tareas 5 y 6, simulacro del examen oral y modo examen.",
-  keywords: ["mecánica cuántica", "Griffiths", "Schrödinger", "átomo de hidrógeno", "partículas idénticas", "espín", "pozo infinito", "oscilador armónico", "tunneling", "estudio interactivo"],
-  authors: [{ name: "Plataforma de estudio QM" }],
+  title: "QuantumNeo · Plataforma de estudio de Física",
+  description:
+    "Plataforma para aprender Física: Mecánica Cuántica basada en el Griffiths (caps. 2, 4 y 5: conceptos en capas, 49 problemas del libro, tareas, simulacro escrito y modo examen) y Mecánica Estadística basada en los apuntes del profesor Eduardo Ludeña (incorporación por lotes).",
+  keywords: [
+    "física",
+    "QuantumNeo",
+    "mecánica cuántica",
+    "física estadística",
+    "mecánica estadística",
+    "Griffiths",
+    "Schrödinger",
+    "átomo de hidrógeno",
+    "partículas idénticas",
+    "espín",
+    "pozo infinito",
+    "oscilador armónico",
+    "tunneling",
+    "Eduardo Ludeña",
+    "apuntes de clase",
+    "estudio interactivo",
+  ],
+  authors: [{ name: "QuantumNeo · Plataforma de estudio de Física" }],
 };
 
 export default function RootLayout({

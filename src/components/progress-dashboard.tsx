@@ -381,10 +381,21 @@ export function ProgressDashboard() {
 }
 
 function Stat({ label, value, icon: Icon, tone }: { label: string; value: number | string; icon: any; tone: string }) {
+  // FIX de visualización: antes se interpolaba `bg-${tone}-100`, una clase
+  // dinámica que Tailwind nunca compila (escáner estático) y los iconos
+  // perdían su fondo de color. Mapa estático con cadenas completas.
+  const toneClasses: Record<string, string> = {
+    teal: 'bg-teal-100 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300',
+    amber: 'bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300',
+    violet: 'bg-violet-100 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300',
+    sky: 'bg-sky-100 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300',
+    emerald: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
+    rose: 'bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300',
+  }
   return (
     <Card className="group transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
       <CardContent className="flex items-center gap-3 p-4">
-        <div className={`flex h-10 w-10 items-center justify-center rounded-lg bg-${tone}-100 transition-transform duration-200 group-hover:scale-110 dark:bg-${tone}-950/40 text-${tone}-700 dark:text-${tone}-300`}>
+        <div className={`flex h-10 w-10 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-110 ${toneClasses[tone] ?? toneClasses.teal}`}>
           <Icon className="h-5 w-5" />
         </div>
         <div>

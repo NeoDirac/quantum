@@ -52,7 +52,7 @@ export function exportSessionSummary(data: SessionSummaryData) {
       ${gapsHtml}
       ${notesHtml}
       <div style="margin-top:24px;padding-top:12px;border-top:1px solid #eee;font-size:11px;color:#999">
-        Generado por la Plataforma de Mecánica Cuántica · Griffiths Cap. 2
+        Generado por QuantumNeo · Plataforma de estudio de Física
       </div>
     </body></html>`
   const w = window.open('', '_blank')

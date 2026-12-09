@@ -14,7 +14,7 @@ import { TAREA5_PROBLEMS } from '@/data/tarea5'
 import { TAREA6_PROBLEMS } from '@/data/tarea6'
 import { getBookHints } from '@/data/book-hints'
 import { SECTIONS } from '@/data/structure'
-import { BookOpen, ListChecks, GraduationCap, Layers, Search, BookMarked, Sparkles, Spline, Orbit, ClipboardList, Boxes, ClipboardCheck, FlaskConical, AlarmClock } from 'lucide-react'
+import { BookOpen, ListChecks, GraduationCap, Layers, Search, BookMarked, Sparkles, Spline, Orbit, ClipboardList, Boxes, ClipboardCheck, FlaskConical, AlarmClock, Atom, Thermometer, LayoutDashboard } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 // Blob de búsqueda por problema del libro (una sola pasada): número, título,
@@ -169,14 +169,35 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder="Busca conceptos, ejercicios, problemas, técnicas… (normalización, tunneling)" />
+      <CommandInput placeholder="Busca asignaturas, conceptos, ejercicios, problemas, técnicas… (normalización, tunneling)" />
       <CommandList>
         <CommandEmpty>No se encontraron resultados.</CommandEmpty>
+
+        <CommandGroup heading="Asignaturas">
+          <CommandItem onSelect={() => go({ name: 'subject', subjectId: 'mecanica-cuantica' })} className="cursor-pointer" value="asignatura mecanica cuantica griffiths">
+            <Atom className="mr-2 h-4 w-4 text-teal-500" />
+            <span className="font-medium">Mecánica Cuántica</span>
+            <span className="ml-auto text-[10px] text-muted-foreground">Griffiths · caps. 2 · 4 · 5</span>
+          </CommandItem>
+          <CommandItem onSelect={() => go({ name: 'subject', subjectId: 'mecanica-estadistica' })} className="cursor-pointer" value="asignatura mecanica estadistica fisica estadistica ludeña apuntes">
+            <Thermometer className="mr-2 h-4 w-4 text-amber-500" />
+            <span className="font-medium">Mecánica Estadística</span>
+            <span className="ml-auto text-[10px] text-muted-foreground">Prof. Ludeña · en preparación</span>
+          </CommandItem>
+          <CommandItem onSelect={() => go({ name: 'dashboard' })} className="cursor-pointer" value="inicio plataforma quantumneo">
+            <LayoutDashboard className="mr-2 h-4 w-4 text-muted-foreground" />
+            <span className="font-medium">Inicio · plataforma</span>
+          </CommandItem>
+        </CommandGroup>
 
         <CommandGroup heading="Navegación">
           <CommandItem onSelect={() => go({ name: 'dashboard' })} className="cursor-pointer">
             <Layers className="mr-2 h-4 w-4 text-muted-foreground" />
             <span>Panel principal</span>
+          </CommandItem>
+          <CommandItem onSelect={() => go({ name: 'subject', subjectId: 'mecanica-cuantica' })} className="cursor-pointer">
+            <Atom className="mr-2 h-4 w-4 text-muted-foreground" />
+            <span>Mecánica Cuántica · panel de la asignatura</span>
           </CommandItem>
           <CommandItem onSelect={() => go({ name: 'chapter-map' })} className="cursor-pointer">
             <BookOpen className="mr-2 h-4 w-4 text-muted-foreground" />
@@ -200,7 +221,7 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
           </CommandItem>
           <CommandItem onSelect={() => go({ name: 'exam-prep' })} className="cursor-pointer">
             <AlarmClock className="mr-2 h-4 w-4 text-muted-foreground" />
-            <span>Examen · simulacro escrito, 3 versiones (7 dic)</span>
+            <span>Examen · simulacro escrito, 3 versiones</span>
           </CommandItem>
         </CommandGroup>
 
@@ -360,7 +381,7 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
           ))}
         </CommandGroup>
 
-        <CommandGroup heading={`Tarea 6 · examen 7 dic (${TAREA6_PROBLEMS.length}) — Assignment 6 · 5.27 / 5.29 / 5.30`}>
+        <CommandGroup heading={`Tarea 6 · Assignment 6 (${TAREA6_PROBLEMS.length}) — 5.27 / 5.29 / 5.30`}>
           {TAREA6_PROBLEMS.map(p => (
             <CommandItem
               key={p.id}

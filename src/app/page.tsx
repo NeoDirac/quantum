@@ -3,6 +3,7 @@
 import { useUI } from '@/lib/store'
 import { Sidebar } from '@/components/sidebar'
 import { Dashboard } from '@/components/dashboard'
+import { SubjectHome } from '@/components/subject-home'
 import { ChapterMap, ExercisesList } from '@/components/chapter-map'
 import { ConceptGraphView } from '@/components/concept-graph-view'
 import { ConceptView } from '@/components/concept-view'
@@ -35,14 +36,21 @@ import { useKeyboardShortcuts, KeyboardHelpDialog } from '@/components/keyboard-
 import { SearchPalette, useSearchPalette, SearchTrigger } from '@/components/search-palette'
 import { ThemeToggle } from '@/components/theme-toggle'
 
+import { getSubject } from '@/data/subjects'
+import { cn } from '@/lib/utils'
+
 export default function Home() {
-  const { view, setView, setSidebarOpen, sidebarOpen } = useUI()
+  const { view, setView, setSidebarOpen, sidebarOpen, activeSubject } = useUI()
   const shortcuts = useKeyboardShortcuts()
   const search = useSearchPalette()
+  // Contexto de asignatura para la barra superior (chip junto a la marca).
+  const activeSubjectData = getSubject(activeSubject)
+  const SubjectIcon = activeSubjectData.icon
 
   const renderView = () => {
     switch (view.name) {
       case 'dashboard': return <Dashboard />
+      case 'subject': return <SubjectHome subjectId={view.subjectId} />
       case 'chapter-map': return <ChapterMap />
       case 'concept-graph': return <ConceptGraphView />
       case 'concept': {
@@ -95,10 +103,23 @@ export default function Home() {
             <Atom className="h-4 w-4" />
           </div>
           <div className="hidden sm:block">
-            <div className="text-sm font-semibold leading-none">Mecánica Cuántica · Griffiths</div>
-            <div className="text-[10px] text-muted-foreground">Caps. 2 · 4 · 5 — examen lunes 7 de diciembre</div>
+            <div className="text-sm font-semibold leading-none">QuantumNeo</div>
+            <div className="text-[10px] text-muted-foreground">Plataforma de estudio de Física</div>
           </div>
         </div>
+        {view.name !== 'dashboard' && (
+          <div
+            className={cn(
+              'hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium md:flex',
+              activeSubjectData.accent === 'teal'
+                ? 'border-teal-300/60 bg-teal-50 text-teal-700 dark:border-teal-800/60 dark:bg-teal-950/40 dark:text-teal-300'
+                : 'border-amber-300/60 bg-amber-50 text-amber-700 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300',
+            )}
+          >
+            <SubjectIcon className="h-3 w-3" />
+            {activeSubjectData.name}
+          </div>
+        )}
         <div className="ml-auto flex items-center gap-2">
           <SearchTrigger onClick={() => search.setOpen(true)} />
           <ThemeToggle />
@@ -130,8 +151,8 @@ export default function Home() {
               <Atom className="h-3.5 w-3.5" />
             </div>
             <div>
-              <div className="font-medium text-foreground/80">Mecánica Cuántica · Griffiths · caps. 2 · 4 · 5</div>
-              <div className="text-[11px]">Plataforma de estudio · contenido pedagógico original</div>
+              <div className="font-medium text-foreground/80">QuantumNeo · Plataforma de estudio de Física</div>
+              <div className="text-[11px]">Mecánica Cuántica (Griffiths) · Mecánica Estadística (Prof. Eduardo Ludeña)</div>
             </div>
           </div>
           <div className="flex items-center gap-4">
