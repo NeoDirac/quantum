@@ -108,7 +108,7 @@
 
 **Qué se estudia:** el aparato de probabilidad del físico estadístico: promedios, fluctuaciones y las distribuciones canónicas del curso (Poisson, Gaussiana, binomial) — con el random walk como modelo físico que lo encarna todo.
 
-**Lagunas didácticas detectadas:
+**Lagunas didácticas detectadas:**
 1. **Discreta vs continua:** el apunte mezcla sumas e integrales sin avisar (pag. 1 suma; pág. 5 integral) — la web debe explicitar el paso discreto→continuo (con N grande).
 2. **La regla 68-95-99.7:** dibujada pero no discutida — material ideal para un visual interactivo.
 3. **De dónde sale la Poisson:** aparece sin motivación (solo «example» + fotones) — la web debería derivarla como límite de la binomial (o marcarlo como complemento).
@@ -124,7 +124,7 @@
 4. Evaluar la Gaussiana y comparar con la binomial para N=10, 50, 100 (límite gaussiano visible).
 5. Problema Poisson: fotones de láser con media a — calcular P(0), P(a).
 
-**Conceptos que requerarán desarrollo progresivo:** el paso discreto→continuo, la conexión random walk→difusión (complemento), momentos superiores, la distribución Maxwell (se menciona — llega en notas futuras del curso o McQuarrie cap. posteriores).
+**Conceptos que requerán desarrollo progresivo:** el paso discreto→continuo, la conexión random walk→difusión (complemento), momentos superiores, la distribución Maxwell (se menciona — llega en notas futuras del curso o McQuarrie cap. posteriores).
 
 ## Anexo — Erratas y deslices de transcripción (marcados; el análisis no depende de ellos)
 

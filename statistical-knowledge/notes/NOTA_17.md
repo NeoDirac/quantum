@@ -105,7 +105,7 @@
 
 **Lagunas didácticas detectadas:**
 1. **La motivación física de la permeabilidad:** «walls permeable to particle transfer» llega sin ejemplo físico — la web debe poner uno (sistema en contacto con un reservorio de partículas: adsorción, solución diluida).
-2. **La triple suma ∑N∑j:** la estructura de índices (N, j) merece visualización (una rejilla N×j de casillas).
+2. **La triple suma ∑N∑j:** la estructura de índices (N,y j) merece visualización (una rejilla N×j de casillas).
 3. **El paso de Legendre:** «agregar d(βŪ)+d(γN̄) a ambos lados» es EL truco del profesor — la web debe explicarlo como «construir la función cuyo diferencial sea el de la termodinámica» (motivar por qué se agrega justo eso).
 4. **El reemplazo del trabajo:** «this term is the average of all the reversible work… we replace it just by pressure-volume work W=−pdV» — paso físico no trivial (asume que el único trabajo es pdV) — explicitarlo como hipótesis.
 5. **La tabla final:** presentada en 2 páginas densas — la web debería convertirla en un comparador interactivo de tres columnas (micro/canónico/gran) con «qué está fijo», «función de partición», «potencial termodinámico», «recetas» (S, U, P, μ, N).
@@ -118,7 +118,7 @@
 3. Para un sistema sencillo con 2 niveles y N∈{0,1}: escribir Ξ explícito y verificar que N̄ = kT(∂lnΞ/∂μ) reproduce el conteo.
 4. Derivar pV=kT ln Ξ desde TS=kT ln Ξ+U−μN con U=TS−pV+μN (identidad de Euler — mostrando el paso que el apunte da por sabido).
 
-**Conceptos que requerarán desarrollo progresivo:** transformada de Legendre (formalización), la ecuación de Gibbs-Duhem implícita en d(pV)=SdT+Ndμ+pdV, la elección de ensemble según el problema, la conexión con las estadísticas cuánticas (llega en Nota 18).
+**Conceptos que requerán desarrollo progresivo:** transformada de Legendre (formalización), la ecuación de Gibbs-Duhem implícita en d(pV)=SdT+Ndμ+pdV, la elección de ensemble según el problema, la conexión con las estadísticas cuánticas (llega en Nota 18).
 
 ## Anexo — Erratas y deslices de transcripción (marcados; el análisis no depende de ellos)
 
@@ -126,7 +126,7 @@
 2. **H vs U (pág. 4):** $e^{-\beta H_{Nj}(v)}$ en un lugar — leer $U_{Nj}(V)$.
 3. **El cancel de $e^{-\alpha}$ (pág. 4):** la transcripción muestra una cancelación garbled ($e^{-\alpha}$ cancelado junto a la suma) — el paso correcto es solo normalizar; la pág. 5 lo muestra limpio.
 4. **«Ensenblo» (pág. 9):** grafía del original por «Ensemble» — conservar como grafía del profesor (no corregir citas literales, sí normalizar en el material didáctico).
-5. **Pág. 7:** «If we let $\ln\Xi+\beta\bar U+\gamma\bar N=\beta\,d\beta$» — tachón/tropiezo transcrito; la pág. 8 lo escribe bien: $k(\ )\equiv S$.
+5. **Pág. 7:** «If we let $\ln\Xi+\beta\bar U+\gamma\bar N=\beta\,d\beta$» — tachón/tropiezo transcrito; la pág. 8 lo escribe bien: $k(\ \ )\equiv S$.
 6. **Pág. 6:** el tercer término del diferencial con «$\notin U_{Nj}'s\pm$» — notación garbled del original para «las demás U fijas»; se interpreta como derivada parcial con el resto constante.
 7. **Pág. 5 transcribe circled ⑦ como número de página** — es la marca 5 del original; los números de página circulares son consistentes.
 8. **v vs V:** el original mezcla v minúscula y V — unificar en el análisis como V.

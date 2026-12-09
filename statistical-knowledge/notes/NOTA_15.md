@@ -106,7 +106,7 @@
 3. Orden de magnitud: evaluar S para 1 mol de gas en condiciones estándar y comparar con tablas termodinámicas (números ancla al estilo del profesor).
 4. Mini-derivación de la N-esfera (ya en 13p) como ejercicio requisito previo navegable.
 
-**Conceptos que requerarán desarrollo progresivo:** Stirling (demostración), la paradoja de Gibbs/indistinguibilidad (pendiente de nota del profesor), qué mide físicamente σ₀/h^{3N}, la ecuación de Sackur–Tetrode completa (NO anticiparla como contenido dado).
+**Conceptos que requerán desarrollo progresivo:** Stirling (demostración), la paradoja de Gibbs/indistinguibilidad (pendiente de nota del profesor), qué mide físicamente σ₀/h^{3N}, la ecuación de Sackur–Tetrode completa (NO anticiparla como contenido dado).
 
 ## Anexo — Erratas y deslices de transcripción (marcados; el análisis no depende de ellos)
 

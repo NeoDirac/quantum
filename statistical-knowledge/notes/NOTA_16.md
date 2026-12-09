@@ -14,7 +14,7 @@
 
 - Punto de partida: el concepto prometido en la Nota 13 (pág. 2, «Important concepts: Ensemble») — ahora definido formalmente.
 - Conocimiento previo: Nota 14 (macrostates/microstates, distribución {n_i}, conteo Ω = N!/∏n_i!, maximización con restricciones que YA se hizo en 14); Termodinámica (dU = TdS − pdV + μdN).
-- Qué quiere construir: (i) el ensemble como colección mental de A réplicas; (ii) el microcanónico (V,N,E fijos, equiprobable); (iii) el canónico: energía de cada réplica variable, restricciones Σa_j = A y Σa_jU_j = U; número de configuraciones W(a) = A!/∏a_j!; (iv) la maximización con α, β → $a_j^* = e^{-\alpha'}e^{-\beta U_j}$ → **P_j = e^{-\beta U_j}/Σe^{-\beta U_j}**; (v) Q (canonical partition function) y las conexiones U(S,V,N)↔estadística.
+- Qué quiere construir: (i) el ensemble como colección mental de A réplicas; (ii) el microcanónico (V,N,E fijos, equiprobable); (iii) el canónico: energía de cada réplica variable, restricciones Σa_j = A y Σa_jU_j = U; número de configuraciones W(a) = A!/∏a_j!; (iv) la maximización con α, β → $a_j^* = e^{-\alpha'}e^{-\beta U_j}$ → **P_j = e^{-βU_j}/Σe^{-βU_j}**; (v) Q (canonical partition function) y las conexiones U(S,V,N)↔estadística.
 - Resultado al que llega (recuadrado): $Q(N,V,T)=\sum_j e^{-U_j/kT}$, con $U=kT^2(\partial\ln Q/\partial T)$, $P=kT(\partial\ln Q/\partial V)$, $S=kT(\partial\ln Q/\partial T)+k\ln Q$, U=TS+PV.
 - Propósito: pasar del «sistema aislado» (microcanónico) al «sistema a temperatura fija» (canónico) — el objeto central de la Nota 18a (McQuarrie ch. 17) es precisamente la función de partición que aquí se define.
 
@@ -72,7 +72,7 @@
 - «Connection with Thermodynamic variables»:
   $$U=kT^2\left(\frac{\partial\ln Q}{\partial T}\right)_{N,V}\qquad P=kT\left(\frac{\partial\ln Q}{\partial V}\right)_{N,T}$$
   $$S=kT\left(\frac{\partial\ln Q}{\partial T}\right)_{N,V}+k\ln Q\qquad U=TS+PV$$
-  (⚠ la fórmula de S en la transcripción escribe $kT(\partial\ln Q/\partial T)$; la estándar es $S=k[\ln Q+T(\partial\ln Q/\partial T)]$ — equivalente tras desarrollar U=TS+PV ⇒ S=(U−PV)/T... la grafía exacta queda marcada en erratas; la estructura es la de las identidades canónicas de McQuarrie).
+  (⚠ la fórmula de S en la transcripción escribe $kT(\partial\ln Q/\partial T)$; la estándar es $S=k\left[\ln Q+T(\partial\ln Q/\partial T)\right]$ — equivalente tras desarrollar U=TS+PV ⇒ S=(U−PV)/T... la grafía exacta queda marcada en erratas; la estructura es la de las identidades canónicas de McQuarrie).
 
 ## D. Relaciones con el resto del curso
 
@@ -96,7 +96,7 @@
 
 **Lagunas didácticas detectadas:**
 1. **La definición de ensemble es abstracta** («mental or virtual collection») — la web necesita una visualización interactiva: A réplicas del mismo sistema, cada una en un estado cuántico; histograma de energías → la distribución.
-2. **Micro vs canónico:** el contraste (E fija vs T fija; todas aᵢ iguales vs aᵢ = e^{-\beta U}) merece comparación lado a lado con el mismo ejemplo numérico (reutilizar 4 partículas/2 niveles).
+2. **Micro vs canónico:** el contraste (E fija vs T fija; todas aᵢ iguales vs aᵢ = e^{-βU}) merece comparación lado a lado con el mismo ejemplo numérico (reutilizar 4 partículas/2 niveles).
 3. **W(a) = A!/∏aᵢ!:** por qué el número de configuraciones es multinomial — derivación breve (la Nota 14 la tuvo como Ω=N!/∏nᵢ!; aquí a nivel réplicas).
 4. **La equivalencia de ensembles:** enunciada sin prueba (pág. 2) — la web debe al menos explicar INTUITIVAMENTE por qué a N grande las dos distribuciones dan lo mismo (fluctuaciones relativas ~1/√N — con puente a 14p random walk/1√N).
 5. **β = 1/kT:** la identificación se da sin conexión con ∂S/∂U=1/T (que el propio apunte escribió en pág. 3!) — el círculo S=-k∑p ln p ↔ T = ∂U/∂S ↔ β merece cierre didáctico.
@@ -104,12 +104,12 @@
 7. **Notación de S de Gibbs:** $-k\sum p\log p$ aparece sin desarrollo — en la web, presentarla como «la entropía general de cualquier distribución» con su relación con S=k ln Ω (cuando todas las pᵢ=1/Ω: $S=k\ln\Omega$ — verificación 2 líneas, no invención).
 
 **Ejercicios representativos a preparar:**
-1. Construir un ensemble canónico numérico pequeño (A=100 réplicas, 3 niveles) y verificar P_j = e^{-\beta U_j}/Q empíricamente (conteo de configuraciones máximas).
+1. Construir un ensemble canónico numérico pequeño (A=100 réplicas, 3 niveles) y verificar P_j = e^{-βU_j}/Q empíricamente (conteo de configuraciones máximas).
 2. Maximización guiada de ln W con Lagrange (reproduciendo la pág. 6 paso a paso, con Stirling como paso requisito).
 3. Verificar que en el microcanónico la distribución uniforme maximiza W (caso sin restricción de energía).
 4. Dada Q(N,V,T) de un sistema sencillo (dos niveles), calcular U, S, P con las fórmulas de la pág. 7 y comprobar consistencia U=TS+PV.
 
-**Conceptos que requerarán desarrollo progresivo:** la equivalencia de ensembles (teorema), la entropía de Gibbs general, el puente Q↔Termodinámica (llega en 18a), qué pasa con A finito (correcciones 1/A), las condiciones de validez de Stirling.
+**Conceptos que requerán desarrollo progresivo:** la equivalencia de ensembles (teorema), la entropía de Gibbs general, el puente Q↔Termodinámica (llega en 18a), qué pasa con A finito (correcciones 1/A), las condiciones de validez de Stirling.
 
 ## Anexo — Erratas y deslices de transcripción (marcados; el análisis no depende de ellos)
 
