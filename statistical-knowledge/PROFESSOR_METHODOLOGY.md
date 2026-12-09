@@ -1,6 +1,6 @@
 # Metodología del profesor — registro acumulativo de patrones (Física Estadística)
 
-**Actualizado:** 2026-12-09 (cierre del Lote 1) · **Notas de evidencia:** 10 (13, 13p, 13pp, 14, 14p, 15, 16, 17, 18, 18a)
+**Actualizado:** 2026-12-09 (cierre del Lote 2) · **Notas de evidencia:** 20 (13, 13p, 13pp, 14, 14p, 15, 16, 17, 18, 18a, 18p, 19–27)
 
 Profesor: **Eduardo Ludeña**. Todo patrón listado tiene al menos UNA nota citada como evidencia.
 
@@ -47,23 +47,34 @@ Solo se registran patrones **respaldados por al menos una Nota citada** (evidenc
 
 | Patrón | Primera evidencia | Confirmaciones | Confianza |
 |---|---|---|---|
-| Tabla-completa de conteo antes de la fórmula | 13 (pág. 7, enumeración E=5) | 14 (16 microestados), 18 (tablas 2×3) | **alta (3)** |
-| Maximización con multiplicadores como algoritmo central | 14 (págs. 8–10) | 16 (pág. 6), 17 (pág. 4), 18 (estructura de pesos) | **alta (4)** |
-| El truco gaussiano (misma integral dos maneras) | 13 (pág. 11) | 13p (5–8), 15 (4–5) | **alta (3)** |
-| Cavalieri + analogía de la esfera | 13 (pág. 6) | 15 (pág. 2, idéntica) | **alta (2)** |
-| Recuadros para resultados-memorables | 13 (pág. 8) | 13pp, 14 (×3), 15, 16, 17 | **alta (6+)** |
-| Anclas numéricas (10²⁸, 10²³, ln 100!) | 13p (pág. 4) | 14 (pág. 3, 6) | **media (2)** |
-| Re-derivación comprimida antes de aplicar | 15 (págs. 1–5 re-deriva 13/13p/13pp) | 17 (pág. 1 repasa canónico) | **alta (2)** |
-| Notas-herramienta anexas (13pp, 14p) con numeración ligada | 13pp (Γ) | 14p (probabilidad) | **alta (2)** |
-| Material de libro integrado al dictado (McQuarrie/Greiner/Reif citados) | 13p (Problem 1-24) | 14p (ch.1 + Reif), 15 (Greiner), 18a (ch. 17 entregado) | **alta (4)** |
-| Autocorrecciones/tachones visibles | 13 (págs. 2–3) | 15 (pág. 2), 17 (pág. 2, 7), 18a | **alta (4)** |
-| Enunciados honestos sin prueba («when N→∞ all properties coincide») | 16 (pág. 2) | 18 (Ξ^MB cortada — la nota termina donde terminó la clase) | **media (2)** |
+| Tabla-completa de conteo antes de la fórmula | 13 (pág. 7, enumeración E=5) | 14 (16 microestados), 18 (tablas 2×3), **21 (las 14 funciones de N=2 desplegadas), 22 (rejilla del octante)** | **alta (5)** |
+| Maximización con multiplicadores como algoritmo central | 14 (págs. 8–10) | 16 (pág. 6), 17 (pág. 4), 18 (estructura de pesos) | alta (4) |
+| El truco gaussiano (misma integral dos maneras) | 13 (pág. 11) | 13p (5–8), 15 (4–5) | alta (3) |
+| Cavalieri + analogía de la esfera | 13 (pág. 6) | 15 (pág. 2, idéntica) | alta (2) |
+| Recuadros para resultados-memorables | 13 (pág. 8) | 13pp, 14 (×3), 15, 16, 17, **20 (U con underbraces), 23 (Ξ_FD/Ξ^BE/q_ho), 25 (⟨n_k⟩), 26 (ε_F), 27 (U/N, C_V, T_F, PV)** | **alta (14+)** |
+| Anclas numéricas | 13p (10²⁸, pág. 4) | 14 (10²³, ln 100!), **22 (10²⁸ re-ancla), 24 (T_D 100–2000 K), 26 (ε_F 5–10 eV, Cu 7, Ag/Au 5)** | **alta (6)** |
+| Re-derivación comprimida antes de aplicar | 15 (págs. 1–5 re-deriva 13/13p/13pp) | 17 (pág. 1), **22 (octante re-derivado), 23 (la Ξ de 18), 25 (la Ξ de 23), 27 (Einstein+Debye comprimidos)** | **alta (6)** |
+| Notas-herramienta/libro anexas con numeración ligada | 13pp (Γ) | 14p (probabilidad), 18a (ch. 17) | **alta (4 — añade 18p, ch. 18)** |
+| Material de libro integrado al dictado | 13p (Problem 1-24) | 14p, 15, 18a | **alta (5 — 19=dictado de §18-1, 20=Ex. 17-3+tabla 18.1)** |
+| Autocorrecciones/tachones visibles | 13 (págs. 2–3) | 15, 17, 18a | alta (4+) — **20 (el Q tachado), 21 (autoexamen «Question…»), 26 (pág. 4 de conversiones)** |
+| Enunciados honestos sin prueba | 16 (pág. 2) | 18 (Ξ^MB cortada) | media (2) — **21 (el problema 2 cortado en (b)–(d))** |
+| **La nota-recordatorio como género** | — | 23 (antes de Debye), 25 (antes del gas de Fermi) | **alta (2) — NUEVO** |
+| **La nota de EJERCICIOS como género** | — | 21 (26-4, entre teoría y aplicaciones) | **alta (1) — NUEVO** |
+| **La analogía como método de construcción** | — | 24 (fotón→fonón: «in the same way that…») | **media (1) — NUEVO** |
+| **Verificación numérica en casos pequeños** | 14 (pág. 4, Ω=4!/∏nᵢ!) | **21 (Ω N=1:3, N=2:14 con las tablas 1×5, 3×3)** | **alta (2)** |
+| **El color rojo semántico para lo contable** | 14 (pág. 11, Pᵢ en rojo) | **22 (todas las g en rojo)** | **alta (2)** |
+| **Underbraces con el significado físico DENTRO de la fórmula** | — | 20 (zero-point/increase with T), 27 (electron/phonon contribution) | **alta (2) — NUEVO** |
+| **El truco de derivar elevado a operador** | 14p (págs. 11–12, ∂_p) | **21 ((−∂_λ)^n), 25 (λ∂_λ ln Ξ)** | **alta (3)** |
+| **Herramienta computacional declarada** | — | 26 («carried out using Mathematica» con la sintaxis D[...]) | **media (1) — NUEVO** |
+| **Cotejo de fuentes múltiples** | — | 26 (su g + McQuarrie 1976 + Tong 2012 + Otermohle comparadas) | **media (1) — NUEVO** |
 
 ## 7. Relación con el material de libro (McQuarrie)
 
-- El profesor entrega capítulos completos del McQuarrie como material del curso (18a = ch. 17 íntegro, 30 págs.) y dicta sus apuntes EN PARALELO semántico (18 ≈ §17-6/§17-7; 16 ≈ §17-1..5 en otra ruta).
-- **Rutas distintas para lo mismo:** McQuarrie deduce e^{βE} funcionalmente (§17-1, elegante); el profesor la obtiene maximizando S (14) — la web de Fase 2 puede mostrar ambas rutas como complementarias (trazabilidad doble).
-- McQuarrie confirma grafías dudosas de los apuntes: la ec. 17.3 con h²/8ma² resuelve la duda h/ħ de 13p.
+- El profesor entrega capítulos completos del McQuarrie como material del curso (18a = ch. 17 íntegro, 30 págs.; **18p = ch. 18 íntegro, 33 págs.**) y dicta sus apuntes EN PARALELO semántico (18 ≈ §17-6/7; **19 ≈ §18-1 casi término a término; 20-2.ª mitad ≈ §18-2 + la tabla 18.1 copiada A MANO**).
+- **La joya del Lote 2: Problem 18-42 del ch. 18 ES la Nota 13p** — la derivación del octante Φ(ε)=π/6(8ma²ε/h²)^{3/2} que el profesor desarrolló en clase (marzo) es un problema de un capítulo entregado en mayo: el ciclo libro↔clase queda documentado de punta a punta (13p ⇒ 18-42; 22 re-deriva lo mismo).
+- **Rutas distintas para lo mismo:** McQuarrie deduce e^{βE} funcionalmente (§17-1); el profesor la obtiene maximizando S (14) — la web de Fase 2 puede mostrar ambas rutas como complementarias (trazabilidad doble).
+- McQuarrie confirma grafías dudosas: la ec. 17.3 con h²/8ma² (13p); **el dato del diamante ν=2.75×10¹³ (20) = Example 17-3 de 18a; las tablas de Moore de 20 = tabla 18.1 de 18p.**
+- **El banco de ejercicios crece a 86 problemas de McQuarrie** (43 del ch. 17 + 43 del ch. 18) — más los ejercicios de clase del profesor (21).
 
 ## 8. Comparación con el curso de MQ del mismo usuario (referencia cruzada, no mezcla)
 
