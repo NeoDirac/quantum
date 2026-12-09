@@ -1,7 +1,7 @@
 # Repositorio de conocimiento — Apuntes de Física Estadística (proyecto QuantumNeo)
 
 **Ubicación persistente:** `/home/z/my-project/statistical-knowledge/` (= «Statistical Knowledge»)
-**Creado:** 2026-12-09 · **Actualizado:** 2026-12-09 · **Estado:** FASE 1 — Lotes 1–2 cerrados y persistidos (20 notas: 13–18a y 18p–27 · 226 págs.) · **LOTE 3 PENDIENTE DE RECEPCIÓN**: el registro anterior que lo daba por cerrado (26 notas, 28–32) NO está respaldado por archivos — el análisis se perdió con la sesión fallida de la 2.ª cuenta (los subagentes no pueden commitear); el usuario re-entregará los PDF · **Auditoría de las dos versiones del Lote 2 completada** → la referencia es la versión externa + transcripts originales con MD5 (`LOTE2_AUDIT.md`) · PDFs de los lotes 2–3 pendientes de subida manual por el usuario (`APLICAR-AUDITORIA.bat`) · Fase 2 (web) congelada por instrucción del usuario hasta consolidar la base documental (ver `AUDITORIA-WEB-FASE2.md`)
+**Creado:** 2026-12-09 · **Actualizado:** 2026-12-09 · **Estado:** FASE 1 — **Lotes 1–3 cerrados** (26 notas: 13–18a, 18p–27, 28–32 · 272 págs.) · **LOTE 3 CERRADO** (3.ª cuenta): 6 PDF re-entregados por el usuario, analizados con plantilla §7 y verificados (46/46 págs. VLM + 8 verificaciones visuales dirigidas); el registro perviviente de la 2.ª cuenta era EXACTO · Entrega pendiente del push manual del usuario (`quantum-push-lote3.zip` → `APLICAR-LOTE3.bat`, que también restaura los transcripts de referencia del Lote 2 y sube `_raw/lote-3/` + `_raw/lote-1/`) · Última nota recibida: **32 (27-5-2025)** — pendiente confirmar si hay material posterior · **Pendiente de recepción: pruebas/tareas antiguas del profesor** · Auditoría de las dos versiones del Lote 2: `LOTE2_AUDIT.md` (referencia = versión externa + transcripts originales con MD5) · Fase 2 (web) con base documental COMPLETA para los Lotes 1–3 (ver `AUDITORIA-WEB-FASE2.md` + MASTER_INDEX «Próxima acción»)
 
 ## 0. Las dos fases (contrato con el usuario)
 
@@ -48,6 +48,7 @@ statistical-knowledge/
 ├── PROFESSOR_METHODOLOGY.md   ← patrones de enseñanza/resolución detectados
 ├── DIDACTIC_ORIENTATION.md    ← registro de la orientación didáctica para la Fase 2
 ├── LOTE2_AUDIT.md             ← auditoría de las dos versiones del Lote 2 + decisión de referencia
+├── LOTE3_PROGRESO.md          ← log de progreso de la sesión del Lote 3 (bitácora anti-amnesia)
 ├── notes/                      ← NOTA_NN.md (un archivo por nota, plantilla §7)
 │   └── lote_2 _18p-27/         ← versión alternativa del Lote 2 (complementaria; ver LOTE2_AUDIT.md)
 ├── topics/                     ← síntesis por tema (con procedencia de cada Nota)

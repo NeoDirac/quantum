@@ -81,6 +81,12 @@
 | 25 | LAS DISTRIBUTIVAS ⟨n_k⟩ DERIVADAS + DOS formal (delta, V_d, Γ) | 2026-12-09 |
 | 26 | Gas de Fermi: ε_F/T_F/esfera, C_V∝T (con citas McQuarrie/Tong/Otermohle) | 2026-12-09 |
 | 27 | Metales: γT+αT³, Sommerfeld, ζ(2), PV=2/5Nε_F — el cierre | 2026-12-09 |
+| 28 | Paramagnetismo: Curie Nμ_B²/kT vs Pauli μ_B²g(ε_F) — el cierre del bloque Fermi | 2026-12-09 |
+| 29 | Bose revisitado: caja 2πn/L, DOS sin g_s, pV=2/3E, z∝T^{−3/2} (corte en «=») | 2026-12-09 |
+| 30 | Polilogaritmos g_n(z)=Σz^m/m^n, ζ(3/2)=2.612, T_c, z=1−1/N, fracción 1−(T/T_c)^{3/2}, 1995/Nobel 2001 | 2026-12-09 |
+| 30p | Schwartz Harvard 2019: 2 estados MB/BE exacto, T_c por 2 rutas, JILA 170 nK, superfluidos/BCS | 2026-12-09 |
+| 31 | C_V∝T^{3/2}ζ(5/2) bajo T_c, escalera g_{n−1}, divergencia g_{1/2}, pico en T_c → 3/2 R, «BEC is not a superfluid» | 2026-12-09 |
+| 32 | Matriz densidad: ρ pura idempotente, mezcla, ⟨A⟩=Tr[ρA], Q=Tr(e^{−βĤ}), ρ̂=e^{−βĤ}/Z — la re-fundación | 2026-12-09 |
 
 ## Lagunas / por verificar (NO inventar; pendiente de lotes futuros)
 
@@ -91,4 +97,5 @@
 5. **Transcripciones con dudas marcadas** (ver anexos de cada NOTA del Lote 2): h/ℏ en 20 (resuelto a favor de hν con ν=2.75×10¹³ — el dato del libro); el término de corrección de U en 27 pág. 13 (dimensionalmente dudoso); «F. Otermohle» y la fuente del problema 2 de 21 (¿Tong?) sin verificar; la convención de caja periódica k=2πn/L de 26 vs paredes duras de 13p/19.
 6. ~~El final de la Ξ^MB~~ (18 pág. 9) — el Lote 2 cerró el asunto: 23 y 25 la reescriben completa; Ξ^MB=q^N e^{…} NO aparece explícitamente pero el marco general la cubre.
 7. **Los límites/física no desarrollados:** la ley de Wien y el nombre Stefan-Boltzmann (22), la evaluación exacta de ∫X²/4cosh²(X/2) (26 — llega en 27 vía f_n(z)), las respuestas (b)–(d) del problema 2 de 21 (cortadas en el original).
-8. **El curso continúa:** la 27 cierra el bloque de metales; si hay notas 28+ (¿transporte? ¿interacciones? ¿fluctuaciones?) llegarán en lotes futuros.
+8. ~~El curso continúa~~ **RESUELTO PARCIALMENTE en el Lote 3:** las notas 28–32 LLEGARON y respondieron la pregunta: 28 = paramagnetismo (la 2.ª propiedad del gas degenerado), 29–31 = el bloque Bose completo con la condensación, 32 = matriz densidad con la puerta a las INTERACCIONES (la motivación explícita de la 32 pág. 1). Queda por confirmar si existe material posterior a la 32 (27-5-2025, última recibida).
+9. **Nuevas lagunas del Lote 3 (NO inventar):** el diamagnetismo de Landau (el efecto 1 de la 28 pág. 1, enumerado y no desarrollado); el anexo Cornell 2002 anunciado en 30 pág. 8 (NO entregado — el recibido es Schwartz 30p); las constantes A y B de 31 pág. 6 sin definir; la ρ̂ gran-canónica (la 32 solo construye la canónica); la lectura operatorial de Ξ (horizonte marcado, no desarrollado).

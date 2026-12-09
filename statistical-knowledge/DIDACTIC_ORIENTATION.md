@@ -62,4 +62,19 @@ Cada tema, al implementarse, debe permitir comprender:
 
 ## Estado
 
-- Lote 1 completo (10/10 notas con orientación registrada) · **Lote 2 completo (10/10: 18p, 19, 20, 21, 22, 23, 24, 25, 26, 27)**. Pendiente: lotes futuros (¿notas 1–12? ¿notas 28+?) — se irá llenando por lote sin inventar.
+- Lote 1 completo (10/10) · Lote 2 completo (10/10) · **Lote 3 completo (6/6: 28, 29, 30, 30p, 31, 32)**. Última nota recibida: 32 (27-5-2025). Pendiente: confirmar material posterior a la 32; pruebas/tareas antiguas del profesor (no entregadas); notas 1–12 (sin recibir).
+
+
+## Lote 3 — orientación didáctica (28, 29, 30, 30p, 31, 32)
+
+**Qué aporta el lote a la plataforma:** el cierre del arco completo del curso — la 2.ª propiedad del gas degenerado (χ de Pauli, 28), el bloque Bose especular (29–31) y la re-fundación operatorial (32). Con el Lote 3 la base documental del curso recibido queda COMPLETA (13–32).
+
+1. **El contraste Curie/Pauli como ficha doble (28):** la misma estructura «regla de la cadena → dos regímenes» que γT+αT³ en 27; la lectura microscópica («solo la superficie de Fermi») es el MISMO heurístico del C_V lineal — las dos fichas deben compartir el widget de g(ε_F) resaltado.
+2. **El espejo Fermi/Bose (25–27 vs 29–31) como vista comparativa mayor:** misma caja, mismo DOS (con/sin g_s), ±1 en el denominador, expansiones opuestas (ln z ≫ 1 ↔ z ≪ 1), viriales de signo opuesto, misma familia ζ. La plataforma puede montar la vista «un formalismo, dos estadísticas» — con el interruptor ±1 literal.
+3. **El bloque BEC (29–31) con las DOS rutas:** la del profesor (polilogaritmos g_n → T_c → fracción) y la de Schwartz (2 estados → gran-canónico → numérico + analítico). El material de 30p provee: el modelo mínimo resoluble, las figuras experimentales (JILA 170 nK, tiempo de vuelo) y la narrativa histórica (1995/2001) — la ficha BEC debe citar AMBAS procedencias y señalar las discrepancias (errata Eq. 8; matiz «BEC is not a superfluid» vs «⁴He … called a superfluid»).
+4. **El estado fundamental fuera de la integral:** la lección técnica más fina del lote (N = V/λ³g_{3/2}(z) + z/(1−z)): la integral de medida cero con ocupación macroscópica — el punto donde el paso suma→integral FALLA. Widget interactivo natural: ver g_{3/2}(z) atascarse en 2.612 y forzar el desborde al condensado.
+5. **La escalera dg_n/dz = (1/z)g_{n−1} y la divergencia en n=1/2:** la estructura fina de la transición (pico continuo de C_V) — el lote deja la física de transiciones apuntada sin nombrarla (orden de la transición): material de discusión marcado como complemento.
+6. **La 32 como «segunda lectura» de TODO el curso:** cada Q/Ξ ya analizada (16–27) puede mostrar su lectura operatorial (Tr e^{−βĤ}); el ejercicio integrador circular 28↔32 (ρ̂ del espín ½ → recuperar M = μ_BN tanh(βμ_B B)) cierra el curso sobre sí mismo.
+7. **Tabla de notación del lote (colisiones a unificar):** ξ↔ζ · g_n(z)↔g(ε) (advertidos por el profesor) · ε↔E total (30 p. 2) · u↔μ (29/31) · z↔2 (manuscrito recurrente) · Z mayúscula↔z (30 p. 7) · ρ pura↔ρ̂ canónica (32) · guiones↔puntos suspensivos (32 p. 2) · πn/L↔2πn/L (30p vs 26/29).
+8. **Los deslices del profesor como material didáctico (nuevo):** primera vez que el análisis verifica contra la imagen los deslices del original (z líder, «z<0», etiqueta N/V) — los deslices NO se propagan: los resultados finales son correctos. Usarlos como ejercicios de «encuentra el desliz» con verificación contra el original (fidelidad al documento, no a la transcripción).
+9. **Erratas con origen separado en los anexos:** profesor / VLM / documento fuente (Schwartz Eq. 8, «Weimann») — la plataforma debe distinguir las tres procedencias para no atribuir al profesor erratas del OCR ni viceversa.
