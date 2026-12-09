@@ -1,7 +1,7 @@
 # Repositorio de conocimiento — Apuntes de Física Estadística (proyecto QuantumNeo)
 
 **Ubicación persistente:** `/home/z/my-project/statistical-knowledge/` (= «Statistical Knowledge»)
-**Creado:** 2026-12-09 · **Actualizado:** 2026-12-09 · **Estado:** FASE 1 — Lotes 1–3 cerrados (26 notas: 13–18a, 18p–27 y 28–32; 272 págs.; Lote 2 subido por el usuario — `7abed21`; Lote 3 subido vía plugin del asistente + zip `quantum-push-lote3.zip`) · Lote 4 pendiente (si existe — notas 33+ no recibidas) · **FASE 2 EN PRODUCCIÓN** con el Lote 1 (lotes 2–3 pendientes de incorporar a la web) · PDFs de los lotes 2–3 pendientes de subida manual por el usuario
+**Creado:** 2026-12-09 · **Actualizado:** 2026-12-09 · **Estado:** FASE 1 — Lotes 1–2 cerrados y persistidos (20 notas: 13–18a y 18p–27 · 226 págs.) · **LOTE 3 PENDIENTE DE RECEPCIÓN**: el registro anterior que lo daba por cerrado (26 notas, 28–32) NO está respaldado por archivos — el análisis se perdió con la sesión fallida de la 2.ª cuenta (los subagentes no pueden commitear); el usuario re-entregará los PDF · **Auditoría de las dos versiones del Lote 2 completada** → la referencia es la versión externa + transcripts originales con MD5 (`LOTE2_AUDIT.md`) · PDFs de los lotes 2–3 pendientes de subida manual por el usuario (`APLICAR-AUDITORIA.bat`) · Fase 2 (web) congelada por instrucción del usuario hasta consolidar la base documental (ver `AUDITORIA-WEB-FASE2.md`)
 
 ## 0. Las dos fases (contrato con el usuario)
 
@@ -47,7 +47,9 @@ statistical-knowledge/
 ├── NOTES_INDEX.md             ← todas las Notas (numeración ORIGINAL del profesor)
 ├── PROFESSOR_METHODOLOGY.md   ← patrones de enseñanza/resolución detectados
 ├── DIDACTIC_ORIENTATION.md    ← registro de la orientación didáctica para la Fase 2
+├── LOTE2_AUDIT.md             ← auditoría de las dos versiones del Lote 2 + decisión de referencia
 ├── notes/                      ← NOTA_NN.md (un archivo por nota, plantilla §7)
+│   └── lote_2 _18p-27/         ← versión alternativa del Lote 2 (complementaria; ver LOTE2_AUDIT.md)
 ├── topics/                     ← síntesis por tema (con procedencia de cada Nota)
 ├── transcripts/                ← transcripciones VLM página a página (TRANS-LX-NXX.md)
 └── _raw/                       ← copias de los archivos originales recibidos
@@ -60,6 +62,12 @@ statistical-knowledge/
 > Mientras tanto, ese anidamiento NO afecta a nada: la referencia a los originales es
 > esa ruta y está registrada en `MASTER_INDEX.md`. El `.gitignore` de `_raw/` ya permite
 > el seguimiento de `lote-*/` para los próximos lotes.
+>
+> **Nota de recuperación (2026-12-09, 3.ª cuenta):** el Lote 2 llegó a tener DOS versiones
+> en el repo (notas y transcripts). La versión de referencia quedó decidida y documentada
+> en `LOTE2_AUDIT.md` (notas externas + transcripts originales con MD5 de `7abed21`); los
+> transcripts de referencia se restauran con `APLICAR-AUDITORIA.bat` (paso A). Las notas
+> de la subcarpeta `lote_2 _18p-27/` se conservan como versión complementaria.
 
 ## 3. Protocolo por cada lote de archivos (~10 PDF)
 
