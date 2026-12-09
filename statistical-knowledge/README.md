@@ -1,17 +1,21 @@
 # Repositorio de conocimiento — Apuntes de Física Estadística (proyecto QuantumNeo)
 
 **Ubicación persistente:** `/home/z/my-project/statistical-knowledge/` (= «Statistical Knowledge»)
-**Creado:** 2026-12-09 · **Estado:** FASE 1 ABIERTA — 0 lotes procesados · 0 notas analizadas · esperando Lote 1 (~10 PDF)
+**Creado:** 2026-12-09 · **Actualizado:** 2026-12-09 · **Estado:** FASE 1 — Lote 1 cerrado (10 notas: 13–18A, 109 págs.) · Lote 2 en proceso (Notas 18P–27) · **FASE 2 ACTIVADA en paralelo** (autorización expresa del usuario, 2026-12-09)
 
 ## 0. Las dos fases (contrato con el usuario)
 
 - **FASE 1 — ACTIVA (este repositorio):** recepción, análisis y consolidación del
-  conocimiento por lotes de ~10 PDF. Se ANALIZA y se ALMACENA; NO se toca la web.
-- **FASE 2 — BLOQUEADA hasta instrucción expresa del usuario:** desarrollo didáctico e
+  conocimiento por lotes de ~10 PDF. Se ANALIZA y se ALMACENA.
+- **FASE 2 — ACTIVADA (2026-12-09, autorización expresa del usuario):** desarrollo didáctico e
   implementación en la sección de Mecánica Estadística de QuantumNeo, usando este
-  repositorio como única fuente.
+  repositorio como única fuente. El usuario autorizó arrancarla EN PARALELO con el
+  contenido ya analizado del Lote 1, sin esperar al cierre de los lotes restantes; el
+  contenido de los lotes posteriores se irá incorporando a la web conforme se analice.
 - **Restricciones de Fase 1 (obligatorias):**
   1. No modificar la página web ni implementar contenido de Física Estadística.
+     *(Excepción activada el 2026-12-09: el usuario autorizó expresamente arrancar la
+     Fase 2 en paralelo con el contenido del Lote 1 ya analizado.)*
   2. No reutilizar apuntes de Mecánica Cuántica como material de esta asignatura.
   3. No inventar documentos ni temas no proporcionados.
   4. No finalizar el análisis del curso hasta recibir TODOS los lotes.
@@ -45,9 +49,17 @@ statistical-knowledge/
 ├── DIDACTIC_ORIENTATION.md    ← registro de la orientación didáctica para la Fase 2
 ├── notes/                      ← NOTA_NN.md (un archivo por nota, plantilla §7)
 ├── topics/                     ← síntesis por tema (con procedencia de cada Nota)
-├── transcripts/                ← transcripciones VLM página a página (TRANS-L1-NXX.md)
-└── _raw/                       ← copias de los archivos originales recibidos (no git)
+├── transcripts/                ← transcripciones VLM página a página (TRANS-LX-NXX.md)
+└── _raw/                       ← copias de los archivos originales recibidos
 ```
+
+> **Nota de estado (2026-12-09):** los originales del Lote 1 quedaron subidos al repo en
+> una ruta anidada accidental `statistical-knowledge/statistical-knowledge/_raw/lote-1/`
+> (accidente de descompresión del snapshot). La normalización a `_raw/lote-1/` requiere
+> un `git mv` local (el plugin de GitHub solo escribe archivos de texto, no binarios).
+> Mientras tanto, ese anidamiento NO afecta a nada: la referencia a los originales es
+> esa ruta y está registrada en `MASTER_INDEX.md`. El `.gitignore` de `_raw/` ya permite
+> el seguimiento de `lote-*/` para los próximos lotes.
 
 ## 3. Protocolo por cada lote de archivos (~10 PDF)
 
@@ -62,7 +74,7 @@ statistical-knowledge/
 4. Analizar individualmente cada nota con la plantilla del §7 (comprender qué pretende
    enseñar el profesor, no transcribir literal).
 5. Guardar cada análisis en `notes/NOTA_NN.md`.
-5b. Conservar la transcripción VLM página a página en `transcripts/TRANS-L1-NXX.md`
+5b. Conservar la transcripción VLM página a página en `transcripts/TRANS-LX-NXX.md`
     (materia prima re-verificable sin re-ejecutar el VLM).
 6. Actualizar: NOTES_INDEX, MASTER_KNOWLEDGE, topics/*, PROFESSOR_METHODOLOGY,
    DIDACTIC_ORIENTATION.
@@ -151,4 +163,4 @@ y argumentos relevantes. Citar páginas cuando sea posible.)
 - `topics/*.md` integran varias Notas **citando procedencia** (Nota NN).
 - El material de `quantum-knowledge/` (Mecánica Cuántica) NO se usa como contenido de
   esta asignatura; a lo sumo como contexto de cruces, claramente marcado.
-- Fase 2 solo con instrucción expresa del usuario.
+- Fase 2 solo con instrucción expresa del usuario. *(Concedida el 2026-12-09.)*
