@@ -10,7 +10,7 @@ import { CH4_TOPICS } from '@/data/ch4-topics'
 import { TAREA5_PROBLEMS } from '@/data/tarea5'
 import { TAREA6_PROBLEMS } from '@/data/tarea6'
 import { CH5_TOPICS } from '@/data/ch5-topics'
-import { SM_TOPICS } from '@/data/sm-topics'
+import { SM_LESSONS } from '@/data/sm-lessons'
 import { usePotentialsProgress } from '@/lib/potentials-progress'
 import { useCh4Progress } from '@/lib/ch4-progress'
 import { useCh5Progress } from '@/lib/ch5-progress'
@@ -23,7 +23,7 @@ import { cn } from '@/lib/utils'
 import {
   LayoutDashboard, BookOpen, ListChecks, GitBranch, Network, Atom,
   GraduationCap, Timer, BarChart3, ChevronDown, ChevronRight, Waves, Brain, Star, Share2, X, Zap, CalendarDays,
-  BookMarked, Spline, Orbit, ClipboardList, Boxes, ClipboardCheck, FlaskConical, AlarmClock, FileText, NotebookPen,
+  BookMarked, Spline, Orbit, ClipboardList, Boxes, ClipboardCheck, FlaskConical, AlarmClock, NotebookPen,
 } from 'lucide-react'
 import { useState } from 'react'
 
@@ -219,20 +219,8 @@ export function Sidebar() {
                   view.name === 'subject' && view.subjectId === 'mecanica-estadistica',
                   go(() => setView({ name: 'subject', subjectId: 'mecanica-estadistica' })))}
                 {groupLabel('Mecánica Estadística · Prof. Eduardo Ludeña')}
-                {navItem('Notas del curso', NotebookPen, view.name === 'sm-topics' || view.name === 'sm-topic', go(() => setView({ name: 'sm-topics' })), `${smMastered}/${SM_TOPICS.length}`)}
-                <div className="rounded-lg border border-dashed border-sidebar-border bg-muted/20 p-3">
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <FileText className="h-4 w-4 shrink-0 text-amber-600" />
-                    <span className="flex-1 font-medium">Lote 2 · Notas 18p–27</span>
-                    <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
-                      en análisis
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-                    Las notas del segundo lote (McQuarrie cap. 18, distribuciones, Einstein y Debye, cuerpo
-                    negro, gas de Fermi, metales) se incorporan aquí en cuanto termina su análisis.
-                  </p>
-                </div>
+                {navItem('Clases del curso', NotebookPen, view.name === 'sm-course' || view.name === 'sm-lesson', go(() => setView({ name: 'sm-course' })), `${smMastered}/${SM_LESSONS.length}`)}
+                {navItem('Simulador de examen', Timer, view.name === 'sm-exam', go(() => setView({ name: 'sm-exam' })))}
               </>
             )}
           </nav>

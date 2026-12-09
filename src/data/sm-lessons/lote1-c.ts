@@ -13,9 +13,9 @@
 // y cada tarjeta es trazable a su análisis en statistical-knowledge/notes/
 // (NOTA_16.md, NOTA_17.md, NOTA_18.md, NOTA_18A.md) — nada se inventa.
 
-import type { SmTopic } from './types'
+import type { SmLesson } from './types'
 
-export const PART_C_TOPICS: SmTopic[] = [
+export const LESSON_L1_C: SmLesson[] = [
   // ════════════════════════════════════════════════════════════════════════
   // NOTA 16 — THE CONCEPT OF AN ENSEMBLE
   // ════════════════════════════════════════════════════════════════════════
@@ -38,8 +38,8 @@ export const PART_C_TOPICS: SmTopic[] = [
       'El postulado de equiprobabilidad del ensemble: cada uno de los $\\Omega(E)$ estados cuánticos se representa un número IGUAL de veces en el ensemble (la versión ensemble del «Postulate» de la Nota 13, pág. 7).',
       'Microcanónico: $V,N,E$ constantes (sistema aislado), igualmente probable en cualquiera de los $\\Omega(E)$ estados. El puente ergódico del curso: «We calculate the ensemble average of any mechanical property and set it equal to the Thermodynamic property».',
       'La preparación termodinámica (pág. 3): $dU=T\\,dS-p\\,dV+\\mu\\,dN$ (1.ª ley) ⇒ $\\left(\\frac{\\partial S}{\\partial U}\\right)_{V,N}=\\frac1T$ — «The temperature is the derivative of S with respect to U»: cómo cambia la distribución cuando cambia la energía.',
-      'Canónico: «the systems are not isolated but are at a fixed temperature». La tabla de la pág. 4: estado $j$ / energía $U_j(N,V)$ / ocupación $a_j$ (cuántas réplicas están en $j$), con las DOS restricciones $$\\sum_i a_i=A\\qquad\\sum_i a_iU_i=U$$ — «The entire canonical ensemble is an isolated system with fixed energy U».',
-      'Las configuraciones de una distribución $\\vec a$ y la probabilidad como promedio sobre el ensemble: $$W(\\vec a)=\\frac{A!}{a_1!\\,a_2!\\cdots a_l!}=\\frac{A!}{\\prod_i a_i!}\\qquad P_i=\\frac1A\\,\\frac{\\sum_{\\tilde a}W(\\tilde a)\\,a_i(\\tilde a)}{\\sum_{\\tilde a}W(\\tilde a)}=\\frac{\\bar a_i}{A}$$ (misma multinomial de la Nota 14, ahora sobre réplicas).',
+      'Canónico: «the systems are not isolated but are at a fixed temperature». La tabla de la pág. 4: estado $j$ / energía $U_j(N,V)$ / ocupación $a_j$ (cuántas réplicas están en $j$), con las DOS restricciones \n$$\\sum_i a_i=A\\qquad\\sum_i a_iU_i=U$$\n — «The entire canonical ensemble is an isolated system with fixed energy U».',
+      'Las configuraciones de una distribución $\\vec a$ y la probabilidad como promedio sobre el ensemble: \n$$W(\\vec a)=\\frac{A!}{a_1!\\,a_2!\\cdots a_l!}=\\frac{A!}{\\prod_i a_i!}\\qquad P_i=\\frac1A\\,\\frac{\\sum_{\\tilde a}W(\\tilde a)\\,a_i(\\tilde a)}{\\sum_{\\tilde a}W(\\tilde a)}=\\frac{\\bar a_i}{A}$$\n (misma multinomial de la Nota 14, ahora sobre réplicas).',
     ],
     derivation: {
       intro:
@@ -71,15 +71,15 @@ export const PART_C_TOPICS: SmTopic[] = [
         },
         {
           title: 'Maximizar con Lagrange y Stirling',
-          text: '$W$ tiene un pico muy agudo en $\\vec a^{\\,*}$, así que $P_j=\\frac1A\\frac{W(\\vec a^{\\,*})\\,a_j^{\\,*}}{W(\\vec a^{\\,*})}=a_j^{\\,*}/A$: el máximo ES la distribución. La condición de extremo, con un multiplicador por restricción: $$\\frac{\\partial}{\\partial a_j}\\left\\{\\ln W(\\vec a)-\\alpha\\sum_j a_j-\\beta\\sum_k a_kU_k\\right\\}=0$$ y con Stirling ($\\ln W\\approx A\\ln A-\\sum_i a_i\\ln a_i$): $-\\ln a_j^{\\,*}-\\alpha-1-\\beta U_j=0$, es decir $$a_j^{\\,*}=e^{-(\\alpha+1)}\\,e^{-\\beta U_j}$$ — el recuadro de la pág. 6, con el «+1» que aporta Stirling absorbido en α′ = α+1.',
+          text: '$W$ tiene un pico muy agudo en $\\vec a^{\\,*}$, así que $P_j=\\frac1A\\frac{W(\\vec a^{\\,*})\\,a_j^{\\,*}}{W(\\vec a^{\\,*})}=a_j^{\\,*}/A$: el máximo ES la distribución. La condición de extremo, con un multiplicador por restricción: \n$$\\frac{\\partial}{\\partial a_j}\\left\\{\\ln W(\\vec a)-\\alpha\\sum_j a_j-\\beta\\sum_k a_kU_k\\right\\}=0$$\n y con Stirling ($\\ln W\\approx A\\ln A-\\sum_i a_i\\ln a_i$): $-\\ln a_j^{\\,*}-\\alpha-1-\\beta U_j=0$, es decir \n$$a_j^{\\,*}=e^{-(\\alpha+1)}\\,e^{-\\beta U_j}$$\n — el recuadro de la pág. 6, con el «+1» que aporta Stirling absorbido en α′ = α+1.',
         },
         {
           title: 'La distribución de Boltzmann',
-          text: 'La normalización fija la constante: $\\sum_j a_j^{\\,*}=e^{-(\\alpha+1)}\\sum_j e^{-\\beta U_j}$ da $e^{\\alpha+1}=\\frac1A\\sum_j e^{-\\beta U_j}$, y con $P_j=a_j^{\\,*}/A$ queda $$P_j=\\frac{e^{-\\beta U_j}}{\\sum_j e^{-\\beta U_j}}$$ — la distribución canónica de Boltzmann: la probabilidad decae exponencialmente con la energía del estado, y el denominador (la suma de todos los factores) es la norma que faltaba.',
+          text: 'La normalización fija la constante: $\\sum_j a_j^{\\,*}=e^{-(\\alpha+1)}\\sum_j e^{-\\beta U_j}$ da $e^{\\alpha+1}=\\frac1A\\sum_j e^{-\\beta U_j}$, y con $P_j=a_j^{\\,*}/A$ queda \n$$P_j=\\frac{e^{-\\beta U_j}}{\\sum_j e^{-\\beta U_j}}$$\n — la distribución canónica de Boltzmann: la probabilidad decae exponencialmente con la energía del estado, y el denominador (la suma de todos los factores) es la norma que faltaba.',
         },
         {
           title: 'Q y las conexiones termodinámicas (pág. 7)',
-          text: 'Recordando que $U_j=U_j(N,V)$: $\\bar U=\\sum_j U_je^{-\\beta U_j}/\\sum_j e^{-\\beta U_j}$ «se obtiene estadísticamente y corresponde a la energía $U$ de un sistema termodinámico». Con la identificación $\\beta=1/kT$ se define (subrayado) la **canonical partition function** $$Q(N,V,T)=\\sum_j e^{-U_j(N,V)/kT}$$ y las conexiones recuadradas: $U=kT^2(\\partial\\ln Q/\\partial T)_{N,V}$, $P=kT(\\partial\\ln Q/\\partial V)_{N,T}$, $S=k\\ln Q+kT(\\partial\\ln Q/\\partial T)_{N,V}$ y $U=TS+PV$. (La grafía de $S$ de la pág. 7 queda aclarada por la tabla de la Nota 17, pág. 9: la forma estándar es $k\\ln Q+kT\\,\\partial\\ln Q/\\partial T$.)',
+          text: 'Recordando que $U_j=U_j(N,V)$: $\\bar U=\\sum_j U_je^{-\\beta U_j}/\\sum_j e^{-\\beta U_j}$ «se obtiene estadísticamente y corresponde a la energía $U$ de un sistema termodinámico». Con la identificación $\\beta=1/kT$ se define (subrayado) la **canonical partition function** \n$$Q(N,V,T)=\\sum_j e^{-U_j(N,V)/kT}$$\n y las conexiones recuadradas: $U=kT^2(\\partial\\ln Q/\\partial T)_{N,V}$, $P=kT(\\partial\\ln Q/\\partial V)_{N,T}$, $S=k\\ln Q+kT(\\partial\\ln Q/\\partial T)_{N,V}$ y $U=TS+PV$. (La grafía de $S$ de la pág. 7 queda aclarada por la tabla de la Nota 17, pág. 9: la forma estándar es $k\\ln Q+kT\\,\\partial\\ln Q/\\partial T$.)',
         },
       ],
     },
@@ -248,10 +248,10 @@ export const PART_C_TOPICS: SmTopic[] = [
     setup: [
       'El paso físico (pág. 2): paredes permeables al intercambio de partículas ⇒ $N$ deja de estar fijo por sistema. Sea $\\mathcal N$ el número TOTAL de partículas del ensemble — cuidadosamente distinto de $N$, las de UN sistema.',
       'El doble índice: $a_{Nj}\\equiv$ número de sistemas del ensemble que contienen $N$ partículas y están en el estado $j$, con energía $U_{Nj}(V)$ (el espectro cambia con $N$: más partículas, más niveles). Todos los sistemas comparten $V$, $T$ y $\\mu$.',
-      'Las TRES restricciones: $$\\sum_N\\sum_j a_{Nj}=A\\qquad\\sum_N\\sum_j a_{Nj}\\,U_{Nj}=U\\qquad\\sum_N\\sum_j a_{Nj}\\,N=\\mathcal N$$ (réplicas, energía, partículas).',
-      'Las configuraciones — la multinomial de las Notas 14/16 con doble índice: $$W(\\{a_{Nj}\\})=\\frac{A!}{\\prod_N\\prod_j (a_{Nj})!}$$',
-      'La maximización «siguiendo los mismos pasos» (pág. 4, con tres multiplicadores): $$a_{Nj}^{\\,*}=e^{-\\alpha}\\,e^{-\\beta U_{Nj}(V)}\\,e^{-\\gamma N}$$ (la transcripción mezcla δ y γ en un lugar — se unifica en γ).',
-      'La gran función de partición (pág. 5, con su letra subrayada) y la distribución: $$\\Xi(V,\\beta,\\gamma)=\\sum_N\\sum_j e^{-\\beta U_{Nj}(V)}\\,e^{-\\gamma N}\\qquad P_{Nj}=\\frac{e^{-\\beta U_{Nj}}e^{-\\gamma N}}{\\Xi}$$',
+      'Las TRES restricciones: \n$$\\sum_N\\sum_j a_{Nj}=A\\qquad\\sum_N\\sum_j a_{Nj}\\,U_{Nj}=U\\qquad\\sum_N\\sum_j a_{Nj}\\,N=\\mathcal N$$\n (réplicas, energía, partículas).',
+      'Las configuraciones — la multinomial de las Notas 14/16 con doble índice: \n$$W(\\{a_{Nj}\\})=\\frac{A!}{\\prod_N\\prod_j (a_{Nj})!}$$',
+      'La maximización «siguiendo los mismos pasos» (pág. 4, con tres multiplicadores): \n$$a_{Nj}^{\\,*}=e^{-\\alpha}\\,e^{-\\beta U_{Nj}(V)}\\,e^{-\\gamma N}$$\n (la transcripción mezcla δ y γ en un lugar — se unifica en γ).',
+      'La gran función de partición (pág. 5, con su letra subrayada) y la distribución: \n$$\\Xi(V,\\beta,\\gamma)=\\sum_N\\sum_j e^{-\\beta U_{Nj}(V)}\\,e^{-\\gamma N}\\qquad P_{Nj}=\\frac{e^{-\\beta U_{Nj}}e^{-\\gamma N}}{\\Xi}$$',
       'Las identificaciones termodinámicas (pág. 8): $\\beta=\\dfrac1{kT}$ y $\\gamma=-\\dfrac{\\mu}{kT}$ ⇒ el exponente se lee $-\\beta(U_{Nj}-\\mu N)$ y la función es $\\Xi(V,T,\\mu)$: el ensemble de $T,V,\\mu$ fijos — el sistema abierto.',
     ],
     derivation: {
@@ -272,23 +272,23 @@ export const PART_C_TOPICS: SmTopic[] = [
         },
         {
           title: 'W y la maximización con tres multiplicadores',
-          text: '$W=A!/\\prod_N\\prod_j(a_{Nj})!$ — misma multinomial, doble índice. El profesor NO re-deriva: «following the same steps as in the maximization of the … canonical ensembles», y escribe el resultado $$a_{Nj}^{\\,*}=e^{-\\alpha}e^{-\\beta U_{Nj}(V)}e^{-\\gamma N}$$ — un multiplicador por restricción ($\\alpha$ réplicas, $\\beta$ energía, $\\gamma$ partículas). La normalización da $e^{-\\alpha}=A/\\sum_N\\sum_j e^{-\\beta U_{Nj}}e^{-\\gamma N}$.',
+          text: '$W=A!/\\prod_N\\prod_j(a_{Nj})!$ — misma multinomial, doble índice. El profesor NO re-deriva: «following the same steps as in the maximization of the … canonical ensembles», y escribe el resultado \n$$a_{Nj}^{\\,*}=e^{-\\alpha}e^{-\\beta U_{Nj}(V)}e^{-\\gamma N}$$\n — un multiplicador por restricción ($\\alpha$ réplicas, $\\beta$ energía, $\\gamma$ partículas). La normalización da $e^{-\\alpha}=A/\\sum_N\\sum_j e^{-\\beta U_{Nj}}e^{-\\gamma N}$.',
         },
         {
           title: 'P_{Nj} y la Ξ',
-          text: 'Dividiendo por $A$ sale la distribución de equilibrio: $$P_{Nj}(V,\\beta,\\gamma)=\\frac{a_{Nj}^{\\,*}}{A}=\\frac{e^{-\\beta U_{Nj}(V)}e^{-\\gamma N}}{\\sum_N\\sum_j e^{-\\beta U_{Nj}(V)}e^{-\\gamma N}}$$ El denominador recibe nombre propio (y su letra, subrayada): la función de partición del gran canónico, $\\Xi(V,\\beta,\\gamma)$.',
+          text: 'Dividiendo por $A$ sale la distribución de equilibrio: \n$$P_{Nj}(V,\\beta,\\gamma)=\\frac{a_{Nj}^{\\,*}}{A}=\\frac{e^{-\\beta U_{Nj}(V)}e^{-\\gamma N}}{\\sum_N\\sum_j e^{-\\beta U_{Nj}(V)}e^{-\\gamma N}}$$\n El denominador recibe nombre propio (y su letra, subrayada): la función de partición del gran canónico, $\\Xi(V,\\beta,\\gamma)$.',
         },
         {
           title: 'Los promedios como derivadas de ln Ξ',
-          text: 'Las tres recetas de las págs. 5–6: $$\\bar U=-\\left(\\frac{\\partial\\ln\\Xi}{\\partial\\beta}\\right)_{V,\\gamma}\\qquad \\bar N=-\\left(\\frac{\\partial\\ln\\Xi}{\\partial\\gamma}\\right)\\qquad \\bar P=\\frac1\\beta\\left(\\frac{\\partial\\ln\\Xi}{\\partial V}\\right)_{\\beta,\\gamma}$$ — derivar el exponente saca del sumatorio justo el factor que se promedia ($U_{Nj}$, $N$, o $-\\partial U_{Nj}/\\partial V$ para la presión).',
+          text: 'Las tres recetas de las págs. 5–6: \n$$\\bar U=-\\left(\\frac{\\partial\\ln\\Xi}{\\partial\\beta}\\right)_{V,\\gamma}\\qquad \\bar N=-\\left(\\frac{\\partial\\ln\\Xi}{\\partial\\gamma}\\right)\\qquad \\bar P=\\frac1\\beta\\left(\\frac{\\partial\\ln\\Xi}{\\partial V}\\right)_{\\beta,\\gamma}$$\n — derivar el exponente saca del sumatorio justo el factor que se promedia ($U_{Nj}$, $N$, o $-\\partial U_{Nj}/\\partial V$ para la presión).',
         },
         {
           title: 'El diferencial de ln Ξ',
-          text: 'El desarrollo maestro arranca considerando $\\ln\\Xi=f(\\beta,\\gamma,V)$ — con la sutileza de que $V$ está «representado» por todas las energías $\\{U_{Nj}(V)\\}$. El diferencial completo: $$d\\ln\\Xi=-\\bar U\\,d\\beta-\\bar N\\,d\\gamma-\\beta\\sum_N\\sum_j P_{Nj}\\,dU_{Nj}$$ El último término es «el promedio de todo el trabajo reversible hecho por el sistema», y el profesor lo reemplaza por trabajo de presión, $W=-p\\,dV$ ⇒ $d\\ln\\Xi=-\\bar U\\,d\\beta-\\bar N\\,d\\gamma+\\beta\\bar P\\,dV$.',
+          text: 'El desarrollo maestro arranca considerando $\\ln\\Xi=f(\\beta,\\gamma,V)$ — con la sutileza de que $V$ está «representado» por todas las energías $\\{U_{Nj}(V)\\}$. El diferencial completo: \n$$d\\ln\\Xi=-\\bar U\\,d\\beta-\\bar N\\,d\\gamma-\\beta\\sum_N\\sum_j P_{Nj}\\,dU_{Nj}$$\n El último término es «el promedio de todo el trabajo reversible hecho por el sistema», y el profesor lo reemplaza por trabajo de presión, $W=-p\\,dV$ ⇒ $d\\ln\\Xi=-\\bar U\\,d\\beta-\\bar N\\,d\\gamma+\\beta\\bar P\\,dV$.',
         },
         {
           title: 'El movimiento de Legendre',
-          text: '«To complete the thermodynamic analogy we ADD $d(\\beta\\bar U)+d(\\gamma\\bar N)$ to both sides»: $$d\\left(\\ln\\Xi+\\beta\\bar U+\\gamma\\bar N\\right)=\\beta\\,d\\bar U+\\beta\\bar P\\,dV+\\gamma\\,d\\bar N$$ Con $\\beta=1/kT$ y $\\gamma=-\\mu/kT$ se lee $T\\,d[k(\\,)]=dU+P\\,dV-\\mu\\,dN$, y «by the Thermodynamic analogy» el objeto ES la entropía: $$S=k\\ln\\Xi+\\frac{\\bar U}T-\\frac\\mu T\\bar N$$ — el recuadro de la pág. 8: $TS=kT\\ln\\Xi+U-\\mu N$.',
+          text: '«To complete the thermodynamic analogy we ADD $d(\\beta\\bar U)+d(\\gamma\\bar N)$ to both sides»: \n$$d\\left(\\ln\\Xi+\\beta\\bar U+\\gamma\\bar N\\right)=\\beta\\,d\\bar U+\\beta\\bar P\\,dV+\\gamma\\,d\\bar N$$\n Con $\\beta=1/kT$ y $\\gamma=-\\mu/kT$ se lee $T\\,d[k(\\,)]=dU+P\\,dV-\\mu\\,dN$, y «by the Thermodynamic analogy» el objeto ES la entropía: \n$$S=k\\ln\\Xi+\\frac{\\bar U}T-\\frac\\mu T\\bar N$$\n — el recuadro de la pág. 8: $TS=kT\\ln\\Xi+U-\\mu N$.',
         },
         {
           title: 'pV = kT ln Ξ y la tabla de los tres ensembles',
@@ -435,7 +435,7 @@ export const PART_C_TOPICS: SmTopic[] = [
   {
     id: 'sm-18',
     nota: 'Nota 18',
-    originalTitle: 'MB, BE and FD Statistics',
+    originalTitle: 'Boltzmann, Fermi-Dirac and Bose-Einstein Statistics',
     lote: 1,
     order: 9,
     title: 'Las tres estadísticas: Maxwell–Boltzmann, Bose–Einstein y Fermi–Dirac',
@@ -449,10 +449,10 @@ export const PART_C_TOPICS: SmTopic[] = [
       'El punto de partida cuántico: $\\hat H\\Psi_n=E_n\\Psi_n$ es insoluble para muchos cuerpos («the Hamiltonian for many-body systems are not separable»); lo que sobrevive es la simetría de $\\Psi(\\vec r_1s_1,\\ldots,\\vec r_Ns_N)$: fermiones $\\Psi(\\ldots\\vec r_1s_1,\\vec r_2s_2\\ldots)=-\\Psi(\\ldots\\vec r_2s_2,\\vec r_1s_1\\ldots)$; bosones, simétrica.',
       'Las reglas de conteo (2 partículas, 3 niveles): MB — partículas distinguibles, más de una por nivel; BE — indistinguibles, más de una por nivel; FD — indistinguibles, SOLO una por nivel.',
       'La factorización: si $\\hat H=\\sum_i\\hat h(\\vec r_i)$ (suma de un cuerpo), los productos de autofunciones diagonalizan y las energías se suman ⇒ $Q=q_aq_bq_c$; por grados de libertad, $\\hat H=H^a_\\text{trans}+H^b_\\text{rot}+H^c_\\text{vib}+H^d_\\text{elec}$ ⇒ $q_\\text{molecule}=q_\\text{translation}\\,q_\\text{rotation}\\,q_\\text{vibration}\\,q_\\text{electron}$.',
-      'Distinguibles (subrayado en la nota): $$Q(N,V,T)=\\left[q(V,T)\\right]^N$$ — «The N-body problem reduces to the solution of a 1-body problem».',
+      'Distinguibles (subrayado en la nota): \n$$Q(N,V,T)=\\left[q(V,T)\\right]^N$$\n — «The N-body problem reduces to the solution of a 1-body problem».',
       'La restricción fermiónica: la antisimetría prohíbe dos fermiones idénticos en el mismo estado ⇒ en las sumas factorizadas los índices NO son independientes («if two or more indices are the same, they cannot be included in the summation»).',
-      'Indistinguibles (pág. 6): reordenar no da nada nuevo — «there are N! ways in which undistinguishable particles can occupy the N energy levels» ⇒ $$Q(N,v,T)=\\frac{q^N}{N!}$$ válido si el número de niveles es mucho mayor que $N$ (el criterio clásico).',
-      'Los pesos estadísticos de una configuración de ocupaciones $\\{n_k\\}$ (pág. 7): $$g^{MB}\\{n_k\\}=\\frac{1}{n_1!\\,n_2!\\cdots}\\qquad g^B\\{n_k\\}=1\\qquad g^{FD}\\{n_k\\}=\\begin{cases}1 & \\text{si cada } n_k\\in\\{0,1\\}\\\\ 0 & \\text{en otro caso}\\end{cases}$$',
+      'Indistinguibles (pág. 6): reordenar no da nada nuevo — «there are N! ways in which undistinguishable particles can occupy the N energy levels» ⇒ \n$$Q(N,v,T)=\\frac{q^N}{N!}$$\n válido si el número de niveles es mucho mayor que $N$ (el criterio clásico).',
+      'Los pesos estadísticos de una configuración de ocupaciones $\\{n_k\\}$ (pág. 7): \n$$g^{MB}\\{n_k\\}=\\frac{1}{n_1!\\,n_2!\\cdots}\\qquad g^B\\{n_k\\}=1\\qquad g^{FD}\\{n_k\\}=\\begin{cases}1 & \\text{si cada } n_k\\in\\{0,1\\}\\\\ 0 & \\text{en otro caso}\\end{cases}$$',
     ],
     derivation: {
       intro:
@@ -488,11 +488,11 @@ export const PART_C_TOPICS: SmTopic[] = [
         },
         {
           title: 'Ξ^BE: la serie geométrica',
-          text: 'Para bosones $n_k=0,1,2,\\ldots$: la suma sobre listas se factoriza nivel a nivel, $$\\Xi^{BE}=\\prod_{k=1}^{\\infty}\\sum_{n_k=0}^{\\infty}\\left(e^{-\\beta(\\varepsilon_k-\\mu)}\\right)^{n_k}=\\prod_{k=1}^{\\infty}\\left(1-e^{-\\beta(\\varepsilon_k-\\mu)}\\right)^{-1}$$ con la herramienta anotada en la caja lateral de la pág. 8: «expand: $1/(1-x)=\\sum x^j$». El $-\\mu$ vive SIEMPRE dentro del exponente — lo fija la primera línea de la página (la transcripción del producto final lo omite: errata marcada, y sin $\\mu$ el límite clásico no cerraría).',
+          text: 'Para bosones $n_k=0,1,2,\\ldots$: la suma sobre listas se factoriza nivel a nivel, \n$$\\Xi^{BE}=\\prod_{k=1}^{\\infty}\\sum_{n_k=0}^{\\infty}\\left(e^{-\\beta(\\varepsilon_k-\\mu)}\\right)^{n_k}=\\prod_{k=1}^{\\infty}\\left(1-e^{-\\beta(\\varepsilon_k-\\mu)}\\right)^{-1}$$\n con la herramienta anotada en la caja lateral de la pág. 8: «expand: $1/(1-x)=\\sum x^j$». El $-\\mu$ vive SIEMPRE dentro del exponente — lo fija la primera línea de la página (la transcripción del producto final lo omite: errata marcada, y sin $\\mu$ el límite clásico no cerraría).',
         },
         {
           title: 'Ξ^FD y la Ξ^MB que quedó a medias',
-          text: 'Para fermiones $n_k\\in\\{0,1\\}$: la misma suma, cortada por Pauli en el segundo término — $\\Xi^{FD}=\\prod_k\\sum_{n_k=0}^{1}\\left(e^{-\\beta(\\varepsilon_k-\\mu)}\\right)^{n_k}=\\prod_k\\left[1+e^{-\\beta(\\varepsilon_k-\\mu)}\\right]$ (pág. 9). Para MB, con el peso $1/n_k!$: $$\\Xi^{MB}=\\prod_{k=1}^{\\infty}\\sum_{n_k=0}^{\\infty}\\frac1{n_k!}\\left[e^{-\\beta(\\varepsilon_k-\\mu)}\\right]^{n_k}$$ — y ahí TERMINA la nota: la suma pendiente es la serie de la exponencial ($\\sum x^n/n!=e^x$), pero la clase no alcanzó a escribirla. El corte honesto se conserva: no se le añade cierre.',
+          text: 'Para fermiones $n_k\\in\\{0,1\\}$: la misma suma, cortada por Pauli en el segundo término — $\\Xi^{FD}=\\prod_k\\sum_{n_k=0}^{1}\\left(e^{-\\beta(\\varepsilon_k-\\mu)}\\right)^{n_k}=\\prod_k\\left[1+e^{-\\beta(\\varepsilon_k-\\mu)}\\right]$ (pág. 9). Para MB, con el peso $1/n_k!$: \n$$\\Xi^{MB}=\\prod_{k=1}^{\\infty}\\sum_{n_k=0}^{\\infty}\\frac1{n_k!}\\left[e^{-\\beta(\\varepsilon_k-\\mu)}\\right]^{n_k}$$\n — y ahí TERMINA la nota: la suma pendiente es la serie de la exponencial ($\\sum x^n/n!=e^x$), pero la clase no alcanzó a escribirla. El corte honesto se conserva: no se le añade cierre.',
         },
       ],
     },
@@ -651,9 +651,9 @@ export const PART_C_TOPICS: SmTopic[] = [
       'Los objetos: estados $E_j(N,V)$ de $\\hat H_N\\Psi_j=E_j\\Psi_j$ (ec. 17.1); gas ideal: $E_j=\\varepsilon_1+\\cdots+\\varepsilon_N$ (17.2); translación en la caja: $\\varepsilon_{n_xn_yn_z}=\\frac{h^2}{8ma^2}(n_x^2+n_y^2+n_z^2)$ (17.3 — la misma fórmula de la Nota 13p).',
       'El ensemble del libro: $\\mathcal A$ copias del sistema en contacto térmico con un reservorio a $T$ (Figura 17.1: el sistema dentro del reservorio, y ambos dentro del aislamiento); $a_j$ sistemas en el estado $j$.',
       'La deducción funcional (§17-1): $\\frac{a_2}{a_1}=f(E_1,E_2)$ y, por arbitrariedad del cero de energía, $f(E_1-E_2)$ (17.5); de $\\frac{a_3}{a_1}=\\frac{a_2}{a_1}\\cdot\\frac{a_3}{a_2}$ sale $f(E_1-E_3)=f(E_1-E_2)f(E_2-E_3)$ (17.8).',
-      'El factor y su norma: $a_j=Ce^{-\\beta E_j}$ (17.11) ⇒ $$p_j=\\frac{e^{-\\beta E_j}}{Q}\\ (\\text{17.15})\\qquad Q(N,V,\\beta)=\\sum_je^{-\\beta E_j(N,V)}\\ (\\text{17.14})\\qquad\\beta=\\frac1{k_BT}\\ (\\text{17.16})$$',
+      'El factor y su norma: $a_j=Ce^{-\\beta E_j}$ (17.11) ⇒ \n$$p_j=\\frac{e^{-\\beta E_j}}{Q}\\ (\\text{17.15})\\qquad Q(N,V,\\beta)=\\sum_je^{-\\beta E_j(N,V)}\\ (\\text{17.14})\\qquad\\beta=\\frac1{k_BT}\\ (\\text{17.16})$$',
       'Las recetas: $\\langle E\\rangle=-\\left(\\frac{\\partial\\ln Q}{\\partial\\beta}\\right)_{N,V}$ (17.20) $=k_BT^2\\left(\\frac{\\partial\\ln Q}{\\partial T}\\right)_{N,V}$ (17.21); $C_V=\\left(\\frac{\\partial\\langle E\\rangle}{\\partial T}\\right)_{N,V}$ (17.25); $\\langle P\\rangle=k_BT\\left(\\frac{\\partial\\ln Q}{\\partial V}\\right)_{N,\\beta}$ (17.32).',
-      'Factorización y criterio: $Q=q_aq_bq_c$ (17.33), $Q=q^N$ (17.35), $Q=\\frac{q^N}{N!}$ (17.38) con $$\\frac NV\\left(\\frac{h^2}{8mk_BT}\\right)^{3/2}\\ll1\\ (\\text{17.40})$$ y $q=q_\\text{trans}q_\\text{rot}q_\\text{vib}q_\\text{elec}$ (17.46).',
+      'Factorización y criterio: $Q=q_aq_bq_c$ (17.33), $Q=q^N$ (17.35), $Q=\\frac{q^N}{N!}$ (17.38) con \n$$\\frac NV\\left(\\frac{h^2}{8mk_BT}\\right)^{3/2}\\ll1\\ (\\text{17.40})$$\n y $q=q_\\text{trans}q_\\text{rot}q_\\text{vib}q_\\text{elec}$ (17.46).',
     ],
     derivation: {
       intro:
@@ -681,11 +681,11 @@ export const PART_C_TOPICS: SmTopic[] = [
         },
         {
           title: 'C_V: del O₂ al diamante de Einstein',
-          text: '$C_V=(\\partial\\langle E\\rangle/\\partial T)_{N,V}$ (17.25): monoatómico $\\bar C_V=\\frac32R$ (17.26); diatómico (17.27) — y la comparación con el O₂ experimental resulta excelente ($h\\nu/k=2240$ K, Figura 17.3). El Example 17-3 es el modelo de Einstein del cristal: $Q=e^{-\\beta U_0}\\left(\\frac{e^{-\\beta h\\nu/2}}{1-e^{-\\beta h\\nu}}\\right)^{3N}$ (17.28) ⇒ $$\\bar C_V=3R\\left(\\frac{h\\nu}{k_BT}\\right)^2\\frac{e^{-h\\nu/k_BT}}{\\left(1-e^{-h\\nu/k_BT}\\right)^2}$$ (17.29) — para el diamante ($\\nu=2.75\\times10^{13}\\ \\text{s}^{-1}$, Figura 17.4), y con $e^x\\approx1+x$ a alta temperatura: la ley de Dulong–Petit $\\bar C_V\\to3R=24.9$ J·K⁻¹·mol⁻¹.',
+          text: '$C_V=(\\partial\\langle E\\rangle/\\partial T)_{N,V}$ (17.25): monoatómico $\\bar C_V=\\frac32R$ (17.26); diatómico (17.27) — y la comparación con el O₂ experimental resulta excelente ($h\\nu/k=2240$ K, Figura 17.3). El Example 17-3 es el modelo de Einstein del cristal: $Q=e^{-\\beta U_0}\\left(\\frac{e^{-\\beta h\\nu/2}}{1-e^{-\\beta h\\nu}}\\right)^{3N}$ (17.28) ⇒ \n$$\\bar C_V=3R\\left(\\frac{h\\nu}{k_BT}\\right)^2\\frac{e^{-h\\nu/k_BT}}{\\left(1-e^{-h\\nu/k_BT}\\right)^2}$$\n (17.29) — para el diamante ($\\nu=2.75\\times10^{13}\\ \\text{s}^{-1}$, Figura 17.4), y con $e^x\\approx1+x$ a alta temperatura: la ley de Dulong–Petit $\\bar C_V\\to3R=24.9$ J·K⁻¹·mol⁻¹.',
         },
         {
           title: 'Presión y ecuaciones de estado',
-          text: 'La presión es la fuerza generalizada del volumen: $P_j=-\\left(\\frac{\\partial E_j}{\\partial V}\\right)_N$ (17.30) ⇒ $\\langle P\\rangle=k_BT\\left(\\frac{\\partial\\ln Q}{\\partial V}\\right)_{N,\\beta}$ (17.32). Para el monoatómico, $\\ln Q=N\\ln V+\\cdots$ ⇒ $PV=Nk_BT$ — y vale igual para di y poliatómicos porque $q\\propto V$ siempre. El Example 17-4 juega al revés: dada $$Q=\\frac1{N!}\\left(\\frac{2\\pi m}{h^2\\beta}\\right)^{3N/2}(V-Nb)^Ne^{\\beta aN^2/V}$$ la receta devuelve $\\left(P+\\frac{aN^2}{V^2}\\right)(V-Nb)=Nk_BT$ — van der Waals reconocida entre las líneas.',
+          text: 'La presión es la fuerza generalizada del volumen: $P_j=-\\left(\\frac{\\partial E_j}{\\partial V}\\right)_N$ (17.30) ⇒ $\\langle P\\rangle=k_BT\\left(\\frac{\\partial\\ln Q}{\\partial V}\\right)_{N,\\beta}$ (17.32). Para el monoatómico, $\\ln Q=N\\ln V+\\cdots$ ⇒ $PV=Nk_BT$ — y vale igual para di y poliatómicos porque $q\\propto V$ siempre. El Example 17-4 juega al revés: dada \n$$Q=\\frac1{N!}\\left(\\frac{2\\pi m}{h^2\\beta}\\right)^{3N/2}(V-Nb)^Ne^{\\beta aN^2/V}$$\n la receta devuelve $\\left(P+\\frac{aN^2}{V^2}\\right)(V-Nb)=Nk_BT$ — van der Waals reconocida entre las líneas.',
         },
         {
           title: 'Factorización, Pauli y el criterio clásico',

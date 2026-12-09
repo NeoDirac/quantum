@@ -10,11 +10,13 @@ import { BOOK_PROBLEMS } from '@/data/book-problems'
 import { BOOK_POTENTIALS } from '@/data/book-potentials'
 import { CH4_TOPICS } from '@/data/ch4-topics'
 import { CH5_TOPICS } from '@/data/ch5-topics'
+import { SM_LESSONS } from '@/data/sm-lessons'
+import { SM_MOCK_EXAMS } from '@/data/sm-exam'
 import { TAREA5_PROBLEMS } from '@/data/tarea5'
 import { TAREA6_PROBLEMS } from '@/data/tarea6'
 import { getBookHints } from '@/data/book-hints'
 import { SECTIONS } from '@/data/structure'
-import { BookOpen, ListChecks, GraduationCap, Layers, Search, BookMarked, Sparkles, Spline, Orbit, ClipboardList, Boxes, ClipboardCheck, FlaskConical, AlarmClock, Atom, Thermometer, LayoutDashboard } from 'lucide-react'
+import { BookOpen, ListChecks, GraduationCap, Layers, Search, BookMarked, Sparkles, Spline, Orbit, ClipboardList, Boxes, ClipboardCheck, FlaskConical, AlarmClock, Atom, Thermometer, LayoutDashboard, NotebookPen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 // Blob de búsqueda por problema del libro (una sola pasada): número, título,
@@ -140,6 +142,20 @@ function buildTarea6Blobs(): Map<string, string> {
   return map
 }
 
+// Blob de búsqueda por CLASE de Física Estadística (una por nota del profesor):
+// título didáctico, título original en inglés, número de nota, tagline y los
+// títulos de sus pistas — así «⌘K entropía», «⌘K microstates» o «⌘K Boltzmann»
+// encuentran las clases del curso del Prof. Ludeña.
+function buildSmLessonBlobs(): Map<string, string> {
+  const map = new Map<string, string>()
+  for (const l of SM_LESSONS) {
+    const parts = [l.title, l.originalTitle, l.nota, l.tagline]
+    for (const h of l.hints) parts.push(h.title)
+    map.set(l.id, parts.join(' ').toLowerCase())
+  }
+  return map
+}
+
 // Técnicas que aparecen una y otra vez en el capítulo — accesos rápidos
 // (verificado contra el contenido real: todas encuentran ≥1 problema).
 const TECHNIQUE_SUGGESTIONS = [
@@ -161,6 +177,7 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
   const ch5Blobs = useMemo(() => buildCh5Blobs(), [])
   const tarea5Blobs = useMemo(() => buildTarea5Blobs(), [])
   const tarea6Blobs = useMemo(() => buildTarea6Blobs(), [])
+  const smLessonBlobs = useMemo(() => buildSmLessonBlobs(), [])
 
   const go = (view: Parameters<typeof setView>[0]) => {
     setView(view)
@@ -179,10 +196,10 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
             <span className="font-medium">Mecánica Cuántica</span>
             <span className="ml-auto text-[10px] text-muted-foreground">Griffiths · caps. 2 · 4 · 5</span>
           </CommandItem>
-          <CommandItem onSelect={() => go({ name: 'subject', subjectId: 'mecanica-estadistica' })} className="cursor-pointer" value="asignatura mecanica estadistica fisica estadistica ludeña apuntes">
+          <CommandItem onSelect={() => go({ name: 'subject', subjectId: 'mecanica-estadistica' })} className="cursor-pointer" value="asignatura mecanica estadistica fisica estadistica ludeña apuntes clases">
             <Thermometer className="mr-2 h-4 w-4 text-amber-500" />
             <span className="font-medium">Mecánica Estadística</span>
-            <span className="ml-auto text-[10px] text-muted-foreground">Prof. Ludeña · en preparación</span>
+            <span className="ml-auto text-[10px] text-muted-foreground">Prof. Ludeña · 26 notas · 3 lotes</span>
           </CommandItem>
           <CommandItem onSelect={() => go({ name: 'dashboard' })} className="cursor-pointer" value="inicio plataforma quantumneo">
             <LayoutDashboard className="mr-2 h-4 w-4 text-muted-foreground" />
@@ -396,6 +413,43 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
                 <span className="text-[10px] text-amber-500">{'★'.repeat(p.difficulty)}</span>
               </div>
               <span className="ml-auto hidden text-[10px] text-muted-foreground sm:inline">tarea · sol. guía + pistas</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+
+        <CommandGroup heading={`Física Estadística · Prof. Ludeña (${SM_LESSONS.length} notas)`}>
+          {SM_LESSONS.map(l => (
+            <CommandItem
+              key={l.id}
+              value={`fisica estadistica mecanica estadistica clase nota ${l.nota} ${l.title} ${l.originalTitle} ${l.tagline} ${smLessonBlobs.get(l.id) ?? ''}`}
+              onSelect={() => go({ name: 'sm-lesson', lessonId: l.id })}
+              className="cursor-pointer"
+            >
+              <NotebookPen className="mr-2 h-4 w-4 text-amber-500" />
+              <div className="flex flex-1 items-center gap-2">
+                <span className="rounded bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">{l.nota}</span>
+                <span className="font-medium">{l.title}</span>
+                <span className="text-[10px] text-amber-500">{'★'.repeat(l.difficulty)}</span>
+              </div>
+              <span className="ml-auto hidden max-w-[220px] truncate text-[10px] text-muted-foreground sm:inline">{l.originalTitle}</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+
+        <CommandGroup heading="Simulador de examen final · Física Estadística (4 simulacros)">
+          {SM_MOCK_EXAMS.map(e => (
+            <CommandItem
+              key={e.id}
+              value={`simulacro examen final fisica estadistica ${e.label} ${e.subtitle} ${e.scope} ${e.focus.join(' ')}`}
+              onSelect={() => go({ name: 'sm-exam' })}
+              className="cursor-pointer"
+            >
+              <AlarmClock className="mr-2 h-4 w-4 text-amber-500" />
+              <div className="flex flex-1 items-center gap-2">
+                <span className="font-medium">{e.label}</span>
+                <span className="rounded bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">{e.points} pts</span>
+              </div>
+              <span className="ml-auto hidden max-w-[240px] truncate text-[10px] text-muted-foreground sm:inline">{e.subtitle}</span>
             </CommandItem>
           ))}
         </CommandGroup>

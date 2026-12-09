@@ -30,7 +30,7 @@ export interface SubjectUnit {
   subtitle: string
   status: 'developed' | 'pending'
   /** Vista de entrada cuando la unidad tiene contenido desarrollado. */
-  entry?: 'subject' | 'chapter-map' | 'ch4-topics' | 'ch5-topics' | 'sm-topics'
+  entry?: 'subject' | 'chapter-map' | 'ch4-topics' | 'ch5-topics' | 'sm-course'
 }
 
 export interface SubjectSource {
@@ -91,7 +91,7 @@ export const SUBJECTS: Subject[] = [
     id: 'mecanica-estadistica',
     name: 'Mecánica Estadística',
     description:
-      'Mecánica estadística basada en las clases del profesor Eduardo Ludeña. Sus apuntes se incorporan por lotes: unidades temáticas con la numeración original, teoría desarrollada, demostraciones paso a paso y ejercicios representativos.',
+      'Curso completo basado en las clases del profesor Eduardo Ludeña: 26 notas en 3 lotes (13–32, con su numeración original), cada una con teoría, derivaciones guiadas, ejemplos y ejercicios, más el simulador de examen final (4 simulacros con solucionario y autocalificación).',
     source: { kind: 'professor-notes', label: 'Apuntes de clase · Prof. Eduardo Ludeña' },
     accent: 'amber',
     icon: Thermometer,
@@ -103,14 +103,23 @@ export const SUBJECTS: Subject[] = [
         title: 'Fundamentos: del conteo de microestados a las tres estadísticas',
         subtitle: 'Espacio de fases · Ω y entropía · Γ y N-esfera · herramientas · gas ideal · ensembles · MB, BE y FD',
         status: 'developed',
-        entry: 'sm-topics',
+        entry: 'sm-course',
       },
       {
         id: 'lote-2',
         label: 'Lote 2 · Notas 18p–27',
         title: 'Aplicaciones: funciones de partición, fotones, cristales y el gas de Fermi',
         subtitle: 'McQuarrie cap. 18 · distribuciones · Einstein y Debye · cuerpo negro · gas de Fermi · metales',
-        status: 'pending',
+        status: 'developed',
+        entry: 'sm-course',
+      },
+      {
+        id: 'lote-3',
+        label: 'Lote 3 · Notas 28–32',
+        title: 'Paramagnetismo, gases cuánticos, BEC y matriz densidad',
+        subtitle: 'Pauli vs Curie · el gas de Bose · condensación de Bose–Einstein · transición de fase · ρ̂',
+        status: 'developed',
+        entry: 'sm-course',
       },
     ],
   },
@@ -133,7 +142,7 @@ const GLOBAL_VIEW_NAMES = new Set([
 
 /**
  * Asignatura a la que pertenece una vista (null = vista global/plataforma).
- * Las vistas sm-* son de Mecánica Estadística (apuntes del profesor); el
+ * Las vistas sm-* son de Mecánica Estadística (clases del profesor); el
  * resto de vistas de contenido son de Mecánica Cuántica.
  */
 export function subjectOfView(viewName: string, subjectId?: string): SubjectId | null {
@@ -143,7 +152,9 @@ export function subjectOfView(viewName: string, subjectId?: string): SubjectId |
   ) {
     return subjectId
   }
-  if (viewName === 'sm-topics' || viewName === 'sm-topic') return 'mecanica-estadistica'
+  if (viewName === 'sm-course' || viewName === 'sm-lesson' || viewName === 'sm-exam') {
+    return 'mecanica-estadistica'
+  }
   if (GLOBAL_VIEW_NAMES.has(viewName)) return null
   return 'mecanica-cuantica'
 }

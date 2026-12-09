@@ -23,8 +23,9 @@ export type View =
   | { name: 'tarea6-problem'; problemId: string }
   | { name: 'ch5-topics' }
   | { name: 'ch5-topic'; topicId: string }
-  | { name: 'sm-topics' }
-  | { name: 'sm-topic'; topicId: string }
+  | { name: 'sm-course' }
+  | { name: 'sm-lesson'; lessonId: string }
+  | { name: 'sm-exam' }
   | { name: 'tise' }
   | { name: 'exam-prep' }
   | { name: 'concept-graph' }
@@ -80,7 +81,7 @@ export const useUI = create<UIState>()(
             getItem: () => null,
             setItem: () => undefined,
             removeItem: () => undefined,
-          } as Storage
+          } as unknown as Storage
         }
         return window.localStorage
       }),

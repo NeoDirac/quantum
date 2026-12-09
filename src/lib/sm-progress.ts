@@ -1,10 +1,11 @@
 'use client'
 
-// Progreso del estudiante sobre las notas de Física Estadística (persistente
-// en localStorage). Por nota: pasos de la derivación guiada revelados
-// (derivationSteps), pistas reveladas (hintsUsed), pasos de aplicación
-// revelados por pista (appSteps: { [índicePista]: pasos }), preguntas de
-// examen marcadas (questionsDone) y si se marcó como dominada (mastered).
+// Progreso del estudiante sobre las clases de Física Estadística
+// (persistente en localStorage). Por clase: pasos de la derivación guiada
+// revelados (derivationSteps), pistas reveladas (hintsUsed), pasos de
+// aplicación revelados por pista (appSteps: { [índicePista]: pasos }),
+// preguntas de examen marcadas (questionsDone), ejercicios con la solución
+// revelada (exercisesDone) y si se marcó como dominada (mastered).
 // Mismo esquema que ch5-progress (clave propia, sin interferencias).
 
 import { useCallback, useSyncExternalStore } from 'react'
@@ -17,6 +18,8 @@ export interface SmProgressEntry {
   /** Pasos de aplicación revelados, indexados por pista: { [índicePista]: pasos } */
   appSteps?: Record<number, number>
   questionsDone?: string[]
+  /** Ejercicios cuya solución ya fue revelada: [exerciseId] */
+  exercisesDone?: string[]
   mastered?: boolean
   lastStudiedAt?: number
 }
@@ -42,6 +45,10 @@ function sanitizeQuestions(raw: unknown): string[] | undefined {
   return out.length > 0 ? out : undefined
 }
 
+function sanitizeExercises(raw: unknown): string[] | undefined {
+  return sanitizeQuestions(raw)
+}
+
 let cache: ProgressMap | null = null
 const listeners = new Set<() => void>()
 
@@ -63,6 +70,7 @@ function read(): ProgressMap {
             hintsUsed: Number.isFinite(v.hintsUsed) ? v.hintsUsed : 0,
             appSteps: sanitizeAppSteps(v.appSteps),
             questionsDone: sanitizeQuestions(v.questionsDone),
+            exercisesDone: sanitizeExercises(v.exercisesDone),
             mastered: !!v.mastered,
             lastStudiedAt: v.lastStudiedAt,
           }
@@ -134,6 +142,17 @@ export function useSmProgress() {
     write({ ...current, [topicId]: { ...prev, questionsDone: arr.length > 0 ? arr : undefined, lastStudiedAt: Date.now() } })
   }, [])
 
+  /** Ejercicios con solución revelada: mismo patrón que toggleQuestion. */
+  const toggleExercise = useCallback((topicId: string, exerciseId: string) => {
+    const current = read()
+    const prev = current[topicId] ?? EMPTY_ENTRY
+    const done = new Set(prev.exercisesDone ?? [])
+    if (done.has(exerciseId)) done.delete(exerciseId)
+    else done.add(exerciseId)
+    const arr = Array.from(done)
+    write({ ...current, [topicId]: { ...prev, exercisesDone: arr.length > 0 ? arr : undefined, lastStudiedAt: Date.now() } })
+  }, [])
+
   const toggleMastered = useCallback((topicId: string) => {
     const current = read()
     const prev = current[topicId] ?? EMPTY_ENTRY
@@ -149,5 +168,5 @@ export function useSmProgress() {
     e && (e.derivationSteps > 0 || e.hintsUsed > 0 || (e.questionsDone?.length ?? 0) > 0)
   ).length
 
-  return { progress, setDerivationSteps, setHintsUsed, setAppSteps, toggleQuestion, toggleMastered, clearAll, masteredCount, startedCount }
+  return { progress, setDerivationSteps, setHintsUsed, setAppSteps, toggleQuestion, toggleExercise, toggleMastered, clearAll, masteredCount, startedCount }
 }

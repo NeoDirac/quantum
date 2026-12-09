@@ -29,41 +29,14 @@ import {
 // ─────────────────────────────────────────────────────────────────────────────
 // Renderer: markdown ligero + LaTeX ($...$ inline, $$...$$ display)
 // ─────────────────────────────────────────────────────────────────────────────
+// La versión base de BookMarkdown (sin referencias cruzadas) vive ahora en
+// book-markdown.tsx y se re-exporta aquí para no romper a los importadores
+// históricos. La variante con enlaces a referencias del libro (linkRefs) y sus
+// helpers de menciones siguen en ESTE archivo.
 
-function renderInline(text: string, keyPrefix: string) {
-  // Split by inline math $...$ while respecting **bold** and *italic*
-  const parts: React.ReactNode[] = []
-  const regex = /\$([^$]+)\$/g
-  let last = 0
-  let m: RegExpExecArray | null
-  let idx = 0
-  while ((m = regex.exec(text)) !== null) {
-    if (m.index > last) parts.push(...renderEmphasis(text.slice(last, m.index), `${keyPrefix}-t${idx}`))
-    parts.push(<InlineMath key={`${keyPrefix}-m${idx}`} math={m[1]} />)
-    last = m.index + m[0].length
-    idx++
-  }
-  if (last < text.length) parts.push(...renderEmphasis(text.slice(last), `${keyPrefix}-t${idx}`))
-  return parts
-}
+import { renderInline, renderEmphasis } from './book-markdown'
 
-function renderEmphasis(text: string, keyPrefix: string): React.ReactNode[] {
-  const parts: React.ReactNode[] = []
-  const regex = /(\*\*[^*]+\*\*|\*[^*]+\*)/g
-  let last = 0
-  let m: RegExpExecArray | null
-  let idx = 0
-  while ((m = regex.exec(text)) !== null) {
-    if (m.index > last) parts.push(text.slice(last, m.index))
-    const token = m[0]
-    if (token.startsWith('**')) parts.push(<strong key={`${keyPrefix}-b${idx}`}>{token.slice(2, -2)}</strong>)
-    else parts.push(<em key={`${keyPrefix}-i${idx}`}>{token.slice(1, -1)}</em>)
-    last = m.index + m[0].length
-    idx++
-  }
-  if (last < text.length) parts.push(text.slice(last))
-  return parts
-}
+export { BookMarkdown } from './book-markdown'
 
 const PART_RE = /^\(([a-z])\)\s*/
 
@@ -116,7 +89,8 @@ function renderInlineWithRefs(text: string, keyPrefix: string, targets: Set<stri
   return parts
 }
 
-export function BookMarkdown({ text, className, linkRefs }: { text: string; className?: string; linkRefs?: Set<string> }) {
+// Como BookMarkdown, pero además enlaza las menciones de referencias del libro.
+function BookMarkdownRefs({ text, className, linkRefs }: { text: string; className?: string; linkRefs?: Set<string> }) {
   const lines = text.split('\n')
   const inline = linkRefs
     ? (s: string, kp: string) => renderInlineWithRefs(s, kp, linkRefs)
@@ -734,7 +708,7 @@ export function BookProblemDetail({ problemId }: { problemId: string }) {
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.15 }}
             >
-              <BookMarkdown text={lang === 'en' ? p.statementEn : p.statementEs} linkRefs={refTargets} />
+              <BookMarkdownRefs text={lang === 'en' ? p.statementEn : p.statementEs} linkRefs={refTargets} />
             </motion.div>
           </AnimatePresence>
 
@@ -742,7 +716,7 @@ export function BookProblemDetail({ problemId }: { problemId: string }) {
             <div className="mt-2 space-y-1.5 border-t border-border/60 pt-3">
               {p.footnotes.map((fn, i) => (
                 <p key={i} className="text-xs leading-5 text-muted-foreground">
-                  <sup className="mr-1 font-semibold">{i + 1}</sup><BookMarkdown text={fn} className="inline text-xs leading-5" linkRefs={refTargets} />
+                  <sup className="mr-1 font-semibold">{i + 1}</sup><BookMarkdownRefs text={fn} className="inline text-xs leading-5" linkRefs={refTargets} />
                 </p>
               ))}
             </div>
@@ -985,7 +959,7 @@ function HintApplication({ problemId, hintIndex, app, meta, refTargets }: {
               </div>
               <div className="min-w-0 flex-1 rounded-md border border-border/60 bg-card p-2.5 transition-colors hover:border-foreground/20">
                 <div className="mb-1 text-[12px] font-semibold leading-4">{s.title}</div>
-                <BookMarkdown text={s.text} className="text-[13px] leading-6" linkRefs={refTargets} />
+                <BookMarkdownRefs text={s.text} className="text-[13px] leading-6" linkRefs={refTargets} />
               </div>
             </motion.li>
           ))}
@@ -1089,7 +1063,7 @@ function HintsSection({ problem, entry }: { problem: BookProblem; entry: Problem
                       </span>
                     )}
                   </div>
-                  <BookMarkdown text={h.text} linkRefs={refTargets} />
+                  <BookMarkdownRefs text={h.text} linkRefs={refTargets} />
                   {h.application && (
                     <HintApplication problemId={problem.id} hintIndex={i} app={h.application} meta={meta} refTargets={refTargets} />
                   )}
@@ -1225,11 +1199,11 @@ function CompareFinalAnswer({ problem, entry }: { problem: BookProblem; entry: P
             <div className="mb-2 text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
               Respuesta final · Griffiths (solucionario oficial)
             </div>
-            <BookMarkdown text={fa.answer} linkRefs={refTargets} />
+            <BookMarkdownRefs text={fa.answer} linkRefs={refTargets} />
             {fa.note && (
               <div className="mt-2 space-y-1.5 border-t border-emerald-200/60 pt-2 text-xs leading-5 text-muted-foreground dark:border-emerald-800/50">
                 <span className="font-semibold">Nota:</span>
-                <BookMarkdown text={fa.note} className="text-xs leading-5" linkRefs={refTargets} />
+                <BookMarkdownRefs text={fa.note} className="text-xs leading-5" linkRefs={refTargets} />
               </div>
             )}
           </div>

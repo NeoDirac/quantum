@@ -9,11 +9,12 @@ import { EXERCISES_PHASE8 } from './exercises-phase8'
 import { EXERCISES_PHASE9 } from './exercises-phase9'
 import { EXERCISES_PHASE10 } from './exercises-phase10'
 
-// Ejercicios originales para el Capítulo 2, organizados por sección.
+// Ejercicios originales (Fase 1) para el Capítulo 2, organizados por sección.
 // Las preguntas, pistas y soluciones están escritas para esta plataforma;
 // ejercitan los mismos conceptos físicos que el material de Griffiths.
-
-export const EXERCISES: Exercise[] = [
+// Solo alimentan ALL_EXERCISES; el alias público EXERCISES (línea de abajo)
+// entrega el conjunto completo — así ningún consumidor pierde fases.
+const PHASE1_EXERCISES: Exercise[] = [
   // ===================== SECTION 2.1 =====================
   {
     id: 'ex-2-1a',
@@ -688,7 +689,7 @@ export const EXERCISES: Exercise[] = [
 ]
 
 // Combined exports (original Phase 1 + Phase 2-10 expansion)
-export const ALL_EXERCISES: Exercise[] = [...EXERCISES, ...EXERCISES_PHASE2, ...EXERCISES_PHASE3, ...EXERCISES_PHASE4, ...EXERCISES_PHASE5, ...EXERCISES_PHASE6, ...EXERCISES_PHASE7, ...EXERCISES_PHASE8, ...EXERCISES_PHASE9, ...EXERCISES_PHASE10]
+export const ALL_EXERCISES: Exercise[] = [...PHASE1_EXERCISES, ...EXERCISES_PHASE2, ...EXERCISES_PHASE3, ...EXERCISES_PHASE4, ...EXERCISES_PHASE5, ...EXERCISES_PHASE6, ...EXERCISES_PHASE7, ...EXERCISES_PHASE8, ...EXERCISES_PHASE9, ...EXERCISES_PHASE10]
 // Backwards-compatible alias: components importing { EXERCISES } get the full set.
 export { ALL_EXERCISES as EXERCISES }
 

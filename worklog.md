@@ -936,3 +936,74 @@ Stage Summary:
 - Add a "concept difficulty" rating (student-rated) for personalized ordering.
 - Consider adding collaborative features (shared bookmarks) — would need auth.
 - Add export of progress dashboard data (CSV/JSON for external analysis).
+
+---
+Task ID: FASE3-W1..W5
+Agent: main (Z.ai Code) — agentes Física Estadística
+Task: FASE 3 — Física Estadística web completa (curso de 26 clases + simulador de examen final)
+Fecha: 2026-12-09
+
+Work Log:
+- Levantada la arquitectura sm-lessons: types.ts (ficha base + enriquecimiento), units.ts
+  (3 unidades con la numeración original del profesor), notes/ + enrich/ (26 clases), lector de
+  clase (sm-lesson.tsx) con clase dorada de referencia (Nota 13) y navegación por stepper.
+- Migración sin pérdida del Lote 1 (lote1-a/b/c) a la nueva arquitectura.
+- Contenido completo de las 26 clases (notas 18p-32): ficha base + enriquecimiento con
+  objetivos / ideas clave / ejemplos desarrollados / ejercicios con pistas y soluciones /
+  síntesis, manteniendo títulos verbatim del profesor y procedencia por elemento.
+- Banco del simulador de examen final: 4 simulacros completos con solucionario de 7 bloques
+  (qué se pide, conocimientos, abordaje, desarrollo, justificación, resultado,
+  interpretación física).
+- Simulador de examen (sm-exam.tsx): selector de simulacro, temporizador configurable,
+  autocalificación guiada por pregunta, pantalla de review con soluciones revelables,
+  historial e intentos persistentes (sm-exam-progress, localStorage con hidratación segura).
+- Buscador SM (búsqueda global de clases).
+- Deuda técnica MQ reparada (apiPost en bookmarks, branches faltantes en decision-tree,
+  export duplicado en exercises, cast en store, exclusión de examples/ en tsconfig) y
+  verificación de tipos del build ACTIVADA (se eliminó ignoreBuildErrors).
+
+QA (W4-W5):
+- Auditoría de fidelidad de 6 clases representativas (15, 18, 24, 26, 30, 32) contra
+  statistical-knowledge/: títulos verbatim, ecuaciones recalculadas, procedencia y
+  ejercicios re-derivados numéricamente; correcciones puntuales (título Debye, etiquetas
+  de procedencia ex32, dato numérico ej18-3).
+- Validación KaTeX integral: 26 clases + 4 simulacros revisados y corregidos (25 archivos).
+- 165/165 enlaces internos del simulador verificados.
+
+Commits:
+- c04b595 arquitectura sm-lessons (curso + lector de clase) + tipos del simulador
+- 19079a5 contenido completo de las 26 clases
+- 4e58634 banco del simulador (4 simulacros con solucionario)
+- 33f2c41 simulador + registro de enriquecimientos + cableado de navegación
+- 8c422e6 deuda MQ + verificación de tipos activada
+- 5d9708e QA de contenido (KaTeX integral, auditoría de fidelidad, correcciones puntuales)
+
+Verification:
+- tsc: 0 errores · eslint: 0 errores/0 avisos · bun run build: EXITOSO (exit 0, verificación
+  de tipos activa, 12/12 páginas estáticas).
+- Recorrido agent-browser (golden path): dashboard → curso SM (26 clases, sin badges
+  "en incorporación") → Nota 13 y clase nueva (Nota 30) con KaTeX renderizando → simulador
+  completo (instrucciones → responder → P2 → entregar → review con 7 bloques → historial) →
+  MQ intacta (concepto + simulacro escrito v1) → móvil 390px sin overflow → consola: 0 errores.
+- Footer pegado al fondo en página corta y empujado naturalmente en página larga.
+
+Stage Summary:
+- FASE 3 completa. QuantumNeo ahora incluye: curso web de Física Estadística de 26 clases
+  (3 unidades) con numeración original del profesor, buscador SM y Simulador de Examen Final
+  con 4 simulacros, temporizador, autocalificación guiada e historial persistente. La
+  plataforma de Mecánica Cuántica queda intacta salvo 5 correcciones de deuda técnica.
+
+## Current project status (assessment)
+- Estable y completo para la Fase 3. El stack no cambió (Next.js 16 + TS + Prisma/SQLite +
+  Tailwind/shadcn). El historial del simulador persiste en localStorage (qm-sm-exam-v1),
+  sin cambios de esquema (db:push verificado: already in sync).
+
+## Current goals / completed modifications / verification results
+- DONE: curso SM completo (26 clases), simulador de examen final (4 simulacros), buscador SM,
+  deuda MQ reparada, build con verificación de tipos activa y verificado.
+
+## Unresolved issues or risks, and priority recommendations for next phase
+- El sandbox no puede hacer push: entrega vía zip (quantum-web-fase3.zip) + LEEME-WEB-FASE3.md
+  con instrucciones PowerShell para el usuario.
+- Casos límite documentados sin fix (defendibles, ver agent-ctx/FASE3-W4-QA.md): atribución
+  ej18-2 y ex26-2; hueco consciente del N! en la clase 15 marcado como paradoja pendiente.

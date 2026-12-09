@@ -127,6 +127,7 @@ export const DECISION_TREE: DecisionNode[] = [
     why: [
       { kind: 'p', text: 'Necesitas teoría de perturbaciones dependiente del tiempo (cap. 9) o, para V arbitrario, métodos numéricos. Aquí no se separa en estados estacionarios.' },
     ],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Aplica teoría de perturbaciones dependiente del tiempo o métodos numéricos (cap. 9 y 10).' }],
       why: [{ kind: 'p', text: 'La separación de variables requiere V independiente del tiempo.' }],
@@ -138,6 +139,7 @@ export const DECISION_TREE: DecisionNode[] = [
     why: [
       { kind: 'p', text: 'Cuando V varía suavemente y no es uno de los casos resolubles exactamente, la aproximación WKB (semiclásica) da ψ y los niveles aproximados.' },
     ],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Aplica WKB con las fórmulas de conexión (capítulo 8).' }],
       why: [{ kind: 'p', text: 'No existe solución analítica cerrada para V arbitrario.' }],
@@ -147,6 +149,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-expectations',
     question: 'Valores esperados en el oscilador',
     why: [{ kind: 'p', text: 'Usa x = √(ℏ/2mω)(a + a†) y p = i√(mωℏ/2)(a† − a), y las reglas a|n⟩ = √n|n−1⟩, a†|n⟩ = √(n+1)|n+1⟩.' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Escribe x y p en términos de a, a† y aplica las reglas de ascenso/descenso. La mayor parte de los términos se anulan por ortonormalidad.' }],
       why: [{ kind: 'p', text: 'El método algebraico evita integrales explícitas con Hermite.' }],
@@ -156,6 +159,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-integrate',
     question: 'Probabilidad en una región',
     why: [{ kind: 'p', text: 'Integra |ψ_n|² en la región. Para el oscilador, usa los polinomios de Hermite y, si es necesario, relaciones de recurrencia.' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Calcula ∫|ψ_n|²dx en los límites pedidos.' }],
       why: [{ kind: 'p', text: 'La probabilidad de encontrar la partícula en [x₁, x₂] es la integral de la densidad.' }],
@@ -165,6 +169,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-evolution',
     question: 'Evolución temporal',
     why: [{ kind: 'p', text: 'Expande Ψ(x,0) en {ψ_n}, halla c_n por proyección, y suma con las fases e^{-iE_n t/ℏ}.' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Ψ(x,t) = Σ c_n ψ_n(x) e^{-iE_n t/ℏ}, con c_n = ∫ψ_n* Ψ(x,0) dx.' }],
       why: [{ kind: 'p', text: 'Cada modo estacionario gira a su frecuencia; la superposición evoluciona por interferencia.' }],
@@ -174,6 +179,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-infinite',
     question: 'Pozo infinito: ψ=0 en las paredes',
     why: [{ kind: 'p', text: 'Imponer ψ(0)=ψ(a)=0 sobre ψ = A sin(kx) + B cos(kx) fuerza B=0 y k·a=nπ, de donde E_n = n²π²ℏ²/(2ma²).' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Impon ψ=0 en las paredes; obtén k_n y E_n; normaliza.' }],
       why: [{ kind: 'p', text: 'V = ∞ fuera ⟹ ψ se anula en la frontera; eso cuantiza k y, con él, E.' }],
@@ -183,6 +189,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-finite',
     question: 'Pozo finito: continuidad en las paredes',
     why: [{ kind: 'p', text: 'Dentro: senos/cosenos. Fuera: exponenciales que decaen. Empareja ψ y ψ\' en x=±a; usa paridad para separar casos par/impar; resuelve la trascendental.' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Escribe ψ en cada región, aplica paridad, empata ψ y ψ\' en ±a, resuelve κ = l·tan(la) (par) o κ = -l·cot(la) (impar) con l²+κ² = 2mV₀/ℏ².' }],
       why: [{ kind: 'p', text: 'V finito exige continuidad de ψ y de ψ\'; la condición de empate sobredetermina y solo se satisface para energías discretas.' }],
@@ -192,6 +199,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-delta-bound',
     question: 'Pozo delta ligado',
     why: [{ kind: 'p', text: 'ψ = √κ·e^{-κ|x|}; el salto de derivada da κ = mα/ℏ² y E = -mα²/(2ℏ²). Un solo ligado.' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Escribe ψ exponencial simétrica, aplica continuidad + salto de derivada en x=0.' }],
       why: [{ kind: 'p', text: 'El delta es singular: la derivada salta, pero ψ es continua. Una sola condición de empate basta.' }],
@@ -201,6 +209,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-step',
     question: 'Escalón de potencial',
     why: [{ kind: 'p', text: 'Una sola frontera en x=0: izquierda V=0, derecha V=V₀. Para E>V₀ hay transmisión (con k\' ≠ k); para E<V₀ hay reflexión total con penetración (túnel parcial).' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Empareja ψ y ψ\' en x=0; calcula R y T comparando corrientes.' }],
       why: [{ kind: 'p', text: 'Es el problema de dispersión más simple con cambio de k entre regiones.' }],
@@ -210,6 +219,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-barrier',
     question: 'Barrera rectangular',
     why: [{ kind: 'p', text: 'Tres regiones: izquierda (incidente+reflejada), centro (exponencial o seno según E vs V₀), derecha (transmitida). Para E<V₀ hay efecto túnel con T ∝ e^{-2κ·ancho}.' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Escribe ψ en las 3 regiones, empata ψ y ψ\' en las dos fronteras, despeja T.' }],
       why: [{ kind: 'p', text: 'La barrera finita siempre admite transmisión parcial: la onda penetra y sale al otro lado.' }],
@@ -219,6 +229,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-well-scattering',
     question: 'Pozo finito en dispersión (E > V₀)',
     why: [{ kind: 'p', text: 'Mismo pozo que en ligado, pero ahora E > V₀: fuera y dentro son oscilatorias con k distintos. Hay resonancias (T=1) a energías especiales.' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Empareja ψ y ψ\' en ±a con ondas oscilatorias; calcula R y T.' }],
       why: [{ kind: 'p', text: 'El mismo pozo puede ligar (E<V₀) o dispersar (E>V₀): el régimen lo decide E relativo a V₀.' }],
@@ -228,6 +239,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-delta-scattering',
     question: 'Dispersión delta',
     why: [{ kind: 'p', text: 'Mismo k a ambos lados (V=0 fuera del punto). Empareja ψ continua y derivada con salto en x=0; despeja B y C en términos de A.' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'ψ(0) continua; ψ\'(0⁺) − ψ\'(0⁻) = (2mα/ℏ²)ψ(0). T = 1/[1 + (mα/ℏ²k)²].' }],
       why: [{ kind: 'p', text: 'Una sola frontera puntual: la condición de salto resume todo el efecto del potencial.' }],
@@ -237,6 +249,7 @@ export const DECISION_TREE: DecisionNode[] = [
     id: 'terminal-s-matrix',
     question: 'Marco S-matrix',
     why: [{ kind: 'p', text: 'Encapsula dispersión genérica: ondas salientes = S · ondas entrantes. Útil para combinar obstáculos o aplicar simetrías.' }],
+    branches: [],
     terminal: {
       action: [{ kind: 'p', text: 'Construye S 2×2; aplica unitariedad (S†S=I) y simetría (si V es par).' }],
       why: [{ kind: 'p', text: 'Resume toda la respuesta de dispersión en una matriz; sus propiedades dan relaciones R+T=1 y otras.' }],

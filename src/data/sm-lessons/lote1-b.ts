@@ -17,9 +17,9 @@
 // (order 6). La numeración y los títulos originales del profesor se conservan
 // SIEMPRE; el cuerpo didáctico es texto original de la plataforma.
 
-import type { SmTopic } from './types'
+import type { SmLesson } from './types'
 
-export const PART_B_TOPICS: SmTopic[] = [
+export const LESSON_L1_B: SmLesson[] = [
   // ════════════════════════════════════════════════════════════════════════
   // NOTA 14 — SOME STATISTICAL CONCEPTS
   // ════════════════════════════════════════════════════════════════════════
@@ -39,10 +39,10 @@ export const PART_B_TOPICS: SmTopic[] = [
     setup: [
       'El sistema ancla de la nota: cuatro partículas $a,b,c,d$ que pueden ocupar dos niveles $\\varepsilon_1$ y $\\varepsilon_2$ — la tabla completa (págs. 1–2) enumera los **16 microestados** (A…P) y los agrupa en **5 macroestados** (I–V), con $2^4=16$ como conteo de control. «The particles are assumed to be physically identical».',
       'La definición clave: para especificar un MACROESTADO basta indicar **cuántas partículas hay en cada estado disponible** — la **distribución** $\\{n_1,n_2,\\ldots,n_r\\}$ («a distribution function that specifies how the particles are distributed over the available states», pág. 2).',
-      'El conteo central (ec. (1), recuadrada, pág. 3) — cuántas formas hay de repartir $N$ bolas en $r$ cajas con $n_1$ en la primera…: $$\\Omega=\\frac{N!}{n_1!\\,n_2!\\cdots n_r!}$$',
-      'La probabilidad del macroestado $J$ (ec. (2), pág. 4), bajo la hipótesis de equiprobabilidad de los microestados (el postulado heredado de la Nota 13): $$P_J=\\frac{\\Omega_J}{r^N}=\\frac{N!}{\\prod_{i=1}^r n_i!}\\cdot\\frac1{r^N}$$',
-      'La hipótesis de Boltzmann (recuadrada, pág. 5): $$S=k\\ln\\Omega$$ con la aproximación de Stirling para los factoriales grandes: $\\ln x!\\approx x\\ln x-x$ (control del profesor: $\\ln100!\\approx364$ frente a $100\\ln100-100=361$).',
-      'Sistema aislado: $N=\\text{ct}$, $U=\\text{ct}$, con $U=\\sum_{i=1}^r n_i\\varepsilon_i$; toda redistribución debe cumplir $$dN=\\sum_i dn_i=0\\qquad dU=\\sum_i\\varepsilon_i\\,dn_i=0$$ — las DOS restricciones de la maximización.',
+      'El conteo central (ec. (1), recuadrada, pág. 3) — cuántas formas hay de repartir $N$ bolas en $r$ cajas con $n_1$ en la primera…: \n$$\\Omega=\\frac{N!}{n_1!\\,n_2!\\cdots n_r!}$$',
+      'La probabilidad del macroestado $J$ (ec. (2), pág. 4), bajo la hipótesis de equiprobabilidad de los microestados (el postulado heredado de la Nota 13): \n$$P_J=\\frac{\\Omega_J}{r^N}=\\frac{N!}{\\prod_{i=1}^r n_i!}\\cdot\\frac1{r^N}$$',
+      'La hipótesis de Boltzmann (recuadrada, pág. 5): \n$$S=k\\ln\\Omega$$\n con la aproximación de Stirling para los factoriales grandes: $\\ln x!\\approx x\\ln x-x$ (control del profesor: $\\ln100!\\approx364$ frente a $100\\ln100-100=361$).',
+      'Sistema aislado: $N=\\text{ct}$, $U=\\text{ct}$, con $U=\\sum_{i=1}^r n_i\\varepsilon_i$; toda redistribución debe cumplir \n$$dN=\\sum_i dn_i=0\\qquad dU=\\sum_i\\varepsilon_i\\,dn_i=0$$\n — las DOS restricciones de la maximización.',
     ],
     derivation: {
       intro:
@@ -238,12 +238,12 @@ export const PART_B_TOPICS: SmTopic[] = [
     vignette:
       'Es la **nota-herramienta** del bloque 14 (paralela a la 13pp para la 13): el aparato de probabilidad que los ensembles y las fluctuaciones van a necesitar, con referencias explícitas del profesor — **McQuarrie, cap. 1** y **Reif, cap. 1** para el paseo aleatorio. Abre reutilizando la tabla 4×2 de la Nota 14 con $\\varepsilon_1=1$, $\\varepsilon_2=2$, y calcula la energía media $\\overline{\\mathcal E}_T=6.0$ con aritmética decimal visible (pág. 2). Después desarrolla el arsenal: momentos y varianza ($\\sigma^2=\\overline{u^2}-\\bar u^2$), la **Poisson** (con sus fotones de láser), la **Gaussiana** con la campana dibujada y sus bandas 68.3–95.4–99.7 (pág. 5), y el binomio-multinomio con la suma restringida $\\sum^*$.\n\nEl corazón físico es el **paseo aleatorio** (págs. 7–14): su distribución $W_N(n_1)$ y $P_N(m)$ (recuadradas), sus promedios con el **truco de derivar** respecto a $p$ ($\\bar n_1=pN$, recuadrado) y su varianza $\\sigma^2=Npq$ — de donde sale el resultado conceptual de la nota: **la anchura relativa cae como $1/\\sqrt N$**. Ese $1/\\sqrt N$ es la matemática que faltaba tras el «pico agudo» de la Nota 14 (pág. 5): con $10^{23}$ pasos la anchura relativa es $\\sim10^{-11}$ — por eso el macroestado máximo domina. Y cuando $N$ crece, el paseo se vuelve **Gaussiano** (pág. 14): la campana universal que reaparecerá en la distribución de Maxwell.',
     setup: [
-      'El promedio (pág. 1): variables discretas $u_1\\ldots u_M$ con probabilidades $p(u_j)$: $$\\bar u=\\frac{\\sum_j u_j\\,p(u_j)}{\\sum_j p(u_j)}\\;\\;\\text{(si }\\sum_j p(u_j)=1:\\ \\bar u=\\sum_j u_jp(u_j)\\text{)}$$ y para cualquier función: $\\overline{f(u)}=\\sum_j f(u_j)\\,p(u_j)$ — con $f(u_j)=u_j^m$, los **momentos**.',
+      'El promedio (pág. 1): variables discretas $u_1\\ldots u_M$ con probabilidades $p(u_j)$: \n$$\\bar u=\\frac{\\sum_j u_j\\,p(u_j)}{\\sum_j p(u_j)}\\;\\;\\text{(si }\\sum_j p(u_j)=1:\\ \\bar u=\\sum_j u_jp(u_j)\\text{)}$$\n y para cualquier función: $\\overline{f(u)}=\\sum_j f(u_j)\\,p(u_j)$ — con $f(u_j)=u_j^m$, los **momentos**.',
       'El ejemplo continuado de la Nota 14: la tabla 4×2 con $\\varepsilon_1=1$, $\\varepsilon_2=2$ — energías totales $E_T=4,5,6,7,8$ con probabilidades $\\frac1{16},\\frac4{16},\\frac6{16},\\frac4{16},\\frac1{16}$.',
-      'La varianza (pág. 3): $$\\overline{(u-\\bar u)^2}=\\sum_j(u_j-\\bar u)^2P(u_j)=\\overline{u^2}-\\bar u^2\\qquad\\sigma=\\sqrt{\\overline{u^2}-\\bar u^2}$$',
-      'La distribución de Poisson (págs. 3–4): $$p(m)=\\frac{a^me^{-a}}{m!}$$ — discreta ($m=0,1,2,\\ldots$); el uso físico del profesor: los fotones de un láser que impactan un detector en un intervalo de tiempo dado.',
-      'La distribución Gaussiana (págs. 4–5): $$p(x)=\\frac1{(2\\pi\\sigma^2)^{1/2}}e^{-\\frac{(x-\\bar x)^2}{2\\sigma^2}}\\qquad-\\infty\\le x\\le\\infty$$ con las bandas empíricas dibujadas: 68.3% en $\\pm\\sigma$, 95.4% en $\\pm2\\sigma$, 99.7% en $\\pm3\\sigma$.',
-      'El binomio y el multinomio (págs. 6–7): $$(x+y)^N=\\sum_{N_1=0}^N\\frac{N!}{N_1!(N-N_1)!}\\,x^{N_1}y^{N_2}\\qquad(N_2=N-N_1)$$ el asterisco $\\sum^*$ marca la suma RESTRINGIDA; el coeficiente multinomial ES el $\\Omega$ de la Nota 14.',
+      'La varianza (pág. 3): \n$$\\overline{(u-\\bar u)^2}=\\sum_j(u_j-\\bar u)^2P(u_j)=\\overline{u^2}-\\bar u^2\\qquad\\sigma=\\sqrt{\\overline{u^2}-\\bar u^2}$$',
+      'La distribución de Poisson (págs. 3–4): \n$$p(m)=\\frac{a^me^{-a}}{m!}$$\n — discreta ($m=0,1,2,\\ldots$); el uso físico del profesor: los fotones de un láser que impactan un detector en un intervalo de tiempo dado.',
+      'La distribución Gaussiana (págs. 4–5): \n$$p(x)=\\frac1{(2\\pi\\sigma^2)^{1/2}}e^{-\\frac{(x-\\bar x)^2}{2\\sigma^2}}\\qquad-\\infty\\le x\\le\\infty$$\n con las bandas empíricas dibujadas: 68.3% en $\\pm\\sigma$, 95.4% en $\\pm2\\sigma$, 99.7% en $\\pm3\\sigma$.',
+      'El binomio y el multinomio (págs. 6–7): \n$$(x+y)^N=\\sum_{N_1=0}^N\\frac{N!}{N_1!(N-N_1)!}\\,x^{N_1}y^{N_2}\\qquad(N_2=N-N_1)$$\n el asterisco $\\sum^*$ marca la suma RESTRINGIDA; el coeficiente multinomial ES el $\\Omega$ de la Nota 14.',
       'El paseo aleatorio (págs. 7–10, «Reif ch. 1»): desplazamientos sucesivos de longitud $\\ell$, derecha con probabilidad $p$ e izquierda con $q$, **$p+q=1$ (recuadrado)**; la posición es $x=m\\ell$ con $m=n_1-n_2=2n_1-N$ y $-N\\le m\\le N$.',
     ],
     derivation: {
@@ -451,12 +451,12 @@ export const PART_B_TOPICS: SmTopic[] = [
     vignette:
       'Es la **culminación del bloque 13–15** (clase del 26-3-2025) y la «prueba de fuego» de toda la cadena: la primera **entropía calculada desde los microestados**. El profesor re-deriva comprimida la maquinaria entera (Cavalieri y la capa delgada, la N-esfera, la función $\\Gamma$ — págs. 1–5, su patrón de «recap antes del clímax») y la aplica al gas ideal: las posiciones se integran a $V^N$, los momentos llenan la **esfera de $3N$ dimensiones** de radio $\\sqrt{2mE}$, y de $\\Omega=\\frac1{\\sigma_0}\\frac{\\partial W}{\\partial E}$ (recuadrado, págs. 5–6) sale — con $S=k\\ln\\Omega$ y Stirling — la **fórmula final recuadrada** de la pág. 6.\n\nEl resultado tiene la estructura de **Sackur–Tetrode** — pero **sin el factor $N!$ de indistinguibilidad**: el profesor NO lo introduce en esta nota (hueco consciente que la orientación manda marcar como «paradoja pendiente», sin rellenar en falso). La continuidad es literal: la última línea de la Nota 13 — «Statistical calculation of the entropy of an ideal gas» — es exactamente el **título** de esta nota. Referencia del original: «Groiner ch. 5», casi con certeza **Greiner**, *Thermodynamics and Statistical Mechanics*, cap. 5.',
     setup: [
-      'El objeto: $\\Omega(E,V,N)$ — el número de microestados compatibles con el macroestado $(E,V,N)$, medido con la celda de fase $\\sigma_0$; la superficie de energía $\\Sigma(E,V,N)=\\int_{H=E}d\\Sigma$ con $\\Omega=\\Sigma/\\Sigma_0$, o por Cavalieri el volumen: $$\\omega(E,V,N)=\\int_{H\\le E}d^{3N}q\\,d^{3N}p$$',
+      'El objeto: $\\Omega(E,V,N)$ — el número de microestados compatibles con el macroestado $(E,V,N)$, medido con la celda de fase $\\sigma_0$; la superficie de energía $\\Sigma(E,V,N)=\\int_{H=E}d\\Sigma$ con $\\Omega=\\Sigma/\\Sigma_0$, o por Cavalieri el volumen: \n$$\\omega(E,V,N)=\\int_{H\\le E}d^{3N}q\\,d^{3N}p$$',
       'La capa delgada: $\\Delta W=W(E+\\Delta E)-W(E)=\\sigma(E)\\,\\Delta E$, es decir $\\sigma(E)=\\frac{\\partial W}{\\partial E}$ — con la analogía del profesor (pág. 2): $W(R)=\\frac43\\pi R^3$, $\\sigma(R)=4\\pi R^2$ («and depends on R»).',
-      'El resultado operativo del repaso: $$\\Omega(E,V,N)=\\frac{\\sigma(E,V,N)}{\\sigma_0}=\\frac1{\\sigma_0}\\frac{\\partial W}{\\partial E}$$',
-      'El gas ideal: $$H(q,p)=\\sum_{i=1}^N\\frac{p_i^2}{2m}=\\sum_{\\nu=1}^{3N}\\frac{p_\\nu^2}{2m}$$ — solo momentos; las posiciones se integran y dan $V^N$.',
+      'El resultado operativo del repaso: \n$$\\Omega(E,V,N)=\\frac{\\sigma(E,V,N)}{\\sigma_0}=\\frac1{\\sigma_0}\\frac{\\partial W}{\\partial E}$$',
+      'El gas ideal: \n$$H(q,p)=\\sum_{i=1}^N\\frac{p_i^2}{2m}=\\sum_{\\nu=1}^{3N}\\frac{p_\\nu^2}{2m}$$\n — solo momentos; las posiciones se integran y dan $V^N$.',
       'La esfera de momentos: la condición $H\\le E$ es $\\sum_\\nu p_\\nu^2\\le2mE$ — una esfera de $3N$ dimensiones y radio $R=\\sqrt{2mE}$.',
-      'El volumen de la N-esfera por reescalado: $$V_N(R)=R^NC_N,\\qquad C_N=\\int_{\\sum\\gamma_i^2\\le1}d\\gamma_1\\cdots d\\gamma_N$$ con el truco gaussiano y la función $\\Gamma$: $C_N=\\frac{\\pi^{N/2}}{\\frac N2\\Gamma(\\frac N2)}$.',
+      'El volumen de la N-esfera por reescalado: \n$$V_N(R)=R^NC_N,\\qquad C_N=\\int_{\\sum\\gamma_i^2\\le1}d\\gamma_1\\cdots d\\gamma_N$$\n con el truco gaussiano y la función $\\Gamma$: $C_N=\\frac{\\pi^{N/2}}{\\frac N2\\Gamma(\\frac N2)}$.',
       'Stirling, usada aquí sin demostrarla (pág. 6): $\\ln n!\\approx n\\ln n-n$ — la herramienta del logaritmo de $\\Gamma(\\frac{3N}2+1)$.',
     ],
     derivation: {

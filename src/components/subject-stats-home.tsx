@@ -6,19 +6,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import {
   Thermometer, ArrowRight, ArrowLeft, BookOpen, ListOrdered, PenLine, Repeat,
-  Star, CalendarDays, BarChart3, FileStack, Info, CheckCircle2, Hourglass, NotebookPen,
+  Star, CalendarDays, BarChart3, FileStack, Info, CheckCircle2, Hourglass, NotebookPen, Timer,
 } from 'lucide-react'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Home de la asignatura MECÁNICA ESTADÍSTICA — espacio preparado.
+// Home de la asignatura MECÁNICA ESTADÍSTICA.
 //
-// Esta vista NO contiene materia: el contenido académico llegará con los
-// apuntes del profesor Eduardo Ludeña (incorporación por lotes, conservando
-// su numeración y paginación originales). Aquí se muestra:
-//   1. La identidad y fuente de la asignatura.
-//   2. Qué contendrá el área cuando lleguen los apuntes (estructura).
-//   3. El registro de unidades (vacío: 0 registradas).
-// NADA de esto es contenido académico inventado — solo la arquitectura lista.
+// Panel de entrada de la asignatura: identidad y fuente, estado del curso
+// (26 notas del profesor Eduardo Ludeña incorporadas en 3 lotes, con su
+// numeración original), la tarjeta destacada del Simulador de Examen Final,
+// el registro de unidades y las herramientas globales. La materia vive en las
+// vistas sm-course / sm-lesson / sm-exam — aquí no se inventa contenido.
 // ─────────────────────────────────────────────────────────────────────────────
 export function SubjectStatsHome() {
   const { setView } = useUI()
@@ -72,7 +70,7 @@ export function SubjectStatsHome() {
           </h1>
           <p className="max-w-2xl text-base text-muted-foreground">
             Espacio de la asignatura de Física Estadística, basada en las clases del profesor{' '}
-            <span className="font-semibold text-foreground">Eduardo Ludeña</span>. Sus apuntes se incorporarán
+            <span className="font-semibold text-foreground">Eduardo Ludeña</span>. Sus apuntes se incorporan
             aquí por lotes, conservando la numeración y paginación originales de las notas.
           </p>
         </div>
@@ -82,21 +80,23 @@ export function SubjectStatsHome() {
       <div className="flex items-start gap-3 rounded-xl border border-amber-300/60 bg-amber-50/60 p-4 dark:border-amber-800/50 dark:bg-amber-950/20">
         <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
         <div className="text-sm">
-          <div className="font-semibold text-amber-900 dark:text-amber-200">Curso en incorporación por lotes</div>
+          <div className="font-semibold text-amber-900 dark:text-amber-200">Curso completo — 26 notas en 3 lotes</div>
           <p className="mt-0.5 text-muted-foreground">
-            <span className="font-medium text-foreground">Lote 1 incorporado</span> (Notas 13–18a: fundamentos,
-            entropía, ensembles y las tres estadísticas) · <span className="font-medium text-foreground">Lote 2 en
-            análisis</span> (Notas 18p–27: funciones de partición, cristales, cuerpo negro y gas de Fermi). El
+            <span className="font-medium text-foreground">Lote 1</span> (Notas 13–18a: del conteo de microestados a
+            las tres estadísticas) · <span className="font-medium text-foreground">Lote 2</span> (18p–27: funciones
+            de partición, cristales, cuerpo negro y gas de Fermi) · <span className="font-medium text-foreground">Lote
+            3</span> (28–32: paramagnetismo, gases cuánticos, BEC y matriz densidad). Cada clase trae objetivos,
+            ejemplos resueltos, ejercicios y síntesis; la numeración original del profesor se conserva siempre y el
             contenido no se inventa: solo lo que venga de las notas de clase.
           </p>
         </div>
       </div>
 
-      {/* Qué contendrá el área */}
+      {/* Qué hay en esta área */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <FileStack className="h-4 w-4 text-amber-600" /> Qué contendrá esta área
+            <FileStack className="h-4 w-4 text-amber-600" /> Qué hay en esta área
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -117,9 +117,36 @@ export function SubjectStatsHome() {
             })}
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            La arquitectura ya está lista para recibir cada lote: registro del documento, organización por
-            unidades, desarrollo académico y ejercicios, con control de calidad por entrega.
+            Los tres lotes ya están incorporados con su desarrollo completo, con control de calidad por entrega y
+            progreso persistido por clase.
           </p>
+        </CardContent>
+      </Card>
+
+      {/* Tarjeta destacada: el simulador del examen final */}
+      <Card className="border-amber-300/60 bg-gradient-to-r from-amber-50/70 via-card to-orange-50/40 lift-on-hover dark:border-amber-800/50 dark:from-amber-950/20 dark:to-orange-950/10">
+        <CardContent className="p-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex min-w-0 items-center gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm">
+                <Timer className="h-6 w-6" aria-hidden />
+              </div>
+              <div className="min-w-0">
+                <div className="font-semibold">Simulador de Examen Final</div>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                  4 simulacros con temporizador, solucionario en 7 bloques por literal y autocalificación guiada
+                  0–5. No predicen el examen real: replican el estilo documentado del profesor para ejercitar
+                  formato y ritmo.
+                </p>
+              </div>
+            </div>
+            <Button
+              className="shrink-0 bg-gradient-to-r from-amber-600 to-orange-600 text-white hover:from-amber-700 hover:to-orange-700"
+              onClick={() => setView({ name: 'sm-exam' })}
+            >
+              <Timer className="mr-1.5 h-3.5 w-3.5" /> Abrir el simulador
+            </Button>
+          </div>
         </CardContent>
       </Card>
 
@@ -165,9 +192,9 @@ export function SubjectStatsHome() {
                   <Button
                     size="sm"
                     className="mt-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white hover:from-amber-700 hover:to-orange-700"
-                    onClick={() => setView({ name: 'sm-topics' })}
+                    onClick={() => setView({ name: 'sm-course' })}
                   >
-                    <NotebookPen className="mr-1.5 h-3.5 w-3.5" /> Entrar a las notas del curso
+                    <NotebookPen className="mr-1.5 h-3.5 w-3.5" /> Entrar a las clases del curso
                   </Button>
                 )}
               </div>
@@ -175,8 +202,7 @@ export function SubjectStatsHome() {
           })}
           <p className="text-xs text-muted-foreground">
             Cada unidad conserva la numeración y paginación originales de las notas del profesor (Nota 13,
-            13p, 13pp…). Las notas del Lote 2 se incorporarán a esta misma lista en cuanto cierre su
-            análisis.
+            13p, 13pp… 32). Las 26 clases de los tres lotes están incorporadas al curso con su contenido completo.
           </p>
         </CardContent>
       </Card>

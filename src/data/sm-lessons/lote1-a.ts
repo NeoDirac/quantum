@@ -22,9 +22,9 @@
 // (h vs ħ del espectro, el n! de la forma compacta de Γ) se citan marcadas,
 // sin corregir el original en falso.
 
-import type { SmTopic } from './types'
+import type { SmLesson } from './types'
 
-export const PART_A_TOPICS: SmTopic[] = [
+export const LESSON_L1_A: SmLesson[] = [
   // ════════════════════════════════════════════════════════════════════════
   // NOTA 13 — MICROESTADOS Y ENTROPÍA
   // ════════════════════════════════════════════════════════════════════════

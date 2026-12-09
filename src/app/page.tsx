@@ -14,7 +14,9 @@ import { Ch4TopicsList, Ch4TopicDetail } from '@/components/ch4-topics-view'
 import { Tarea5List, Tarea5Detail } from '@/components/tarea5-view'
 import { Tarea6List, Tarea6Detail } from '@/components/tarea6-view'
 import { Ch5TopicsList, Ch5TopicDetail } from '@/components/ch5-topics-view'
-import { SmTopicsList, SmTopicDetail } from '@/components/sm-topics-view'
+import { SmCourseView } from '@/components/sm/sm-course'
+import { SmLessonView } from '@/components/sm/sm-lesson'
+import { SmExamView } from '@/components/sm/sm-exam'
 import { TiseSolverView } from '@/components/tise-solver-view'
 import { ExamPrepView } from '@/components/exam-prep-view'
 import { DecisionTreeView } from '@/components/decision-tree-view'
@@ -75,8 +77,9 @@ export default function Home() {
       case 'tarea6-problem': return <Tarea6Detail problemId={view.problemId} />
       case 'ch5-topics': return <Ch5TopicsList />
       case 'ch5-topic': return <Ch5TopicDetail topicId={view.topicId} />
-      case 'sm-topics': return <SmTopicsList />
-      case 'sm-topic': return <SmTopicDetail topicId={view.topicId} />
+      case 'sm-course': return <SmCourseView />
+      case 'sm-lesson': return <SmLessonView lessonId={view.lessonId} />
+      case 'sm-exam': return <SmExamView />
       case 'tise': return <TiseSolverView />
       case 'exam-prep': return <ExamPrepView />
       case 'decision-tree': return <DecisionTreeView />

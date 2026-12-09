@@ -13,7 +13,7 @@ import { ContinueStudyingCard } from '@/components/continue-studying-card'
 import { RecentlyViewedList } from '@/components/recently-viewed-list'
 import {
   Atom, Thermometer, ArrowRight, Sparkles, BookOpen, ListChecks, BookMarked,
-  Orbit, Boxes, Star, BarChart3, CalendarDays,
+  Orbit, Boxes, Star, BarChart3, CalendarDays, NotebookPen, Timer,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -88,13 +88,13 @@ export function Dashboard() {
 
         {/* — Mecánica Estadística — */}
         <Card className="group cursor-pointer overflow-hidden border-amber-300/40 bg-gradient-to-br from-amber-50/60 via-card to-orange-50/30 lift-on-hover hover:border-amber-400/70 dark:border-amber-800/40 dark:from-amber-950/20 dark:to-orange-950/10">
-          <button className="w-full p-6 text-left" onClick={() => setView({ name: 'subject', subjectId: stats.id })}>
+          <button className="w-full p-6 text-left" onClick={() => setView({ name: 'sm-course' })}>
             <div className="mb-4 flex items-start justify-between gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm">
                 <Thermometer className="h-6 w-6" />
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-white/70 px-2.5 py-1 text-[11px] font-medium text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
-                En preparación
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/60 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+                <BookOpen className="h-3 w-3" /> Curso activo · 26 clases
               </span>
             </div>
             <h2 className="text-xl font-bold">Mecánica Estadística</h2>
@@ -102,12 +102,12 @@ export function Dashboard() {
               {stats.description}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+              <span className="inline-flex items-center gap-1 rounded-full bg-muted/60 px-2 py-0.5"><NotebookPen className="h-3 w-3" />26 clases · 3 lotes</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-muted/60 px-2 py-0.5"><Timer className="h-3 w-3" />Simulador de examen final</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-muted/60 px-2 py-0.5">Prof. Eduardo Ludeña</span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-muted/60 px-2 py-0.5">Apuntes de clase</span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-muted/60 px-2 py-0.5">Incorporación por lotes</span>
             </div>
             <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-amber-700 dark:text-amber-300">
-              Ver el espacio preparado
+              Entrar a las clases del curso
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </div>
           </button>
