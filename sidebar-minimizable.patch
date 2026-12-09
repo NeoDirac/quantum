@@ -1,0 +1,168 @@
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index 5754e89..a18c895 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -33,7 +33,7 @@ import { ProgressDashboard } from '@/components/progress-dashboard'
+ import { getConcept } from '@/data/concepts'
+ import { ALL_CONCEPTS } from '@/data/concepts-2'
+ import { getExercise } from '@/data/exercises'
+-import { Menu, Atom, Github, BookOpen, Keyboard } from 'lucide-react'
++import { Menu, Atom, Github, BookOpen, Keyboard, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
+ import { Button } from '@/components/ui/button'
+ import { useKeyboardShortcuts, KeyboardHelpDialog } from '@/components/keyboard-shortcuts'
+ import { SearchPalette, useSearchPalette, SearchTrigger } from '@/components/search-palette'
+@@ -43,7 +43,7 @@ import { getSubject } from '@/data/subjects'
+ import { cn } from '@/lib/utils'
+ 
+ export default function Home() {
+-  const { view, setView, setSidebarOpen, sidebarOpen, activeSubject } = useUI()
++  const { view, setView, setSidebarOpen, sidebarOpen, sidebarCollapsed, setSidebarCollapsed, activeSubject } = useUI()
+   const shortcuts = useKeyboardShortcuts()
+   const search = useSearchPalette()
+   // Contexto de asignatura para la barra superior (chip junto a la marca).
+@@ -104,6 +104,19 @@ export default function Home() {
+         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setSidebarOpen(!sidebarOpen)}>
+           <Menu className="h-5 w-5" />
+         </Button>
++        {/* Minimizar / restaurar la barra lateral (solo escritorio): al minimizar,
++            el contenido queda centrado en la pantalla. Atajo de teclado: [ */}
++        <Button
++          variant="ghost"
++          size="icon"
++          className="hidden lg:inline-flex"
++          onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
++          title={sidebarCollapsed ? 'Mostrar barra lateral (tecla [)' : 'Minimizar barra lateral (tecla [)'}
++          aria-label={sidebarCollapsed ? 'Mostrar la barra lateral' : 'Minimizar la barra lateral'}
++          aria-pressed={sidebarCollapsed}
++        >
++          {sidebarCollapsed ? <PanelLeftOpen className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
++        </Button>
+         <div className="flex items-center gap-2">
+           <div className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-teal-500 to-emerald-600 text-white">
+             <Atom className="h-4 w-4" />
+diff --git a/src/components/keyboard-shortcuts.tsx b/src/components/keyboard-shortcuts.tsx
+index a896f53..18d2563 100644
+--- a/src/components/keyboard-shortcuts.tsx
++++ b/src/components/keyboard-shortcuts.tsx
+@@ -4,19 +4,20 @@ import { useEffect, useState } from 'react'
+ import { useUI } from '@/lib/store'
+ import { ALL_CONCEPTS } from '@/data/concepts-2'
+ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+-import { Keyboard, ArrowRight, ArrowLeft, Search, Home, Star, HelpCircle } from 'lucide-react'
++import { Keyboard, ArrowRight, ArrowLeft, Search, Home, Star, HelpCircle, PanelLeftClose } from 'lucide-react'
+ 
+ const SHORTCUTS = [
+   { keys: ['J', '→'], label: 'Concepto siguiente', icon: ArrowRight },
+   { keys: ['K', '←'], label: 'Concepto anterior', icon: ArrowLeft },
+   { keys: ['G'], label: 'Mapa de conceptos', icon: Search },
+   { keys: ['H'], label: 'Panel principal', icon: Home },
++  { keys: ['['], label: 'Minimizar / mostrar la barra lateral', icon: PanelLeftClose },
+   { keys: ['B'], label: 'Marcar como favorito (en conceptos)', icon: Star },
+   { keys: ['?'], label: 'Mostrar esta ayuda', icon: HelpCircle },
+ ]
+ 
+ export function useKeyboardShortcuts() {
+-  const { view, setView } = useUI()
++  const { view, setView, sidebarCollapsed, setSidebarCollapsed } = useUI()
+   const [showHelp, setShowHelp] = useState(false)
+ 
+   useEffect(() => {
+@@ -34,6 +35,13 @@ export function useKeyboardShortcuts() {
+         return
+       }
+ 
++      // Minimizar / restaurar la barra lateral (escritorio)
++      if (key === '[') {
++        e.preventDefault()
++        setSidebarCollapsed(!sidebarCollapsed)
++        return
++      }
++
+       // Concept navigation only works when viewing a concept
+       if (view.name === 'concept') {
+         const idx = ALL_CONCEPTS.findIndex(c => c.id === view.conceptId)
+@@ -64,7 +72,7 @@ export function useKeyboardShortcuts() {
+     }
+     window.addEventListener('keydown', handler)
+     return () => window.removeEventListener('keydown', handler)
+-  }, [view, setView])
++  }, [view, setView, sidebarCollapsed, setSidebarCollapsed])
+ 
+   return { showHelp, setShowHelp }
+ }
+@@ -98,7 +106,7 @@ export function KeyboardHelpDialog({ open, onOpenChange }: { open: boolean; onOp
+             )
+           })}
+           <p className="pt-2 text-xs text-muted-foreground">
+-            Los atajos de navegación funcionan al ver un concepto. No interfieren con campos de texto.
++            Los atajos J, K y B funcionan al ver un concepto. Ningún atajo interfiere con campos de texto.
+           </p>
+         </div>
+       </DialogContent>
+diff --git a/src/components/sidebar.tsx b/src/components/sidebar.tsx
+index 610beab..923b747 100644
+--- a/src/components/sidebar.tsx
++++ b/src/components/sidebar.tsx
+@@ -34,7 +34,7 @@ import { useState } from 'react'
+ // herramientas globales de la plataforma.
+ // ─────────────────────────────────────────────────────────────────────────────
+ export function Sidebar() {
+-  const { view, setView, sidebarOpen, setSidebarOpen, activeSubject } = useUI()
++  const { view, setView, sidebarOpen, setSidebarOpen, sidebarCollapsed, activeSubject } = useUI()
+   const { masteredCount: potentialsMastered } = usePotentialsProgress()
+   const { masteredCount: ch4Mastered } = useCh4Progress()
+   const { masteredCount: t5Mastered } = useTarea5Progress()
+@@ -106,8 +106,14 @@ export function Sidebar() {
+         />
+       )}
+       <aside className={cn(
+-        'fixed inset-y-0 left-0 z-40 w-72 shrink-0 border-r border-border bg-sidebar/95 backdrop-blur transition-transform duration-300 ease-out lg:static lg:translate-x-0 lg:bg-sidebar',
+-        sidebarOpen ? 'translate-x-0 shadow-xl lg:shadow-none' : '-translate-x-full'
++        'fixed inset-y-0 left-0 z-40 w-72 shrink-0 border-r border-border bg-sidebar/95 backdrop-blur transition-all duration-300 ease-out lg:static lg:translate-x-0 lg:bg-sidebar',
++        sidebarOpen ? 'translate-x-0 shadow-xl lg:shadow-none' : '-translate-x-full',
++        // Escritorio: la barra es minimizable — al contraerse su ancho cierra a 0
++        // y el contenido principal queda centrado en la pantalla. `lg:invisible`
++        // (con transition-all) la oculta solo al final del colapso, para que la
++        // animación se vea y los elementos ocultos salgan del orden de tabulación.
++        // En móvil nada cambia: la barra sigue siendo un drawer (sidebarOpen).
++        sidebarCollapsed && 'lg:w-0 lg:overflow-hidden lg:border-r-0 lg:shadow-none lg:invisible'
+       )}>
+         <div className="flex h-full flex-col">
+           {/* Marca de la plataforma → click lleva al home de la plataforma */}
+diff --git a/src/lib/store.ts b/src/lib/store.ts
+index d23afb8..07fa5e6 100644
+--- a/src/lib/store.ts
++++ b/src/lib/store.ts
+@@ -46,6 +46,10 @@ interface UIState {
+   setView: (v: View) => void
+   sidebarOpen: boolean
+   setSidebarOpen: (b: boolean) => void
++  /** Escritorio: barra lateral minimizada — el contenido de lectura queda centrado.
++   *  (En móvil no aplica: allí la barra siempre es un drawer controlado por sidebarOpen.) */
++  sidebarCollapsed: boolean
++  setSidebarCollapsed: (b: boolean) => void
+   /** Asignatura activa: drivea el sidebar y el chip de contexto de la barra superior. */
+   activeSubject: SubjectId
+   // student identity (persisted)
+@@ -66,6 +70,8 @@ export const useUI = create<UIState>()(
+       }),
+       sidebarOpen: true,
+       setSidebarOpen: (b) => set({ sidebarOpen: b }),
++      sidebarCollapsed: false,
++      setSidebarCollapsed: (b) => set({ sidebarCollapsed: b }),
+       activeSubject: 'mecanica-cuantica',
+       studentId: null,
+       setStudentId: (id) => set({ studentId: id }),
+@@ -85,7 +91,11 @@ export const useUI = create<UIState>()(
+         }
+         return window.localStorage
+       }),
+-      partialize: (s) => ({ studentId: s.studentId, sidebarOpen: s.sidebarOpen }) as any,
++      partialize: (s) => ({
++        studentId: s.studentId,
++        sidebarOpen: s.sidebarOpen,
++        sidebarCollapsed: s.sidebarCollapsed,
++      }) as any,
+     }
+   )
+ )

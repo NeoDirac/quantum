@@ -4,19 +4,20 @@ import { useEffect, useState } from 'react'
 import { useUI } from '@/lib/store'
 import { ALL_CONCEPTS } from '@/data/concepts-2'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Keyboard, ArrowRight, ArrowLeft, Search, Home, Star, HelpCircle } from 'lucide-react'
+import { Keyboard, ArrowRight, ArrowLeft, Search, Home, Star, HelpCircle, PanelLeftClose } from 'lucide-react'
 
 const SHORTCUTS = [
   { keys: ['J', '→'], label: 'Concepto siguiente', icon: ArrowRight },
   { keys: ['K', '←'], label: 'Concepto anterior', icon: ArrowLeft },
   { keys: ['G'], label: 'Mapa de conceptos', icon: Search },
   { keys: ['H'], label: 'Panel principal', icon: Home },
+  { keys: ['['], label: 'Minimizar / mostrar la barra lateral', icon: PanelLeftClose },
   { keys: ['B'], label: 'Marcar como favorito (en conceptos)', icon: Star },
   { keys: ['?'], label: 'Mostrar esta ayuda', icon: HelpCircle },
 ]
 
 export function useKeyboardShortcuts() {
-  const { view, setView } = useUI()
+  const { view, setView, sidebarCollapsed, setSidebarCollapsed } = useUI()
   const [showHelp, setShowHelp] = useState(false)
 
   useEffect(() => {
@@ -31,6 +32,13 @@ export function useKeyboardShortcuts() {
       if (key === '?') {
         e.preventDefault()
         setShowHelp(s => !s)
+        return
+      }
+
+      // Minimizar / restaurar la barra lateral (escritorio)
+      if (key === '[') {
+        e.preventDefault()
+        setSidebarCollapsed(!sidebarCollapsed)
         return
       }
 
@@ -64,7 +72,7 @@ export function useKeyboardShortcuts() {
     }
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
-  }, [view, setView])
+  }, [view, setView, sidebarCollapsed, setSidebarCollapsed])
 
   return { showHelp, setShowHelp }
 }
@@ -98,7 +106,7 @@ export function KeyboardHelpDialog({ open, onOpenChange }: { open: boolean; onOp
             )
           })}
           <p className="pt-2 text-xs text-muted-foreground">
-            Los atajos de navegación funcionan al ver un concepto. No interfieren con campos de texto.
+            Los atajos J, K y B funcionan al ver un concepto. Ningún atajo interfiere con campos de texto.
           </p>
         </div>
       </DialogContent>

@@ -46,6 +46,10 @@ interface UIState {
   setView: (v: View) => void
   sidebarOpen: boolean
   setSidebarOpen: (b: boolean) => void
+  /** Escritorio: barra lateral minimizada — el contenido de lectura queda centrado.
+   *  (En móvil no aplica: allí la barra siempre es un drawer controlado por sidebarOpen.) */
+  sidebarCollapsed: boolean
+  setSidebarCollapsed: (b: boolean) => void
   /** Asignatura activa: drivea el sidebar y el chip de contexto de la barra superior. */
   activeSubject: SubjectId
   // student identity (persisted)
@@ -66,6 +70,8 @@ export const useUI = create<UIState>()(
       }),
       sidebarOpen: true,
       setSidebarOpen: (b) => set({ sidebarOpen: b }),
+      sidebarCollapsed: false,
+      setSidebarCollapsed: (b) => set({ sidebarCollapsed: b }),
       activeSubject: 'mecanica-cuantica',
       studentId: null,
       setStudentId: (id) => set({ studentId: id }),
@@ -85,7 +91,11 @@ export const useUI = create<UIState>()(
         }
         return window.localStorage
       }),
-      partialize: (s) => ({ studentId: s.studentId, sidebarOpen: s.sidebarOpen }) as any,
+      partialize: (s) => ({
+        studentId: s.studentId,
+        sidebarOpen: s.sidebarOpen,
+        sidebarCollapsed: s.sidebarCollapsed,
+      }) as any,
     }
   )
 )

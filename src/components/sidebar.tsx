@@ -34,7 +34,7 @@ import { useState } from 'react'
 // herramientas globales de la plataforma.
 // ─────────────────────────────────────────────────────────────────────────────
 export function Sidebar() {
-  const { view, setView, sidebarOpen, setSidebarOpen, activeSubject } = useUI()
+  const { view, setView, sidebarOpen, setSidebarOpen, sidebarCollapsed, activeSubject } = useUI()
   const { masteredCount: potentialsMastered } = usePotentialsProgress()
   const { masteredCount: ch4Mastered } = useCh4Progress()
   const { masteredCount: t5Mastered } = useTarea5Progress()
@@ -106,8 +106,14 @@ export function Sidebar() {
         />
       )}
       <aside className={cn(
-        'fixed inset-y-0 left-0 z-40 w-72 shrink-0 border-r border-border bg-sidebar/95 backdrop-blur transition-transform duration-300 ease-out lg:static lg:translate-x-0 lg:bg-sidebar',
-        sidebarOpen ? 'translate-x-0 shadow-xl lg:shadow-none' : '-translate-x-full'
+        'fixed inset-y-0 left-0 z-40 w-72 shrink-0 border-r border-border bg-sidebar/95 backdrop-blur transition-all duration-300 ease-out lg:static lg:translate-x-0 lg:bg-sidebar',
+        sidebarOpen ? 'translate-x-0 shadow-xl lg:shadow-none' : '-translate-x-full',
+        // Escritorio: la barra es minimizable — al contraerse su ancho cierra a 0
+        // y el contenido principal queda centrado en la pantalla. `lg:invisible`
+        // (con transition-all) la oculta solo al final del colapso, para que la
+        // animación se vea y los elementos ocultos salgan del orden de tabulación.
+        // En móvil nada cambia: la barra sigue siendo un drawer (sidebarOpen).
+        sidebarCollapsed && 'lg:w-0 lg:overflow-hidden lg:border-r-0 lg:shadow-none lg:invisible'
       )}>
         <div className="flex h-full flex-col">
           {/* Marca de la plataforma → click lleva al home de la plataforma */}

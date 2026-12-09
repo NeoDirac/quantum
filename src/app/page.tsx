@@ -33,7 +33,7 @@ import { ProgressDashboard } from '@/components/progress-dashboard'
 import { getConcept } from '@/data/concepts'
 import { ALL_CONCEPTS } from '@/data/concepts-2'
 import { getExercise } from '@/data/exercises'
-import { Menu, Atom, Github, BookOpen, Keyboard } from 'lucide-react'
+import { Menu, Atom, Github, BookOpen, Keyboard, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useKeyboardShortcuts, KeyboardHelpDialog } from '@/components/keyboard-shortcuts'
 import { SearchPalette, useSearchPalette, SearchTrigger } from '@/components/search-palette'
@@ -43,7 +43,7 @@ import { getSubject } from '@/data/subjects'
 import { cn } from '@/lib/utils'
 
 export default function Home() {
-  const { view, setView, setSidebarOpen, sidebarOpen, activeSubject } = useUI()
+  const { view, setView, setSidebarOpen, sidebarOpen, sidebarCollapsed, setSidebarCollapsed, activeSubject } = useUI()
   const shortcuts = useKeyboardShortcuts()
   const search = useSearchPalette()
   // Contexto de asignatura para la barra superior (chip junto a la marca).
@@ -103,6 +103,19 @@ export default function Home() {
       <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4">
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setSidebarOpen(!sidebarOpen)}>
           <Menu className="h-5 w-5" />
+        </Button>
+        {/* Minimizar / restaurar la barra lateral (solo escritorio): al minimizar,
+            el contenido queda centrado en la pantalla. Atajo de teclado: [ */}
+        <Button
+          variant="ghost"
+          size="icon"
+          className="hidden lg:inline-flex"
+          onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+          title={sidebarCollapsed ? 'Mostrar barra lateral (tecla [)' : 'Minimizar barra lateral (tecla [)'}
+          aria-label={sidebarCollapsed ? 'Mostrar la barra lateral' : 'Minimizar la barra lateral'}
+          aria-pressed={sidebarCollapsed}
+        >
+          {sidebarCollapsed ? <PanelLeftOpen className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
         </Button>
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br from-teal-500 to-emerald-600 text-white">
