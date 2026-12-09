@@ -133,7 +133,7 @@
 
 **Ejercicios representativos a preparar (enunciado + resolución detallada):**
 1. Contar microestados de un sistema pequeño (2 partículas × 2 niveles discretos) con energía fija — versión «tocable» del ejemplo E=5 del profesor.
-2. Para el oscilador armónico 1D: dibujar la elipse de energía en el plano (q,p); computar el área encerrado $\oint p\,dq = E/\nu$ (apuntando a que el área/celda cuantifica estados — puente hacia h).
+2. Para el oscilador armónico 1D: dibujar la elipse de energía en el plano (q,p); computar el área encerrada $\oint p\,dq = E/\nu$ (apuntando a que el área/celda cuantifica estados — puente hacia h).
 3. Verificar con la esfera ordinaria: dado $\omega(R)=4\pi R^3/3$, recuperar $\sigma(R)$; luego aplicar el mismo patrón a la N-esfera (enlaza con 13p).
 4. Argumento de maximización: dos sistemas con $\Omega_1,\Omega_2$: demostrar que el equilibrio ($d\ln\Omega=0$) requiere $d\ln\Omega_1=-d\ln\Omega_2$ e interpretar (embrión de temperatura común — puente hacia Nota 16/17).
 

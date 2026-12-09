@@ -104,7 +104,7 @@
 
 ## D. Relaciones con el resto del curso
 
-- **Prerrequisitos:** Nota 13 (S=k ln Ω, equiprobabilidad — la pág. 5 la llama «Boltzmann hypothesis"); combinatoria.
+- **Prerrequisitos:** Nota 13 (S=k ln Ω, equiprobabilidad — la pág. 5 la llama «Boltzmann hypothesis»); combinatoria.
 - **Habilita (directamente):**
   - → **Nota 14p:** el ejemplo de la tabla (con $\varepsilon_1=1,\varepsilon_2=2$) se reutiliza para calcular la media $\bar{\mathcal E}_T=6$ — continuación literal.
   - → **Nota 15:** aplica la maquinaria al gas ideal.
@@ -142,4 +142,4 @@
 4. La maximización completa con Lagrange (reproduciendo págs. 8–10) y la identificación de β, μ.
 5. Verificar la distribución de equilibrio numéricamente para el sistema 4×2 (el macroestado II con pᵢ = e^{-εᵢ/kT}/Z).
 
-**Conceptos que requerarán desarrollo progresivo:** multiplicadores de Lagrange (formalización), Stirling (demostración), la convención de signos β (unificación con McQuarrie), el límite termodinámico y el pico agudo, la distinción «idéntico vs distinguible» (anticipa la paradoja de Gibbs de la Nota 15/18).
+**Conceptos que requerán desarrollo progresivo:** multiplicadores de Lagrange (formalización), Stirling (demostración), la convención de signos β (unificación con McQuarrie), el límite termodinámico y el pico agudo, la distinción «idéntico vs distinguible» (anticipa la paradoja de Gibbs de la Nota 15/18).

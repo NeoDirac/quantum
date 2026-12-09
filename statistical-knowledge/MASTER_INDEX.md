@@ -6,7 +6,7 @@
 
 | Lote | Fecha | Archivos recibidos | Notas nuevas | Duplicados/ilegibles | Commit | Verificación |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-09 | 10 PDF (109 págs. imagen, escaneos RICOH + 1 print-to-PDF) | 13, 13p, 13pp, 14, 14p, 15, 16, 17, 18, 18a | 0 duplicados; 0 ilegibles; 18 págs. fallaron por 429 del servicio VLM en el pipeline inicial y fueron **reparadas al 100%** en pasada de reparación (0 errores final) | **0f558b8** (lote) + **d12cf83** (untrack _work) | relectura `wc -l` de 32 archivos del conocimiento ✓ · snapshot zip 15.5 MB (43 entradas: 30 .md + 10 PDF originales) verificado con `unzip -l` ✓ |
+| 1 | 2026-12-09 | 10 PDF (109 págs. imagen, escaneos RICOH + 1 print-to-PDF) | 13, 13p, 13pp, 14, 14p, 15, 16, 17, 18, 18a | 0 duplicados; 0 ilegibles; 18 págs. fallaron por 429 del servicio VLM en el pipeline inicial y fueron **reparadas al 100%** en pasada de reparación (0 errores finales) | **0f558b8** (lote) + **d12cf83** (untrack _work) | relectura `wc -l` de 32 archivos del conocimiento ✓ · snapshot zip 15.5 MB (43 entradas: 30 .md + 10 PDF originales) verificado con `unzip -l` ✓ |
 
 ## Historial de actualizaciones
 

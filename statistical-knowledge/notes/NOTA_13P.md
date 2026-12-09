@@ -121,7 +121,7 @@
 3. Demostrar $S_N=\frac{2\pi^{N/2}}{\Gamma(N/2)}$ reproduciendo el truco gaussiano (con N=2,3 verificación explícita).
 4. Evaluar $\Phi(E)$ para N partículas y estimar la degeneración del gas ideal (conecta con Nota 15: Ω del gas ideal).
 
-**Conceptos que requerarán desarrollo progresivo:** densidad de estados (nombre), la validez del límite continuo, relación exacta entre cuántico (retículo) y clásico (volumen) — puente Weyl/semiclásico que el apunte no toca (marcar como "complemento didáctico, no contenido del profesor").
+**Conceptos que requerán desarrollo progresivo:** densidad de estados (nombre), la validez del límite continuo, relación exacta entre cuántico (retículo) y clásico (volumen) — puente Weyl/semiclásico que el apunte no toca (marcar como "complemento didáctico, no contenido del profesor").
 
 ## Anexo — Erratas y deslices de transcripción (marcados; el análisis no depende de ellos)
 
