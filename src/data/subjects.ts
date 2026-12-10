@@ -152,7 +152,7 @@ export function subjectOfView(viewName: string, subjectId?: string): SubjectId |
   ) {
     return subjectId
   }
-  if (viewName === 'sm-course' || viewName === 'sm-lesson' || viewName === 'sm-exam') {
+  if (viewName === 'sm-course' || viewName === 'sm-lesson' || viewName === 'sm-exam' || viewName === 'sm-problems' || viewName === 'sm-problem') {
     return 'mecanica-estadistica'
   }
   if (GLOBAL_VIEW_NAMES.has(viewName)) return null

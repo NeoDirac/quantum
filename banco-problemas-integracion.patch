@@ -1,0 +1,84 @@
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index a18c895..1958bc1 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -17,6 +17,8 @@ import { Ch5TopicsList, Ch5TopicDetail } from '@/components/ch5-topics-view'
+ import { SmCourseView } from '@/components/sm/sm-course'
+ import { SmLessonView } from '@/components/sm/sm-lesson'
+ import { SmExamView } from '@/components/sm/sm-exam'
++import { SmProblemsView } from '@/components/sm/sm-problems'
++import { SmProblemView } from '@/components/sm/sm-problem'
+ import { TiseSolverView } from '@/components/tise-solver-view'
+ import { ExamPrepView } from '@/components/exam-prep-view'
+ import { DecisionTreeView } from '@/components/decision-tree-view'
+@@ -80,6 +82,8 @@ export default function Home() {
+       case 'sm-course': return <SmCourseView />
+       case 'sm-lesson': return <SmLessonView lessonId={view.lessonId} />
+       case 'sm-exam': return <SmExamView />
++      case 'sm-problems': return <SmProblemsView />
++      case 'sm-problem': return <SmProblemView problemId={view.problemId} />
+       case 'tise': return <TiseSolverView />
+       case 'exam-prep': return <ExamPrepView />
+       case 'decision-tree': return <DecisionTreeView />
+diff --git a/src/components/recently-viewed-list.tsx b/src/components/recently-viewed-list.tsx
+index 27cc318..1d73dcd 100644
+--- a/src/components/recently-viewed-list.tsx
++++ b/src/components/recently-viewed-list.tsx
+@@ -11,7 +11,7 @@ import { useTarea6Progress } from '@/lib/tarea6-progress'
+ import { getBookHints } from '@/data/book-hints'
+ import { Card, CardContent } from '@/components/ui/card'
+ import { Button } from '@/components/ui/button'
+-import { Clock, BookOpen, ListChecks, ArrowRight, Trash2, BookMarked, CheckCircle2, Lightbulb, Footprints, Spline, Orbit, Boxes, ClipboardList, ClipboardCheck, Timer } from 'lucide-react'
++import { Clock, BookOpen, ListChecks, ArrowRight, Trash2, BookMarked, CheckCircle2, Lightbulb, Footprints, Spline, Orbit, Boxes, ClipboardList, ClipboardCheck, Timer, GraduationCap } from 'lucide-react'
+ import { cn } from '@/lib/utils'
+ 
+ // Tiempo relativo compacto en español: «ahora», «5 min», «2 h», «ayer», «3 d».
+@@ -53,6 +53,8 @@ export function RecentlyViewedList() {
+     else if (item.type === 'sm-lesson' || item.type === 'sm-topic') setView({ name: 'sm-lesson', lessonId: item.id })
+     // El simulador de examen final de Física Estadística.
+     else if (item.type === 'sm-exam') setView({ name: 'sm-exam' })
++    // Un problema resuelto del banco «Tareas y Study Problems».
++    else if (item.type === 'sm-problem') setView({ name: 'sm-problem', problemId: item.id })
+     else setView({ name: 'exercise', exerciseId: item.id })
+   }
+ 
+@@ -110,7 +112,9 @@ export function RecentlyViewedList() {
+                               ? <ClipboardCheck className="h-3.5 w-3.5 text-sky-500" />
+                               : item.type === 'sm-exam'
+                                 ? <Timer className="h-3.5 w-3.5 text-amber-500" />
+-                                : <ListChecks className="h-3.5 w-3.5 text-sky-500" />}
++                                : item.type === 'sm-problem'
++                                  ? <GraduationCap className="h-3.5 w-3.5 text-amber-500" />
++                                  : <ListChecks className="h-3.5 w-3.5 text-sky-500" />}
+                 <span className="max-w-[180px] truncate font-medium">{item.title}</span>
+                 <span className="rounded bg-muted px-1 py-0.5 font-mono text-[9px] text-muted-foreground">{item.sectionId}</span>
+                 {item.type === 'book-problem' && (
+diff --git a/src/components/sidebar.tsx b/src/components/sidebar.tsx
+index 923b747..0134620 100644
+--- a/src/components/sidebar.tsx
++++ b/src/components/sidebar.tsx
+@@ -15,6 +15,8 @@ import { usePotentialsProgress } from '@/lib/potentials-progress'
+ import { useCh4Progress } from '@/lib/ch4-progress'
+ import { useCh5Progress } from '@/lib/ch5-progress'
+ import { useSmProgress } from '@/lib/sm-progress'
++import { useSmProblemsProgress } from '@/lib/sm-problems-progress'
++import { TOTAL_SM_PROBLEMS } from '@/data/sm-problems'
+ import { useTarea5Progress } from '@/lib/tarea5-progress'
+ import { useTarea6Progress } from '@/lib/tarea6-progress'
+ import { MODEL_PROBLEMS } from '@/data/model-problems'
+@@ -41,6 +43,7 @@ export function Sidebar() {
+   const { masteredCount: t6Mastered } = useTarea6Progress()
+   const { masteredCount: ch5Mastered } = useCh5Progress()
+   const { masteredCount: smMastered } = useSmProgress()
++  const { masteredCount: smProblemsMastered } = useSmProblemsProgress()
+   const chapter = getSectionsForChapter('ch2')
+   const sections = chapter.length > 0 ? chapter : SECTIONS.filter(s => s.chapterId === 'ch2')
+   const [openSections, setOpenSections] = useState<Set<string>>(new Set([sections[0]?.id]))
+@@ -226,6 +229,7 @@ export function Sidebar() {
+                   go(() => setView({ name: 'subject', subjectId: 'mecanica-estadistica' })))}
+                 {groupLabel('Mecánica Estadística · Prof. Eduardo Ludeña')}
+                 {navItem('Clases del curso', NotebookPen, view.name === 'sm-course' || view.name === 'sm-lesson', go(() => setView({ name: 'sm-course' })), `${smMastered}/${SM_LESSONS.length}`)}
++                {navItem('Tareas y Study Problems', ClipboardList, view.name === 'sm-problems' || view.name === 'sm-problem', go(() => setView({ name: 'sm-problems' })), `${smProblemsMastered}/${TOTAL_SM_PROBLEMS}`)}
+                 {navItem('Simulador de examen', Timer, view.name === 'sm-exam', go(() => setView({ name: 'sm-exam' })))}
+               </>
+             )}

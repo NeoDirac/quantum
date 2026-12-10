@@ -5,7 +5,7 @@ import { useSyncExternalStore } from 'react'
 export interface RecentlyViewedItem {
   // 'sm-topic' está en desuso (era la vista de fichas): se conserva por
   // compatibilidad con el histórico ya persistido en localStorage.
-  type: 'concept' | 'exercise' | 'book-problem' | 'book-potential' | 'ch4-topic' | 'tarea5-problem' | 'tarea6-problem' | 'ch5-topic' | 'sm-lesson' | 'sm-topic' | 'sm-exam'
+  type: 'concept' | 'exercise' | 'book-problem' | 'book-potential' | 'ch4-topic' | 'tarea5-problem' | 'tarea6-problem' | 'ch5-topic' | 'sm-lesson' | 'sm-topic' | 'sm-exam' | 'sm-problem'
   id: string
   title: string
   sectionId: string

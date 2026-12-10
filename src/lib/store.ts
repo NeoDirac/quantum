@@ -26,6 +26,8 @@ export type View =
   | { name: 'sm-course' }
   | { name: 'sm-lesson'; lessonId: string }
   | { name: 'sm-exam' }
+  | { name: 'sm-problems' }
+  | { name: 'sm-problem'; problemId: string }
   | { name: 'tise' }
   | { name: 'exam-prep' }
   | { name: 'concept-graph' }
