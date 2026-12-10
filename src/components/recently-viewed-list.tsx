@@ -11,7 +11,7 @@ import { useTarea6Progress } from '@/lib/tarea6-progress'
 import { getBookHints } from '@/data/book-hints'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Clock, BookOpen, ListChecks, ArrowRight, Trash2, BookMarked, CheckCircle2, Lightbulb, Footprints, Spline, Orbit, Boxes, ClipboardList, ClipboardCheck, Timer } from 'lucide-react'
+import { Clock, BookOpen, ListChecks, ArrowRight, Trash2, BookMarked, CheckCircle2, Lightbulb, Footprints, Spline, Orbit, Boxes, ClipboardList, ClipboardCheck, Timer, GraduationCap } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Tiempo relativo compacto en español: «ahora», «5 min», «2 h», «ayer», «3 d».
@@ -53,6 +53,8 @@ export function RecentlyViewedList() {
     else if (item.type === 'sm-lesson' || item.type === 'sm-topic') setView({ name: 'sm-lesson', lessonId: item.id })
     // El simulador de examen final de Física Estadística.
     else if (item.type === 'sm-exam') setView({ name: 'sm-exam' })
+    // Un problema resuelto del banco «Tareas y Study Problems».
+    else if (item.type === 'sm-problem') setView({ name: 'sm-problem', problemId: item.id })
     else setView({ name: 'exercise', exerciseId: item.id })
   }
 
@@ -110,7 +112,9 @@ export function RecentlyViewedList() {
                               ? <ClipboardCheck className="h-3.5 w-3.5 text-sky-500" />
                               : item.type === 'sm-exam'
                                 ? <Timer className="h-3.5 w-3.5 text-amber-500" />
-                                : <ListChecks className="h-3.5 w-3.5 text-sky-500" />}
+                                : item.type === 'sm-problem'
+                                  ? <GraduationCap className="h-3.5 w-3.5 text-amber-500" />
+                                  : <ListChecks className="h-3.5 w-3.5 text-sky-500" />}
                 <span className="max-w-[180px] truncate font-medium">{item.title}</span>
                 <span className="rounded bg-muted px-1 py-0.5 font-mono text-[9px] text-muted-foreground">{item.sectionId}</span>
                 {item.type === 'book-problem' && (

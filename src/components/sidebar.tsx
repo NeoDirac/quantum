@@ -15,6 +15,8 @@ import { usePotentialsProgress } from '@/lib/potentials-progress'
 import { useCh4Progress } from '@/lib/ch4-progress'
 import { useCh5Progress } from '@/lib/ch5-progress'
 import { useSmProgress } from '@/lib/sm-progress'
+import { useSmProblemsProgress } from '@/lib/sm-problems-progress'
+import { TOTAL_SM_PROBLEMS } from '@/data/sm-problems'
 import { useTarea5Progress } from '@/lib/tarea5-progress'
 import { useTarea6Progress } from '@/lib/tarea6-progress'
 import { MODEL_PROBLEMS } from '@/data/model-problems'
@@ -41,6 +43,7 @@ export function Sidebar() {
   const { masteredCount: t6Mastered } = useTarea6Progress()
   const { masteredCount: ch5Mastered } = useCh5Progress()
   const { masteredCount: smMastered } = useSmProgress()
+  const { masteredCount: smProblemsMastered } = useSmProblemsProgress()
   const chapter = getSectionsForChapter('ch2')
   const sections = chapter.length > 0 ? chapter : SECTIONS.filter(s => s.chapterId === 'ch2')
   const [openSections, setOpenSections] = useState<Set<string>>(new Set([sections[0]?.id]))
@@ -226,6 +229,7 @@ export function Sidebar() {
                   go(() => setView({ name: 'subject', subjectId: 'mecanica-estadistica' })))}
                 {groupLabel('Mecánica Estadística · Prof. Eduardo Ludeña')}
                 {navItem('Clases del curso', NotebookPen, view.name === 'sm-course' || view.name === 'sm-lesson', go(() => setView({ name: 'sm-course' })), `${smMastered}/${SM_LESSONS.length}`)}
+                {navItem('Tareas y Study Problems', ClipboardList, view.name === 'sm-problems' || view.name === 'sm-problem', go(() => setView({ name: 'sm-problems' })), `${smProblemsMastered}/${TOTAL_SM_PROBLEMS}`)}
                 {navItem('Simulador de examen', Timer, view.name === 'sm-exam', go(() => setView({ name: 'sm-exam' })))}
               </>
             )}
