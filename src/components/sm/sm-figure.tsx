@@ -23,7 +23,7 @@ const SM_FIG_ARIA: Record<SmFigure, string> = {
   'phase-space': 'Figura: la elipse de energía del oscilador en el plano de fase (q, p), con un punto del sistema recorriéndola',
   'sphere': 'Figura: la N-esfera de momentos con su casquete entre E y E más delta E resaltado en ámbar',
   'gamma': 'Figura: la función Gamma, curva que decae suavemente con puntos marcados en los enteros',
-  'counting': 'Figura: rejilla de celdas del espacio de fases con algunas ocupadas, el conteo de microestados',
+  'counting': 'Figura: cuatro partículas etiquetadas a, b, c y d repartidas entre dos niveles de energía, con el histograma de conteos de los cinco macroestados: uno, cuatro, seis, cuatro y uno microestados',
   'gaussian': 'Figura: la campana gaussiana simétrica con las líneas de una desviación estándar a cada lado',
   'entropy': 'Figura: bloques apilados en escalera creciente con una flecha hacia arriba, el puente S = k ln Ω',
   'ensemble': 'Figura: nube de puntos dentro de una elipse punteada, las copias del sistema que forman el ensemble',
@@ -75,15 +75,18 @@ export function SmFigureGraph({ type, large = false, className }: SmFigureGraphP
         )}
         {type === 'counting' && (
           <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-            {([[22, 13, true], [39, 13, false], [56, 13, false], [73, 13, true],
-              [22, 30, false], [39, 30, true], [56, 30, false], [73, 30, false]] as [number, number, boolean][])
-              .map(([x, y, filled]) => (
-                <rect
-                  key={`${x}-${y}`}
-                  x={x} y={y} width="14" height="14" rx="1.5" strokeWidth="1.6"
-                  className={filled ? cn(curve, 'fill-amber-500/40') : axis}
-                />
-              ))}
+            <line x1="24" y1="14" x2="86" y2="14" strokeWidth="1.8" className={curve} />
+            <line x1="24" y1="44" x2="86" y2="44" strokeWidth="1.8" className={curve} />
+            <text x="21" y="16.5" fontSize="8" fontStyle="italic" textAnchor="end" className={amberText}>ε₂</text>
+            <text x="21" y="46.5" fontSize="8" fontStyle="italic" textAnchor="end" className={amberText}>ε₁</text>
+            <circle cx="42" cy="14" r="5" fill="#d97706" stroke="none" />
+            <text x="42" y="16.5" fontSize="6.5" fontWeight="700" textAnchor="middle" fill="#fff">a</text>
+            <circle cx="68" cy="14" r="5" fill="#059669" stroke="none" />
+            <text x="68" y="16.5" fontSize="6.5" fontWeight="700" textAnchor="middle" fill="#fff">b</text>
+            <circle cx="42" cy="44" r="5" fill="#7c3aed" stroke="none" />
+            <text x="42" y="46.5" fontSize="6.5" fontWeight="700" textAnchor="middle" fill="#fff">c</text>
+            <circle cx="68" cy="44" r="5" fill="#e11d48" stroke="none" />
+            <text x="68" y="46.5" fontSize="6.5" fontWeight="700" textAnchor="middle" fill="#fff">d</text>
           </g>
         )}
         {type === 'gaussian' && (
@@ -224,18 +227,54 @@ export function SmFigureGraph({ type, large = false, className }: SmFigureGraphP
       )}
       {type === 'counting' && (
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <text x="58" y="22" fontSize="9.5" className={textCls}>rejilla de celdas: repartos de energía</text>
-          {(() => {
-            const filled = new Set([0, 4, 8, 10, 13])
-            return [0, 1, 2, 3, 4].flatMap(c => [0, 1, 2].map(r => (
+          <text x="16" y="28" fontSize="9.5" fontStyle="italic" className={textCls}>E</text>
+          <line x1="20" y1="102" x2="20" y2="36" strokeWidth="1.2" className={axis} />
+          <path d="M 17.4 40.5 L 20 34.5 L 22.6 40.5" strokeWidth="1.2" className={axis} />
+
+          {/* los dos niveles de energía */}
+          <line x1="34" y1="52" x2="176" y2="52" strokeWidth="2.2" className={curve} />
+          <line x1="34" y1="106" x2="176" y2="106" strokeWidth="2.2" className={curve} />
+          <text x="32" y="47" fontSize="11" fontStyle="italic" className={amberText}>ε₂</text>
+          <text x="32" y="101" fontSize="11" fontStyle="italic" className={amberText}>ε₁</text>
+
+          {/* las cuatro partículas — etiquetadas y visibles: a, b arriba; c, d abajo */}
+          <circle cx="64" cy="52" r="9" fill="#d97706" stroke="none" opacity="0.95" />
+          <text x="64" y="55.5" fontSize="9.5" fontWeight="700" textAnchor="middle" fill="#fff">a</text>
+          <circle cx="118" cy="52" r="9" fill="#059669" stroke="none" opacity="0.95" />
+          <text x="118" y="55.5" fontSize="9.5" fontWeight="700" textAnchor="middle" fill="#fff">b</text>
+          <circle cx="64" cy="106" r="9" fill="#7c3aed" stroke="none" opacity="0.95" />
+          <text x="64" y="109.5" fontSize="9.5" fontWeight="700" textAnchor="middle" fill="#fff">c</text>
+          <circle cx="118" cy="106" r="9" fill="#e11d48" stroke="none" opacity="0.95" />
+          <text x="118" y="109.5" fontSize="9.5" fontWeight="700" textAnchor="middle" fill="#fff">d</text>
+
+          {/* el microestado mostrado, bajo el nivel inferior */}
+          <text x="105" y="122" fontSize="9" textAnchor="middle" className={textCls}>un microestado: a,b en ε₂ · c,d en ε₁</text>
+          <text x="105" y="133" fontSize="9" textAnchor="middle" fontWeight="700" className={amberText}>(n₁,n₂) = (2,2) → macroestado III</text>
+
+          {/* el histograma de los cinco macroestados: Ω = 1, 4, 6, 4, 1 */}
+          <text x="250" y="26" fontSize="8.5" textAnchor="middle" className={textCls}>Ω (nº de microestados)</text>
+          <text x="250" y="36" fontSize="8.5" textAnchor="middle" fontWeight="700" className={amberText}>Σ Ω = 2⁴ = 16</text>
+          {[[200, 9], [221, 36], [242, 54], [263, 36], [284, 9]].map(([bx, h], j) => (
+            <g key={bx}>
               <rect
-                key={`${c}-${r}`}
-                x={58 + c * 36} y={30 + r * 30} width="32" height="26" rx="2" strokeWidth="1.8"
-                className={filled.has(c * 3 + r) ? cn(curve, 'fill-amber-500/30') : axis}
+                x={bx} y={118 - h} width="17" height={h} rx="1.5"
+                className={j === 2 ? 'fill-amber-500' : 'fill-amber-500/35'}
               />
-            )))
-          })()}
-          <text x="146" y="134" fontSize="9.5" textAnchor="middle" className={amberText}>Ω = número de repartos compatibles con (N, V, E)</text>
+              <text x={bx + 8.5} y={118 - h - 4} fontSize="8.5" textAnchor="middle" className={j === 2 ? amberText : textCls}>
+                {[1, 4, 6, 4, 1][j]}
+              </text>
+              <text x={bx + 8.5} y={130} fontSize="8.5" textAnchor="middle" fontWeight={j === 2 ? 700 : 400} className={j === 2 ? amberText : textCls}>
+                {['I', 'II', 'III', 'IV', 'V'][j]}
+              </text>
+              <text x={bx + 8.5} y={139} fontSize="7.5" textAnchor="middle" className={j === 2 ? amberText : textCls}>
+                {['(4,0)', '(3,1)', '(2,2)', '(1,3)', '(0,4)'][j]}
+              </text>
+            </g>
+          ))}
+          <line x1="194" y1="118" x2="307" y2="118" strokeWidth="1.4" className={axis} />
+          <text x="105" y="145" fontSize="9" textAnchor="middle" className={textCls}>
+            4 partículas × 2 niveles
+          </text>
         </g>
       )}
       {type === 'gaussian' && (

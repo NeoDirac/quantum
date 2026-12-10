@@ -18,13 +18,14 @@ import { SM_LESSONS, SM_UNITS, SM_LOTE_LABELS } from '@/data/sm-lessons'
 import type { SmLesson } from '@/data/sm-lessons'
 import { useSmProgress } from '@/lib/sm-progress'
 import { SmFigureGraph } from '@/components/sm/sm-figure'
+import { hasSmVisual } from '@/components/sm/sm-visuals'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { motion } from 'framer-motion'
 import {
   NotebookPen, ChevronRight, Star, CheckCircle2, Lightbulb, RotateCcw,
-  Activity, BadgeCheck, Footprints, Layers, Hourglass, Thermometer,
+  Activity, BadgeCheck, Footprints, Layers, Hourglass, Thermometer, Clapperboard,
 } from 'lucide-react'
 
 // Estrellas de dificultad técnica (1–3), convención de puntos.
@@ -239,6 +240,11 @@ function SmLessonCard({ l, onOpen, mastered, hintsUsed, derivUsed }: {
               {stub && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground" title="La clase completa llega con la ola de contenido de su nota">
                   <Hourglass className="h-3 w-3" aria-hidden /> en incorporación
+                </span>
+              )}
+              {!stub && hasSmVisual(l.id) && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:bg-amber-900/60 dark:text-amber-300" title="Esta clase trae una visualización interactiva: mueve los controles y mira la física en vivo">
+                  <Clapperboard className="h-3 w-3" aria-hidden /> interactiva
                 </span>
               )}
               {mastered && (

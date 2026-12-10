@@ -33,6 +33,7 @@ import { useSmProgress } from '@/lib/sm-progress'
 import { recordView } from '@/lib/recently-viewed'
 import { BookMarkdown } from '@/components/book-markdown'
 import { SmFigureGraph } from '@/components/sm/sm-figure'
+import { SmVisual, hasSmVisual } from '@/components/sm/sm-visuals'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -94,6 +95,7 @@ function buildSections(l: EnrichedLesson): { id: string; label: string }[] {
   if (l.vignette) out.push({ id: 'motivacion', label: 'Motivación' })
   if (l.prerequisites?.length) out.push({ id: 'prerrequisitos', label: 'Prerrequisitos' })
   if (l.setup.length) out.push({ id: 'montaje', label: 'El montaje' })
+  if (hasSmVisual(l.id)) out.push({ id: 'visual', label: 'Visualización' })
   if (l.derivation.steps.length) out.push({ id: 'desarrollo', label: 'Desarrollo guiado' })
   if (l.keyResults.length) out.push({ id: 'resultados', label: 'Resultados clave' })
   if (l.examples?.length) out.push({ id: 'ejemplos', label: 'Ejemplos resueltos' })
@@ -406,6 +408,13 @@ export function SmLessonView({ lessonId }: { lessonId: string }) {
                   </li>
                 ))}
               </ol>
+            </Section>
+          )}
+
+          {/* 5.5 · Visualización interactiva (complemento de la plataforma) */}
+          {hasSmVisual(lesson.id) && (
+            <Section id="visual" title="Visualización interactiva" hint="complemento de la plataforma — mueve los controles y mira la física de esta clase">
+              <SmVisual lessonId={lesson.id} />
             </Section>
           )}
 
